@@ -1,0 +1,109 @@
+import { useEffect, useRef, useState } from 'react';
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { Bookmark, Check, ChevronLeft, ChevronRight, Clapperboard, Film, Info, Play, Star, ThumbsDown, ThumbsUp, UserRound, X } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import type { Actions, Media, Person, ShelfData } from './types';
+import { imageUrl, percent, runtime } from './lib';
+
+export function IconButton({label,className='',children,...props}:ButtonHTMLAttributes<HTMLButtonElement> & {label:string}) {
+  return <button type="button" className={'icon-button '+className} title={label} aria-label={label} {...props}>{children}</button>;
+}
+export function Art({path,size='w780',alt='',className='',eager=false,person=false}:{path?:string|null;size?:string;alt?:string;className?:string;eager?:boolean;person?:boolean}) {
+  const [failed,setFailed]=useState(false);
+  useEffect(()=>setFailed(false),[path]);
+  return <div className={'art '+className}>{path&&!failed
+    ? <img src={imageUrl(path,size)} alt={alt} loading={eager?'eager':'lazy'} decoding="async" onError={()=>setFailed(true)}/>
+    : person?<UserRound aria-hidden="true"/>:<Film aria-hidden="true"/>}</div>;
+}
+export function Rating({value,votes}:{value?:number|null;votes?:number|null}) {
+  if(!value) return null;
+  return <span className="rating" title={votes?'IMDb · '+votes.toLocaleString()+' votes':'IMDb rating'}><Star size={13} fill="currentColor" aria-hidden="true"/><strong>{value.toFixed(1)}</strong><span>IMDb</span></span>;
+}
+export function Facts({media,genre=true}:{media:Media;genre?:boolean}) {
+  return <div className="facts"><Rating value={media.rating} votes={media.votes}/>{media.year&&<span>{media.year}</span>}
+    {media.runtime&&<span>{runtime(media.runtime)}</span>}{genre&&media.genres.slice(0,2).map(label=><span key={label}>{label}</span>)}</div>;
+}
+export function Brand({onClick}:{onClick:()=>void}) {
+  return <button type="button" className="brand" onClick={onClick} aria-label="TIM MOVIES home"><span className="brand-mark" aria-hidden="true"><img src="/tim.svg" alt=""/></span><span>TIM<span className="brand-space"> </span>MOVIES</span></button>;
+}
+export function Card({media,actions,poster=false,rank,eager=false}:{media:Media;actions:Actions;poster?:boolean;rank?:number;eager?:boolean}) {
+  const entry=actions.lookup(media);
+  const saved=entry?.watchLater===true;
+  const progress=entry?.status==='watching'?percent(entry):0;
+  return <article className={'movie-card '+(poster?'poster-card ':'')+(rank?'ranked-card':'')}>
+    <div className="card-visual">
+      {rank&&<span className="rank-number" aria-hidden="true">{rank}</span>}
+      <button className="card-open" aria-label={'More info about '+media.title} onClick={()=>actions.open(media)}>
+        <Art path={poster?media.poster||media.backdrop:media.backdrop||media.poster} size={poster?'w342':'w500'} eager={eager}/>
+      </button>
+      <div className="card-shade" aria-hidden="true"/>
+      {progress>0&&<div className="card-progress" aria-label={progress+'% watched'}><span style={{width:progress+'%'}}/></div>}
+      <div className="card-hover">
+        <div className="card-actions">
+          <IconButton label={'Watch '+media.title} className="round light" onClick={()=>actions.watch(media)}><Play size={15} fill="currentColor"/></IconButton>
+          <IconButton label={saved?'Remove from Watch Later':'Add to Watch Later'} className="round" aria-pressed={saved} onClick={()=>actions.change(media,{watchLater:!saved})}>{saved?<Check size={15}/>:<Bookmark size={15}/>}</IconButton>
+          <IconButton label="Like" className="round" aria-pressed={entry?.liked===1} onClick={()=>actions.change(media,{liked:entry?.liked===1?0:1})}><ThumbsUp size={14}/></IconButton>
+          <IconButton label="Dislike" className="round" aria-pressed={entry?.liked===-1} onClick={()=>actions.change(media,{liked:entry?.liked===-1?0:-1})}><ThumbsDown size={14}/></IconButton>
+          <IconButton label="More information" className="round more-icon" onClick={()=>actions.open(media)}><Info size={16}/></IconButton>
+        </div>
+        <p className="card-genres">{[runtime(media.runtime),...media.genres.slice(0,2)].filter(Boolean).join(' · ')}</p>
+      </div>
+    </div>
+    <button className="card-name" onClick={()=>actions.open(media)} title={media.title}>{media.title}</button>
+    <div className="card-meta"><span>{entry?.status==='watching'&&entry.lastEpisode?'S'+entry.lastEpisode.season+' E'+entry.lastEpisode.episode:media.year||(media.type==='tv'?'TV show':'Movie')}</span><Rating value={media.rating}/></div>
+  </article>;
+}
+export function Shelf({shelf,actions,seeAll,first=false,empty}:{shelf:ShelfData;actions:Actions;seeAll?:()=>void;first?:boolean;empty?:string}) {
+  const ref=useRef<HTMLDivElement>(null);
+  const [edges,setEdges]=useState({left:false,right:false});
+  const reduce=useReducedMotion();
+  const measure=()=>{
+    const el=ref.current;
+    if(el)setEdges({left:el.scrollLeft>4,right:el.scrollLeft+el.clientWidth<el.scrollWidth-4});
+  };
+  useEffect(()=>{
+    const el=ref.current;
+    if(!el) return;
+    const observer=new ResizeObserver(measure);
+    observer.observe(el);
+    measure();
+    return()=>observer.disconnect();
+  },[shelf.items.length]);
+  const scroll=(direction:number)=>ref.current?.scrollBy({left:direction*(ref.current.clientWidth*.86),behavior:reduce?'instant':'smooth'});
+  if(!shelf.items.length&&!empty) return null;
+  return <section className="shelf" aria-labelledby={'shelf-'+shelf.id}>
+    <div className="shelf-header">
+      <div><h2 id={'shelf-'+shelf.id}>{shelf.title}</h2>{shelf.subtitle&&<p className="shelf-subtitle">{shelf.subtitle}</p>}</div>
+      <div className="shelf-tools">{seeAll&&shelf.items.length>0&&<button className="see-all" onClick={seeAll}>View all <ChevronRight size={15}/></button>}
+        {(edges.left||edges.right)&&<div className="shelf-scroll-buttons"><IconButton label={'Scroll '+shelf.title+' left'} disabled={!edges.left} onClick={()=>scroll(-1)}><ChevronLeft size={19}/></IconButton><IconButton label={'Scroll '+shelf.title+' right'} disabled={!edges.right} onClick={()=>scroll(1)}><ChevronRight size={19}/></IconButton></div>}</div>
+    </div>
+    {shelf.items.length?<div className="rail" ref={ref} onScroll={measure}>{shelf.items.map((media,index)=><Card key={media.key} media={media} actions={actions} rank={shelf.ranked?index+1:undefined} eager={first&&index<5}/>)}</div>
+    :<div className="empty-inline"><Clapperboard size={21}/>{empty}</div>}
+  </section>;
+}
+export function PersonCard({person,open}:{person:Person;open:()=>void}) {
+  return <button className="person-card" onClick={open}><Art path={person.photo} size="w185" person/><strong>{person.name}</strong>{person.role&&<span>{person.role}</span>}</button>;
+}
+export function Loading({label='Loading titles'}:{label?:string}) {
+  return <div className="loading" role="status"><img src="/tim.svg" alt=""/><span>{label}</span></div>;
+}
+export function Empty({title,children}:{title:string;children?:ReactNode}) {
+  return <div className="empty"><Clapperboard size={30}/><h2>{title}</h2>{children}</div>;
+}
+export function Overlay({title,onClose,children,wide=false}:{title:string;onClose:()=>void;children:ReactNode;wide?:boolean}) {
+  const ref=useRef<HTMLDialogElement>(null);
+  const reduce=useReducedMotion();
+  useEffect(()=>{
+    const dialog=ref.current;
+    if(!dialog) return;
+    dialog.showModal();
+    const previous=document.body.style.overflow;
+    document.body.style.overflow='hidden';
+    return()=>{dialog.close();document.body.style.overflow=previous;};
+  },[]);
+  return <dialog ref={ref} aria-label={title} className={'overlay '+(wide?'overlay-wide':'')} onCancel={event=>{event.preventDefault();onClose();}} onClick={event=>{if(event.target===event.currentTarget)onClose();}}>
+    <motion.div className="overlay-inner" initial={reduce?false:{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{duration:.23}}>
+      <IconButton label="Close" className="overlay-close" onClick={onClose}><X size={22}/></IconButton>{children}
+    </motion.div>
+  </dialog>;
+}

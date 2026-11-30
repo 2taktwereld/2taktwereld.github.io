@@ -1,0 +1,4322 @@
+[
+  {
+    "id": 693134,
+    "imdbId": "tt15239678",
+    "type": "movie",
+    "key": "movie:693134",
+    "title": "Dune: Part Two",
+    "poster": "/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+    "backdrop": "/l6b9YZEokZl1nt7q0pprrur6btG.jpg",
+    "overview": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the known universe, Paul endeavors to prevent a terrible future only he can foresee.",
+    "date": "2024-02-29",
+    "cast": [
+      {
+        "id": 1190668,
+        "name": "Timothée Chalamet",
+        "photo": "/dFxpwRpmzpVfP1zjluH68DeQhyj.jpg",
+        "role": "Paul Atreides"
+      },
+      {
+        "id": 505710,
+        "name": "Zendaya",
+        "photo": "/1qup8tSt95HLbcy2c2xrx4iJNxv.jpg",
+        "role": "Chani"
+      },
+      {
+        "id": 933238,
+        "name": "Rebecca Ferguson",
+        "photo": "/lJloTOheuQSirSLXNA3JHsrMNfH.jpg",
+        "role": "Jessica"
+      },
+      {
+        "id": 3810,
+        "name": "Javier Bardem",
+        "photo": "/zfRID0jx8DKBluPGU9xtk9sZWUt.jpg",
+        "role": "Stilgar"
+      },
+      {
+        "id": 16851,
+        "name": "Josh Brolin",
+        "photo": "/7QpneI3HoZCCDVPyWx3p3t7yeo7.jpg",
+        "role": "Gurney Halleck"
+      },
+      {
+        "id": 86654,
+        "name": "Austin Butler",
+        "photo": "/atdAs4pFGjUQ4m2W8kJYly7N6cC.jpg",
+        "role": "Feyd-Rautha"
+      },
+      {
+        "id": 1373737,
+        "name": "Florence Pugh",
+        "photo": "/qqDsryavx9rwSMhDAxW6OC7oNQg.jpg",
+        "role": "Princess Irulan"
+      },
+      {
+        "id": 543530,
+        "name": "Dave Bautista",
+        "photo": "/snk6JiXOOoRjPtHU5VMoy6qbd32.jpg",
+        "role": "Beast Rabban"
+      },
+      {
+        "id": 4690,
+        "name": "Christopher Walken",
+        "photo": "/ApgDL7nudR9T2GpjCG4vESgymO2.jpg",
+        "role": "Emperor"
+      }
+    ],
+    "rating": 8.4,
+    "votes": 810214,
+    "year": 2024,
+    "runtime": 166,
+    "originalTitle": "Dune: Part Two",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama"
+    ],
+    "trailer": "Way9Dexny3w",
+    "directors": [
+      {
+        "key": "person:137427",
+        "id": 137427,
+        "name": "Denis Villeneuve",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 157336,
+    "imdbId": "tt0816692",
+    "type": "movie",
+    "key": "movie:157336",
+    "title": "Interstellar",
+    "poster": "/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+    "backdrop": "/8sNiAPPYU14PUepFNeSNGUTiHW.jpg",
+    "overview": "The adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage.",
+    "date": "2014-11-06",
+    "cast": [
+      {
+        "id": 10297,
+        "name": "Matthew McConaughey"
+      },
+      {
+        "id": 1813,
+        "name": "Anne Hathaway"
+      },
+      {
+        "id": 3895,
+        "name": "Michael Caine"
+      },
+      {
+        "id": 83002,
+        "name": "Jessica Chastain"
+      },
+      {
+        "id": 1893,
+        "name": "Casey Affleck"
+      },
+      {
+        "id": 8210,
+        "name": "Wes Bentley"
+      },
+      {
+        "id": 17052,
+        "name": "Topher Grace"
+      },
+      {
+        "id": 851784,
+        "name": "Mackenzie Foy"
+      },
+      {
+        "id": 9560,
+        "name": "Ellen Burstyn"
+      }
+    ],
+    "rating": 8.7,
+    "votes": 2640356,
+    "year": 2014,
+    "runtime": 169,
+    "originalTitle": "Interstellar",
+    "genres": [
+      "Adventure",
+      "Sci-Fi"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0634240",
+        "name": "Christopher Nolan",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 872585,
+    "imdbId": "tt15398776",
+    "type": "movie",
+    "key": "movie:872585",
+    "title": "Oppenheimer",
+    "poster": "/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+    "backdrop": "/neeNHeXjMF5fXoCJRsOmkNGC7q.jpg",
+    "overview": "The story of J. Robert Oppenheimer's role in the development of the atomic bomb during World War II.",
+    "date": "2023-07-20",
+    "cast": [
+      {
+        "id": 2037,
+        "name": "Cillian Murphy"
+      },
+      {
+        "id": 5081,
+        "name": "Emily Blunt"
+      },
+      {
+        "id": 1892,
+        "name": "Matt Damon"
+      },
+      {
+        "id": 3223,
+        "name": "Robert Downey Jr."
+      },
+      {
+        "id": 1373737,
+        "name": "Florence Pugh"
+      },
+      {
+        "id": 2299,
+        "name": "Josh Hartnett"
+      },
+      {
+        "id": 1893,
+        "name": "Casey Affleck"
+      },
+      {
+        "id": 17838,
+        "name": "Rami Malek"
+      },
+      {
+        "id": 11181,
+        "name": "Kenneth Branagh"
+      }
+    ],
+    "rating": 8.2,
+    "votes": 1115624,
+    "year": 2023,
+    "runtime": 180,
+    "originalTitle": "Oppenheimer",
+    "genres": [
+      "Biography",
+      "Drama",
+      "History"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0634240",
+        "name": "Christopher Nolan",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 329865,
+    "imdbId": "tt2543164",
+    "type": "movie",
+    "key": "movie:329865",
+    "title": "Arrival",
+    "poster": "/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg",
+    "backdrop": "/8MUZz7oPXQftFTslZpRP3CVMOoq.jpg",
+    "overview": "Taking place after alien crafts land around the world, an expert linguist is recruited by the military to determine whether they come in peace or are a threat.",
+    "date": "2016-11-10",
+    "cast": [
+      {
+        "id": 9273,
+        "name": "Amy Adams"
+      },
+      {
+        "id": 17604,
+        "name": "Jeremy Renner"
+      },
+      {
+        "id": 2178,
+        "name": "Forest Whitaker"
+      },
+      {
+        "id": 72873,
+        "name": "Michael Stuhlbarg"
+      },
+      {
+        "id": 225411,
+        "name": "Mark O'Brien"
+      },
+      {
+        "id": 21629,
+        "name": "Tzi Ma"
+      },
+      {
+        "id": 1646444,
+        "name": "Abigail Pniowsky"
+      },
+      {
+        "id": 1522166,
+        "name": "Julia Scarlett Dan"
+      },
+      {
+        "id": 1646448,
+        "name": "Jadyn Malone"
+      }
+    ],
+    "rating": 7.9,
+    "votes": 888619,
+    "year": 2016,
+    "runtime": 116,
+    "originalTitle": "Arrival",
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Sci-Fi"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0898288",
+        "name": "Denis Villeneuve",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 335984,
+    "imdbId": "tt1856101",
+    "type": "movie",
+    "key": "movie:335984",
+    "title": "Blade Runner 2049",
+    "poster": "/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg",
+    "backdrop": "/gNdLJU9TxrpGx4dkZidjys3fyy0.jpg",
+    "overview": "Thirty years after the events of the first film, a new blade runner, LAPD Officer K, unearths a long-buried secret that has the potential to plunge what's left of society into chaos. K's discovery leads him on a quest to find Rick Deckard, a former LAPD blade runner who has been missing for 30 years.",
+    "date": "2017-10-05",
+    "cast": [
+      {
+        "id": 584,
+        "name": "Philip K. Dick"
+      },
+      {
+        "id": 30614,
+        "name": "Ryan Gosling"
+      },
+      {
+        "id": 3,
+        "name": "Harrison Ford"
+      },
+      {
+        "id": 224513,
+        "name": "Ana de Armas"
+      },
+      {
+        "id": 543530,
+        "name": "Dave Bautista"
+      },
+      {
+        "id": 32,
+        "name": "Robin Wright"
+      },
+      {
+        "id": 104632,
+        "name": "Sylvia Hoeks"
+      },
+      {
+        "id": 1110405,
+        "name": "Mackenzie Davis"
+      },
+      {
+        "id": 7499,
+        "name": "Jared Leto"
+      }
+    ],
+    "rating": 8,
+    "votes": 778815,
+    "year": 2017,
+    "runtime": 164,
+    "originalTitle": "Blade Runner 2049",
+    "genres": [
+      "Action",
+      "Drama",
+      "Mystery"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0898288",
+        "name": "Denis Villeneuve",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 27205,
+    "imdbId": "tt1375666",
+    "type": "movie",
+    "key": "movie:27205",
+    "title": "Inception",
+    "poster": "/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg",
+    "backdrop": "/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg",
+    "overview": "Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old life as payment for a task considered to be impossible: \"inception\", the implantation of another person's idea into a target's subconscious.",
+    "date": "2010-07-22",
+    "cast": [
+      {
+        "id": 6193,
+        "name": "Leonardo DiCaprio"
+      },
+      {
+        "id": 24045,
+        "name": "Joseph Gordon-Levitt"
+      },
+      {
+        "id": 3899,
+        "name": "Ken Watanabe"
+      },
+      {
+        "id": 2524,
+        "name": "Tom Hardy"
+      },
+      {
+        "id": 27578,
+        "name": "Elliot Page"
+      },
+      {
+        "id": 95697,
+        "name": "Dileep Rao"
+      },
+      {
+        "id": 2037,
+        "name": "Cillian Murphy"
+      },
+      {
+        "id": 13022,
+        "name": "Tom Berenger"
+      },
+      {
+        "id": 8293,
+        "name": "Marion Cotillard"
+      }
+    ],
+    "rating": 8.8,
+    "votes": 2894107,
+    "year": 2010,
+    "runtime": 148,
+    "originalTitle": "Inception",
+    "genres": [
+      "Adventure",
+      "Sci-Fi",
+      "Thriller"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0634240",
+        "name": "Christopher Nolan",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 438631,
+    "imdbId": "tt1160419",
+    "type": "movie",
+    "key": "movie:438631",
+    "title": "Dune",
+    "poster": "/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg",
+    "backdrop": "/xS0g3s4blsiPmtpjjb7chFjI1ip.jpg",
+    "overview": "Paul Atreides, a brilliant and gifted young man born into a great destiny beyond his understanding, must travel to the most dangerous planet in the universe to ensure the future of his family and his people. As malevolent forces explode into conflict over the planet's exclusive supply of the most precious resource in existence - a commodity capable of unlocking humanity's greatest potential - only those who can conquer their fear will survive.",
+    "date": "2021-09-16",
+    "cast": [
+      {
+        "id": 12506,
+        "name": "Frank Herbert"
+      },
+      {
+        "id": 1190668,
+        "name": "Timothée Chalamet"
+      },
+      {
+        "id": 933238,
+        "name": "Rebecca Ferguson"
+      },
+      {
+        "id": 25072,
+        "name": "Oscar Isaac"
+      },
+      {
+        "id": 117642,
+        "name": "Jason Momoa"
+      },
+      {
+        "id": 1640,
+        "name": "Stellan Skarsgård"
+      },
+      {
+        "id": 196179,
+        "name": "Stephen McKinley Henderson"
+      },
+      {
+        "id": 16851,
+        "name": "Josh Brolin"
+      },
+      {
+        "id": 3810,
+        "name": "Javier Bardem"
+      }
+    ],
+    "rating": 8,
+    "votes": 1106644,
+    "year": 2021,
+    "runtime": 155,
+    "originalTitle": "Dune: Part One",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0898288",
+        "name": "Denis Villeneuve",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 76341,
+    "imdbId": "tt1392190",
+    "type": "movie",
+    "key": "movie:76341",
+    "title": "Mad Max: Fury Road",
+    "poster": "/ulcAi4dKpAjHwYGS08vNyx9H6I9.jpg",
+    "backdrop": "/uT895WNwm0aIJRtGizcQhrejWUo.jpg",
+    "overview": "An apocalyptic story set in the furthest reaches of our planet, in a stark desert landscape where humanity is broken, and most everyone is crazed fighting for the necessities of life. Within this world exist two rebels on the run who just might be able to restore order.",
+    "date": "2015-05-14",
+    "cast": [
+      {
+        "id": 2524,
+        "name": "Tom Hardy"
+      },
+      {
+        "id": 6885,
+        "name": "Charlize Theron"
+      },
+      {
+        "id": 3292,
+        "name": "Nicholas Hoult"
+      },
+      {
+        "id": 26060,
+        "name": "Hugh Keays-Byrne"
+      },
+      {
+        "id": 1056053,
+        "name": "Josh Helman"
+      },
+      {
+        "id": 24898,
+        "name": "Nathan Jones"
+      },
+      {
+        "id": 37153,
+        "name": "Zoë Kravitz"
+      },
+      {
+        "id": 236048,
+        "name": "Rosie Huntington-Whiteley"
+      },
+      {
+        "id": 98522,
+        "name": "Riley Keough"
+      }
+    ],
+    "rating": 8.1,
+    "votes": 1228970,
+    "year": 2015,
+    "runtime": 120,
+    "originalTitle": "Mad Max: Fury Road",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Sci-Fi"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0004306",
+        "name": "George Miller",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 475557,
+    "imdbId": "tt7286456",
+    "type": "movie",
+    "key": "movie:475557",
+    "title": "Joker",
+    "poster": "/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg",
+    "backdrop": "/rlay2M5QYvi6igbGcFjq8jxeusY.jpg",
+    "overview": "During the 1980s, a failed stand-up comedian is driven insane and turns to a life of crime and chaos in Gotham City while becoming an infamous psychopathic crime figure.",
+    "date": "2019-10-03",
+    "cast": [
+      {
+        "id": 198034,
+        "name": "Bill Finger"
+      },
+      {
+        "id": 1356195,
+        "name": "Jerry Robinson"
+      },
+      {
+        "id": 73421,
+        "name": "Joaquin Phoenix"
+      },
+      {
+        "id": 380,
+        "name": "Robert De Niro"
+      },
+      {
+        "id": 1545693,
+        "name": "Zazie Beetz"
+      },
+      {
+        "id": 4432,
+        "name": "Frances Conroy"
+      },
+      {
+        "id": 16841,
+        "name": "Brett Cullen"
+      },
+      {
+        "id": 74242,
+        "name": "Shea Whigham"
+      },
+      {
+        "id": 121718,
+        "name": "Bill Camp"
+      }
+    ],
+    "rating": 8.3,
+    "votes": 1739546,
+    "year": 2019,
+    "runtime": 122,
+    "originalTitle": "Joker",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0680846",
+        "name": "Todd Phillips",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 496243,
+    "imdbId": "tt6751668",
+    "type": "movie",
+    "key": "movie:496243",
+    "title": "Parasite",
+    "poster": "/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+    "backdrop": "/hiKmpZMGZsrkA3cdce8a7Dpos1j.jpg",
+    "overview": "All unemployed, Ki-taek's family takes peculiar interest in the wealthy and glamorous Parks for their livelihood until they get entangled in an unexpected incident.",
+    "date": "2019-11-28",
+    "cast": [
+      {
+        "id": 20738,
+        "name": "Song Kang-ho"
+      },
+      {
+        "id": 115290,
+        "name": "Lee Sun-kyun"
+      },
+      {
+        "id": 556435,
+        "name": "Cho Yeo-jeong"
+      },
+      {
+        "id": 1255881,
+        "name": "Choi Woo-shik"
+      },
+      {
+        "id": 1442583,
+        "name": "Park So-dam"
+      },
+      {
+        "id": 1572354,
+        "name": "Lee Jung-eun"
+      },
+      {
+        "id": 2158882,
+        "name": "Jang Hye-jin"
+      },
+      {
+        "id": 1694435,
+        "name": "Park Myung-hoon"
+      },
+      {
+        "id": 1418762,
+        "name": "Jung Zi-so"
+      }
+    ],
+    "rating": 8.5,
+    "votes": 1211722,
+    "year": 2019,
+    "runtime": 132,
+    "originalTitle": "Gisaengchung",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0094435",
+        "name": "Bong Joon Ho",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 372058,
+    "imdbId": "tt5311514",
+    "type": "movie",
+    "key": "movie:372058",
+    "title": "Your Name.",
+    "poster": "/vfJFJPepRKapMd5G2ro7klIRysq.jpg",
+    "backdrop": "/mMtUybQ6hL24FXo0F3Z4j2KG7kZ.jpg",
+    "overview": "High schoolers Mitsuha and Taki are complete strangers living separate lives. But one night, they suddenly switch places. Mitsuha wakes up in Taki’s body, and he in hers. This bizarre occurrence continues to happen randomly, and the two must adjust their lives around each other.",
+    "date": "2017-11-02",
+    "cast": [
+      {
+        "id": 225730,
+        "name": "Ryunosuke Kamiki"
+      },
+      {
+        "id": 1369100,
+        "name": "Mone Kamishiraishi"
+      },
+      {
+        "id": 1668610,
+        "name": "Ryo Narita"
+      },
+      {
+        "id": 936275,
+        "name": "Aoi Yuki"
+      },
+      {
+        "id": 1210634,
+        "name": "Nobunaga Shimazaki"
+      },
+      {
+        "id": 1324666,
+        "name": "Kaito Ishikawa"
+      },
+      {
+        "id": 1344919,
+        "name": "Kanon Tani"
+      },
+      {
+        "id": 219659,
+        "name": "Masaki Terasoma"
+      },
+      {
+        "id": 148447,
+        "name": "Sayaka Ohara"
+      }
+    ],
+    "rating": 8.4,
+    "votes": 411393,
+    "year": 2016,
+    "runtime": 106,
+    "originalTitle": "Kimi no na wa.",
+    "genres": [
+      "Animation",
+      "Drama",
+      "Fantasy"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm1396121",
+        "name": "Makoto Shinkai",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 569094,
+    "imdbId": "tt9362722",
+    "type": "movie",
+    "key": "movie:569094",
+    "title": "Spider-Man: Across the Spider-Verse",
+    "poster": "/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
+    "backdrop": "/kVd3a9YeLGkoeR50jGEXM6EqseS.jpg",
+    "overview": "After reuniting with Gwen Stacy, Brooklyn’s full-time, friendly neighborhood Spider-Man is catapulted across the Multiverse, where he encounters the Spider Society, a team of Spider-People charged with protecting the Multiverse's very existence. But when the heroes clash on how to handle a new threat, Miles finds himself pitted against the other Spiders and must set out on his own to save those he loves most.",
+    "date": "2023-06-01",
+    "cast": [
+      {
+        "id": 107446,
+        "name": "Phil Lord"
+      },
+      {
+        "id": 155267,
+        "name": "Christopher Miller"
+      },
+      {
+        "id": 57264,
+        "name": "David Callaham"
+      },
+      {
+        "id": 587506,
+        "name": "Shameik Moore"
+      },
+      {
+        "id": 130640,
+        "name": "Hailee Steinfeld"
+      },
+      {
+        "id": 25072,
+        "name": "Oscar Isaac"
+      },
+      {
+        "id": 226366,
+        "name": "Brian Tyree Henry"
+      },
+      {
+        "id": 141610,
+        "name": "Luna Lauren Vélez"
+      },
+      {
+        "id": 543505,
+        "name": "Jake Johnson"
+      }
+    ],
+    "rating": 8.5,
+    "votes": 564501,
+    "year": 2023,
+    "runtime": 140,
+    "originalTitle": "Spider-Man: Across the Spider-Verse",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Animation"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm1042511",
+        "name": "Justin K. Thompson",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1690966",
+        "name": "Joaquim Dos Santos",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm5358492",
+        "name": "Kemp Powers",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 155,
+    "imdbId": "tt0468569",
+    "type": "movie",
+    "key": "movie:155",
+    "title": "The Dark Knight",
+    "poster": "/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+    "backdrop": "/cfT29Im5VDvjE0RpyKOSdCKZal7.jpg",
+    "overview": "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos unleashed by a rising criminal mastermind known to the terrified citizens of Gotham as the Joker.",
+    "date": "2008-07-24",
+    "cast": [
+      {
+        "id": 3794,
+        "name": "Bob Kane"
+      },
+      {
+        "id": 3894,
+        "name": "Christian Bale"
+      },
+      {
+        "id": 1810,
+        "name": "Heath Ledger"
+      },
+      {
+        "id": 6383,
+        "name": "Aaron Eckhart"
+      },
+      {
+        "id": 3895,
+        "name": "Michael Caine"
+      },
+      {
+        "id": 1579,
+        "name": "Maggie Gyllenhaal"
+      },
+      {
+        "id": 64,
+        "name": "Gary Oldman"
+      },
+      {
+        "id": 192,
+        "name": "Morgan Freeman"
+      },
+      {
+        "id": 53651,
+        "name": "Monique Gabriela Curnen"
+      }
+    ],
+    "rating": 9.1,
+    "votes": 3255141,
+    "year": 2008,
+    "runtime": 152,
+    "originalTitle": "The Dark Knight",
+    "genres": [
+      "Crime",
+      "Thriller"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0634240",
+        "name": "Christopher Nolan",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 278,
+    "imdbId": "tt0111161",
+    "type": "movie",
+    "key": "movie:278",
+    "title": "The Shawshank Redemption",
+    "poster": "/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
+    "backdrop": "/v8xVDqt8uCul3c3mgx4VpGCwxJC.jpg",
+    "overview": "Imprisoned in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at the Shawshank prison, where he puts his accounting skills to work for an amoral warden. During his long stretch in prison, Dufresne comes to be admired by the other inmates -- including an older prisoner named Red -- for his integrity and unquenchable sense of hope.",
+    "date": "1995-03-02",
+    "cast": [
+      {
+        "id": 504,
+        "name": "Tim Robbins"
+      },
+      {
+        "id": 192,
+        "name": "Morgan Freeman"
+      },
+      {
+        "id": 4029,
+        "name": "Bob Gunton"
+      },
+      {
+        "id": 6573,
+        "name": "William Sadler"
+      },
+      {
+        "id": 6574,
+        "name": "Clancy Brown"
+      },
+      {
+        "id": 6575,
+        "name": "Gil Bellows"
+      },
+      {
+        "id": 6577,
+        "name": "James Whitmore"
+      },
+      {
+        "id": 6576,
+        "name": "Mark Rolston"
+      },
+      {
+        "id": 12645,
+        "name": "Jeffrey DeMunn"
+      }
+    ],
+    "rating": 9.3,
+    "votes": 3269565,
+    "year": 1994,
+    "runtime": 142,
+    "originalTitle": "The Shawshank Redemption",
+    "genres": [
+      "Drama"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0001104",
+        "name": "Frank Darabont",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 680,
+    "imdbId": "tt0110912",
+    "type": "movie",
+    "key": "movie:680",
+    "title": "Pulp Fiction",
+    "poster": "/vQWk5YBFWF4bZaofAbv0tShwBvQ.jpg",
+    "backdrop": "/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg",
+    "overview": "A burger-loving hit man, his philosophical partner, a drug-addled gangster's moll and a washed-up boxer converge in this sprawling, comedic crime caper. Their adventures unfurl in three stories that ingeniously trip back and forth in time.",
+    "date": "1994-12-01",
+    "cast": [
+      {
+        "id": 8891,
+        "name": "John Travolta"
+      },
+      {
+        "id": 2231,
+        "name": "Samuel L. Jackson"
+      },
+      {
+        "id": 139,
+        "name": "Uma Thurman"
+      },
+      {
+        "id": 62,
+        "name": "Bruce Willis"
+      },
+      {
+        "id": 10182,
+        "name": "Ving Rhames"
+      },
+      {
+        "id": 1037,
+        "name": "Harvey Keitel"
+      },
+      {
+        "id": 7036,
+        "name": "Eric Stoltz"
+      },
+      {
+        "id": 3129,
+        "name": "Tim Roth"
+      },
+      {
+        "id": 99,
+        "name": "Amanda Plummer"
+      }
+    ],
+    "rating": 8.8,
+    "votes": 2486410,
+    "year": 1994,
+    "runtime": 154,
+    "originalTitle": "Pulp Fiction",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0000233",
+        "name": "Quentin Tarantino",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 120,
+    "imdbId": "tt0120737",
+    "type": "movie",
+    "key": "movie:120",
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "poster": "/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",
+    "backdrop": "/oiwc338EoBgS4sEI2ixAny4KQKg.jpg",
+    "overview": "Young hobbit Frodo Baggins, after inheriting a mysterious ring from his uncle Bilbo, must leave his home in order to keep it from falling into the hands of its evil creator. Along the way, a fellowship is formed to protect the ringbearer and make sure that the ring arrives at its final destination: Mt. Doom, the only place where it can be destroyed.",
+    "date": "2001-12-20",
+    "cast": [
+      {
+        "id": 129,
+        "name": "J. R. R. Tolkien"
+      },
+      {
+        "id": 109,
+        "name": "Elijah Wood"
+      },
+      {
+        "id": 1327,
+        "name": "Ian McKellen"
+      },
+      {
+        "id": 110,
+        "name": "Viggo Mortensen"
+      },
+      {
+        "id": 1328,
+        "name": "Sean Astin"
+      },
+      {
+        "id": 65,
+        "name": "Ian Holm"
+      },
+      {
+        "id": 882,
+        "name": "Liv Tyler"
+      },
+      {
+        "id": 113,
+        "name": "Christopher Lee"
+      },
+      {
+        "id": 48,
+        "name": "Sean Bean"
+      }
+    ],
+    "rating": 8.9,
+    "votes": 2255853,
+    "year": 2001,
+    "runtime": 178,
+    "originalTitle": "The Lord of the Rings: The Fellowship of the Ring",
+    "genres": [
+      "Adventure",
+      "Drama",
+      "Fantasy"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0001392",
+        "name": "Peter Jackson",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 103,
+    "imdbId": "tt0075314",
+    "type": "movie",
+    "key": "movie:103",
+    "title": "Taxi Driver",
+    "poster": "/ekstpH614fwDX8DUln1a2Opz0N8.jpg",
+    "backdrop": "/9uddYYTNcLWpzUkl5iw1RUYhLhY.jpg",
+    "overview": "Suffering from insomnia, disturbed loner Travis Bickle takes a job as a New York City cabbie, haunting the streets nightly, growing increasingly detached from reality as he dreams of cleaning up the filthy city.",
+    "date": "1976-07-01",
+    "cast": [
+      {
+        "id": 380,
+        "name": "Robert De Niro"
+      },
+      {
+        "id": 1038,
+        "name": "Jodie Foster"
+      },
+      {
+        "id": 1036,
+        "name": "Cybill Shepherd"
+      },
+      {
+        "id": 1037,
+        "name": "Harvey Keitel"
+      },
+      {
+        "id": 1039,
+        "name": "Peter Boyle"
+      },
+      {
+        "id": 1040,
+        "name": "Leonard Harris"
+      },
+      {
+        "id": 13,
+        "name": "Albert Brooks"
+      },
+      {
+        "id": 1041,
+        "name": "Diahnne Abbott"
+      },
+      {
+        "id": 1042,
+        "name": "Frank Adu"
+      }
+    ],
+    "rating": 8.2,
+    "votes": 1050295,
+    "year": 1976,
+    "runtime": 114,
+    "originalTitle": "Taxi Driver",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0000217",
+        "name": "Martin Scorsese",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 244786,
+    "imdbId": "tt2582802",
+    "type": "movie",
+    "key": "movie:244786",
+    "title": "Whiplash",
+    "poster": "/7fn624j5lj3xTme2SgiLCeuedmO.jpg",
+    "backdrop": "/fRGxZuo7jJUWQsVg9PREb98Aclp.jpg",
+    "overview": "Under the direction of a ruthless instructor, a talented young drummer begins to pursue perfection at any cost, even his humanity.",
+    "date": "2014-11-13",
+    "cast": [
+      {
+        "id": 996701,
+        "name": "Miles Teller"
+      },
+      {
+        "id": 18999,
+        "name": "J.K. Simmons"
+      },
+      {
+        "id": 781,
+        "name": "Paul Reiser"
+      },
+      {
+        "id": 129104,
+        "name": "Melissa Benoist"
+      },
+      {
+        "id": 970216,
+        "name": "Austin Stowell"
+      },
+      {
+        "id": 1451540,
+        "name": "Nate Lang"
+      },
+      {
+        "id": 15824,
+        "name": "Chris Mulkey"
+      },
+      {
+        "id": 53454,
+        "name": "Damon Gupton"
+      },
+      {
+        "id": 1212459,
+        "name": "Suanne Spoke"
+      }
+    ],
+    "rating": 8.5,
+    "votes": 1195336,
+    "year": 2014,
+    "runtime": 106,
+    "originalTitle": "Whiplash",
+    "genres": [
+      "Drama",
+      "Music"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm3227090",
+        "name": "Damien Chazelle",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 545611,
+    "imdbId": "tt6710474",
+    "type": "movie",
+    "key": "movie:545611",
+    "title": "Everything Everywhere All at Once",
+    "poster": "/u68AjlvlutfEIcpmbYpKcdi09ut.jpg",
+    "backdrop": "/fIwiFha3WPu5nHkBeMQ4GzEk0Hv.jpg",
+    "overview": "An aging Chinese immigrant is swept up in an insane adventure, where she alone can save what's important to her by connecting with the lives she could have led in other universes.",
+    "date": "2022-03-31",
+    "cast": [
+      {
+        "id": 1620,
+        "name": "Michelle Yeoh"
+      },
+      {
+        "id": 1381186,
+        "name": "Stephanie Hsu"
+      },
+      {
+        "id": 690,
+        "name": "Ke Huy Quan"
+      },
+      {
+        "id": 20904,
+        "name": "James Hong"
+      },
+      {
+        "id": 8944,
+        "name": "Jamie Lee Curtis"
+      },
+      {
+        "id": 1071151,
+        "name": "Tallie Medel"
+      },
+      {
+        "id": 213001,
+        "name": "Jenny Slate"
+      },
+      {
+        "id": 232499,
+        "name": "Harry Shum Jr."
+      },
+      {
+        "id": 1367122,
+        "name": "Biff Wiff"
+      }
+    ],
+    "rating": 7.7,
+    "votes": 667570,
+    "year": 2022,
+    "runtime": 139,
+    "originalTitle": "Everything Everywhere All at Once",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm3215397",
+        "name": "Daniel Scheinert",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm3453283",
+        "name": "Daniel Kwan",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 313369,
+    "imdbId": "tt3783958",
+    "type": "movie",
+    "key": "movie:313369",
+    "title": "La La Land",
+    "poster": "/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",
+    "backdrop": "/nlPCdZlHtRNcF6C9hzUH4ebmV1w.jpg",
+    "overview": "Mia, an aspiring actress, serves lattes to movie stars in between auditions and Sebastian, a jazz musician, scrapes by playing cocktail party gigs in dingy bars, but as success mounts they are faced with decisions that begin to fray the fragile fabric of their love affair, and the dreams they worked so hard to maintain in each other threaten to rip them apart.",
+    "date": "2016-12-22",
+    "cast": [
+      {
+        "id": 30614,
+        "name": "Ryan Gosling"
+      },
+      {
+        "id": 54693,
+        "name": "Emma Stone"
+      },
+      {
+        "id": 113461,
+        "name": "John Legend"
+      },
+      {
+        "id": 14892,
+        "name": "Rosemarie DeWitt"
+      },
+      {
+        "id": 168877,
+        "name": "Finn Wittrock"
+      },
+      {
+        "id": 1486488,
+        "name": "Callie Hernandez"
+      },
+      {
+        "id": 1457238,
+        "name": "Sonoya Mizuno"
+      },
+      {
+        "id": 1427680,
+        "name": "Jessica Rothe"
+      },
+      {
+        "id": 16857,
+        "name": "Tom Everett Scott"
+      }
+    ],
+    "rating": 8,
+    "votes": 786103,
+    "year": 2016,
+    "runtime": 128,
+    "originalTitle": "La La Land",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Music"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm3227090",
+        "name": "Damien Chazelle",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 419430,
+    "imdbId": "tt5052448",
+    "type": "movie",
+    "key": "movie:419430",
+    "title": "Get Out",
+    "poster": "/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg",
+    "backdrop": "/bBQHALHRAaaORlPNXv7fNcRXYdx.jpg",
+    "overview": "Chris and his girlfriend Rose go upstate to visit her parents for the weekend. At first, Chris reads the family's overly accommodating behavior as nervous attempts to deal with their daughter's interracial relationship, but as the weekend progresses, a series of increasingly disturbing discoveries lead him to a truth that he never could have imagined.",
+    "date": "2017-04-20",
+    "cast": [
+      {
+        "id": 206919,
+        "name": "Daniel Kaluuya"
+      },
+      {
+        "id": 1255540,
+        "name": "Allison Williams"
+      },
+      {
+        "id": 2229,
+        "name": "Catherine Keener"
+      },
+      {
+        "id": 11367,
+        "name": "Bradley Whitford"
+      },
+      {
+        "id": 572541,
+        "name": "Caleb Landry Jones"
+      },
+      {
+        "id": 1291961,
+        "name": "Marcus Henderson"
+      },
+      {
+        "id": 1660452,
+        "name": "Betty Gabriel"
+      },
+      {
+        "id": 1200864,
+        "name": "LaKeith Stanfield"
+      },
+      {
+        "id": 17401,
+        "name": "Stephen Root"
+      }
+    ],
+    "rating": 7.8,
+    "votes": 848044,
+    "year": 2017,
+    "runtime": 104,
+    "originalTitle": "Get Out",
+    "genres": [
+      "Horror",
+      "Mystery",
+      "Thriller"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm1443502",
+        "name": "Jordan Peele",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 493922,
+    "imdbId": "tt7784604",
+    "type": "movie",
+    "key": "movie:493922",
+    "title": "Hereditary",
+    "poster": "/4GFPuL14eXi66V96xBWY73Y9PfR.jpg",
+    "backdrop": "/pS9Aub8MPyQbENblGD8mHeaqMuv.jpg",
+    "overview": "When the matriarch of the Graham family passes away, her daughter begins to unravel cryptic and increasingly terrifying secrets about her ancestry.",
+    "date": "2018-06-14",
+    "cast": [
+      {
+        "id": 3051,
+        "name": "Toni Collette"
+      },
+      {
+        "id": 934281,
+        "name": "Alex Wolff"
+      },
+      {
+        "id": 5168,
+        "name": "Gabriel Byrne"
+      },
+      {
+        "id": 1945702,
+        "name": "Milly Shapiro"
+      },
+      {
+        "id": 43366,
+        "name": "Ann Dowd"
+      },
+      {
+        "id": 1969994,
+        "name": "Mallory Bechtel"
+      },
+      {
+        "id": 1969995,
+        "name": "Brock McKinney"
+      },
+      {
+        "id": 2064805,
+        "name": "Jake Brown"
+      },
+      {
+        "id": 1853997,
+        "name": "Morgan Lund"
+      }
+    ],
+    "rating": 7.3,
+    "votes": 479095,
+    "year": 2018,
+    "runtime": 127,
+    "originalTitle": "Hereditary",
+    "genres": [
+      "Drama",
+      "Horror",
+      "Mystery"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm4170048",
+        "name": "Ari Aster",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 210577,
+    "imdbId": "tt2267998",
+    "type": "movie",
+    "key": "movie:210577",
+    "title": "Gone Girl",
+    "poster": "/ts996lKsxvjkO2yiYG0ht4qAicO.jpg",
+    "backdrop": "/iWak7wT0j6ycCc8lKr4NBz9c7n5.jpg",
+    "overview": "With his wife's disappearance having become the focus of an intense media circus, a man sees the spotlight turned on him when it's suspected that he may not be innocent.",
+    "date": "2014-10-02",
+    "cast": [
+      {
+        "id": 880,
+        "name": "Ben Affleck"
+      },
+      {
+        "id": 10882,
+        "name": "Rosamund Pike"
+      },
+      {
+        "id": 41686,
+        "name": "Neil Patrick Harris"
+      },
+      {
+        "id": 80602,
+        "name": "Tyler Perry"
+      },
+      {
+        "id": 1308445,
+        "name": "Carrie Coon"
+      },
+      {
+        "id": 21165,
+        "name": "Kim Dickens"
+      },
+      {
+        "id": 11663,
+        "name": "Patrick Fugit"
+      },
+      {
+        "id": 15412,
+        "name": "David Clennon"
+      },
+      {
+        "id": 52878,
+        "name": "Lisa Banes"
+      }
+    ],
+    "rating": 8.1,
+    "votes": 1197651,
+    "year": 2014,
+    "runtime": 149,
+    "originalTitle": "Gone Girl",
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Thriller"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0000399",
+        "name": "David Fincher",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 146233,
+    "imdbId": "tt1392214",
+    "type": "movie",
+    "key": "movie:146233",
+    "title": "Prisoners",
+    "poster": "/uhviyknTT5cEQXbn6vWIqfM4vGm.jpg",
+    "backdrop": "/3RFmTz5h2UuFWEV4oH00XICBR9y.jpg",
+    "overview": "After his six-year-old daughter is abducted, a desperate father takes justice into his own hands when he loses faith in the detective leading the investigation, setting both men on a collision course as the search descends into obsession and moral compromise.",
+    "date": "2013-09-19",
+    "cast": [
+      {
+        "id": 6968,
+        "name": "Hugh Jackman"
+      },
+      {
+        "id": 131,
+        "name": "Jake Gyllenhaal"
+      },
+      {
+        "id": 19492,
+        "name": "Viola Davis"
+      },
+      {
+        "id": 49,
+        "name": "Maria Bello"
+      },
+      {
+        "id": 18288,
+        "name": "Terrence Howard"
+      },
+      {
+        "id": 6832,
+        "name": "Melissa Leo"
+      },
+      {
+        "id": 17142,
+        "name": "Paul Dano"
+      },
+      {
+        "id": 112476,
+        "name": "Dylan Minnette"
+      },
+      {
+        "id": 587036,
+        "name": "Zoë Soul"
+      }
+    ],
+    "rating": 8.2,
+    "votes": 971668,
+    "year": 2013,
+    "runtime": 153,
+    "originalTitle": "Prisoners",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mystery"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0898288",
+        "name": "Denis Villeneuve",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 106646,
+    "imdbId": "tt0993846",
+    "type": "movie",
+    "key": "movie:106646",
+    "title": "The Wolf of Wall Street",
+    "poster": "/kW9LmvYHAaS9iA0tHmZVq8hQYoq.jpg",
+    "backdrop": "/7Nwnmyzrtd0FkcRyPqmdzTPppQa.jpg",
+    "overview": "A New York stockbroker refuses to cooperate in a large securities fraud case involving corruption on Wall Street, corporate banking world and mob infiltration. Based on Jordan Belfort's autobiography.",
+    "date": "2014-01-09",
+    "cast": [
+      {
+        "id": 6193,
+        "name": "Leonardo DiCaprio"
+      },
+      {
+        "id": 21007,
+        "name": "Jonah Hill"
+      },
+      {
+        "id": 234352,
+        "name": "Margot Robbie"
+      },
+      {
+        "id": 10297,
+        "name": "Matthew McConaughey"
+      },
+      {
+        "id": 3497,
+        "name": "Kyle Chandler"
+      },
+      {
+        "id": 3026,
+        "name": "Rob Reiner"
+      },
+      {
+        "id": 19498,
+        "name": "Jon Bernthal"
+      },
+      {
+        "id": 15277,
+        "name": "Jon Favreau"
+      },
+      {
+        "id": 56024,
+        "name": "Jean Dujardin"
+      }
+    ],
+    "rating": 8.2,
+    "votes": 1841569,
+    "year": 2013,
+    "runtime": 180,
+    "originalTitle": "The Wolf of Wall Street",
+    "genres": [
+      "Biography",
+      "Comedy",
+      "Crime"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0000217",
+        "name": "Martin Scorsese",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 150540,
+    "imdbId": "tt2096673",
+    "type": "movie",
+    "key": "movie:150540",
+    "title": "Inside Out",
+    "poster": "/2H1TmgdfNtsKlU9jKdeNyYL5y8T.jpg",
+    "backdrop": "/jJKZaTBNenlFclQyjrnvzkRmvWE.jpg",
+    "overview": "When 11-year-old Riley moves to a new city, her Emotions team up to help her through the transition. Joy, Fear, Anger, Disgust and Sadness work together, but when Joy and Sadness get lost, they must journey through unfamiliar places to get back home.",
+    "date": "2015-07-15",
+    "cast": [
+      {
+        "id": 56322,
+        "name": "Amy Poehler"
+      },
+      {
+        "id": 169200,
+        "name": "Phyllis Smith"
+      },
+      {
+        "id": 21125,
+        "name": "Richard Kind"
+      },
+      {
+        "id": 19278,
+        "name": "Bill Hader"
+      },
+      {
+        "id": 59258,
+        "name": "Lewis Black"
+      },
+      {
+        "id": 125167,
+        "name": "Mindy Kaling"
+      },
+      {
+        "id": 1371894,
+        "name": "Kaitlyn Dias"
+      },
+      {
+        "id": 2882,
+        "name": "Diane Lane"
+      },
+      {
+        "id": 6677,
+        "name": "Kyle MacLachlan"
+      }
+    ],
+    "rating": 8.1,
+    "votes": 940435,
+    "year": 2015,
+    "runtime": 95,
+    "originalTitle": "Inside Out",
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Comedy"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0215455",
+        "name": "Ronnie Del Carmen",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0230032",
+        "name": "Pete Docter",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 976573,
+    "imdbId": "tt15789038",
+    "type": "movie",
+    "key": "movie:976573",
+    "title": "Elemental",
+    "poster": "/4Y1WNkd88JXmGfhtWR7dmDAo1T2.jpg",
+    "backdrop": "/4fLZUr1e65hKPPVw0R3PmKFKxj1.jpg",
+    "overview": "In a city where fire, water, land and air residents live together, a fiery young woman and a go-with-the-flow guy will discover something elemental: how much they have in common.",
+    "date": "2023-07-12",
+    "cast": [
+      {
+        "id": 1222181,
+        "name": "Brenda Hsueh"
+      },
+      {
+        "id": 1087262,
+        "name": "Leah Lewis"
+      },
+      {
+        "id": 1639848,
+        "name": "Mamoudou Athie"
+      },
+      {
+        "id": 1236458,
+        "name": "Ronnie del Carmen"
+      },
+      {
+        "id": 2073564,
+        "name": "Shila Ommi"
+      },
+      {
+        "id": 63234,
+        "name": "Wendi McLendon-Covey"
+      },
+      {
+        "id": 11514,
+        "name": "Catherine O'Hara"
+      },
+      {
+        "id": 3983226,
+        "name": "Mason Wertheimer"
+      },
+      {
+        "id": 1217619,
+        "name": "Ronobir Lahiri"
+      }
+    ],
+    "rating": 7,
+    "votes": 171787,
+    "year": 2023,
+    "runtime": 101,
+    "originalTitle": "Elemental",
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Comedy"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0812307",
+        "name": "Peter Sohn",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 37799,
+    "imdbId": "tt1285016",
+    "type": "movie",
+    "key": "movie:37799",
+    "title": "The Social Network",
+    "poster": "/n0ybibhJtQ5icDqTp8eRytcIHJx.jpg",
+    "backdrop": "/1PXwh3nJzgRkkYnqfWInJNypeL4.jpg",
+    "overview": "In 2003, Harvard undergrad and computer programmer Mark Zuckerberg begins work on a new concept that eventually turns into the global social network known as Facebook. Six years later, Mark is one of the youngest billionaires ever, but his unprecedented success leads to both personal and legal complications when he ends up on the receiving end of two lawsuits, one involving his former friend.",
+    "date": "2010-10-28",
+    "cast": [
+      {
+        "id": 44735,
+        "name": "Jesse Eisenberg"
+      },
+      {
+        "id": 37625,
+        "name": "Andrew Garfield"
+      },
+      {
+        "id": 53807,
+        "name": "Armie Hammer"
+      },
+      {
+        "id": 12111,
+        "name": "Justin Timberlake"
+      },
+      {
+        "id": 108916,
+        "name": "Rooney Mara"
+      },
+      {
+        "id": 2978,
+        "name": "Max Minghella"
+      },
+      {
+        "id": 88123,
+        "name": "Brenda Song"
+      },
+      {
+        "id": 928532,
+        "name": "Josh Pence"
+      },
+      {
+        "id": 80591,
+        "name": "Rashida Jones"
+      }
+    ],
+    "rating": 7.8,
+    "votes": 836045,
+    "year": 2010,
+    "runtime": 120,
+    "originalTitle": "The Social Network",
+    "genres": [
+      "Biography",
+      "Drama"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0000399",
+        "name": "David Fincher",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 1061474,
+    "imdbId": "tt5950044",
+    "type": "movie",
+    "key": "movie:1061474",
+    "title": "Superman",
+    "poster": "/ombsmhYUqR4qqOLOxAyr5V8hbyv.jpg",
+    "backdrop": "/eGX66zonvc4bXg3rM08RUxdYSDx.jpg",
+    "overview": "Superman, a journalist in Metropolis, embarks on a journey to reconcile his Kryptonian heritage with his human upbringing as Clark Kent.",
+    "date": "2025-07-10",
+    "cast": [
+      {
+        "id": 1785590,
+        "name": "David Corenswet"
+      },
+      {
+        "id": 993774,
+        "name": "Rachel Brosnahan"
+      },
+      {
+        "id": 3292,
+        "name": "Nicholas Hoult"
+      },
+      {
+        "id": 39391,
+        "name": "Edi Gathegi"
+      },
+      {
+        "id": 51797,
+        "name": "Nathan Fillion"
+      },
+      {
+        "id": 1428070,
+        "name": "Isabela Merced"
+      },
+      {
+        "id": 1601451,
+        "name": "María Gabriela de Faría"
+      },
+      {
+        "id": 61263,
+        "name": "Skyler Gisondo"
+      },
+      {
+        "id": 21088,
+        "name": "Alan Tudyk"
+      }
+    ],
+    "rating": 7,
+    "votes": 456724,
+    "year": 2025,
+    "runtime": 129,
+    "originalTitle": "Superman",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Sci-Fi"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0348181",
+        "name": "James Gunn",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 1022789,
+    "imdbId": "tt22022452",
+    "type": "movie",
+    "key": "movie:1022789",
+    "title": "Inside Out 2",
+    "poster": "/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg",
+    "backdrop": "/p5ozvmdgsmbWe0H8Xk7Rc8SCwAB.jpg",
+    "overview": "Teenager Riley's mind headquarters is undergoing a sudden demolition to make room for something entirely unexpected: new Emotions! Joy, Sadness, Anger, Fear and Disgust, who’ve long been running a successful operation by all accounts, aren’t sure how to feel when Anxiety shows up. And it looks like she’s not alone.",
+    "date": "2024-07-17",
+    "cast": [
+      {
+        "id": 56322,
+        "name": "Amy Poehler"
+      },
+      {
+        "id": 1903874,
+        "name": "Maya Hawke"
+      },
+      {
+        "id": 3020876,
+        "name": "Kensington Tallman"
+      },
+      {
+        "id": 51998,
+        "name": "Liza Lapira"
+      },
+      {
+        "id": 25147,
+        "name": "Tony Hale"
+      },
+      {
+        "id": 59258,
+        "name": "Lewis Black"
+      },
+      {
+        "id": 169200,
+        "name": "Phyllis Smith"
+      },
+      {
+        "id": 2195140,
+        "name": "Ayo Edebiri"
+      },
+      {
+        "id": 1469135,
+        "name": "Lilimar"
+      }
+    ],
+    "rating": 7.5,
+    "votes": 264406,
+    "year": 2024,
+    "runtime": 96,
+    "originalTitle": "Inside Out 2",
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Comedy"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm1626375",
+        "name": "Kelsey Mann",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 786892,
+    "imdbId": "tt12037194",
+    "type": "movie",
+    "key": "movie:786892",
+    "title": "Furiosa: A Mad Max Saga",
+    "poster": "/iADOJ8Zymht2JPMoy3R7xceZprc.jpg",
+    "backdrop": "/raph7qjAGTMXaIjVxt6ZDSXRzUr.jpg",
+    "overview": "As the world falls, young Furiosa is snatched from the Green Place of Many Mothers into the hands of a great biker horde led by the warlord Dementus. Sweeping through the wasteland, they encounter the citadel presided over by Immortan Joe. The two tyrants wage war for dominance, and Furiosa must survive many trials as she puts together the means to find her way home.",
+    "date": "2024-05-23",
+    "cast": [
+      {
+        "id": 1397778,
+        "name": "Anya Taylor-Joy"
+      },
+      {
+        "id": 74568,
+        "name": "Chris Hemsworth"
+      },
+      {
+        "id": 52891,
+        "name": "Tom Burke"
+      },
+      {
+        "id": 2431565,
+        "name": "Alyla Browne"
+      },
+      {
+        "id": 148899,
+        "name": "George Shevtsov"
+      },
+      {
+        "id": 75122,
+        "name": "Lachy Hulme"
+      },
+      {
+        "id": 102603,
+        "name": "John Howard"
+      },
+      {
+        "id": 59117,
+        "name": "Angus Sampson"
+      },
+      {
+        "id": 4441956,
+        "name": "Charlee Fraser"
+      }
+    ],
+    "rating": 7.4,
+    "votes": 331594,
+    "year": 2024,
+    "runtime": 148,
+    "originalTitle": "Furiosa: A Mad Max Saga",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Sci-Fi"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0004306",
+        "name": "George Miller",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 1396,
+    "imdbId": "tt0903747",
+    "type": "tv",
+    "key": "tv:1396",
+    "title": "Breaking Bad",
+    "poster": "/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg",
+    "backdrop": "/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg",
+    "overview": "Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family's financial future at any cost as he enters the dangerous world of drugs and crime.",
+    "cast": [
+      {
+        "id": 17419,
+        "name": "Bryan Cranston"
+      },
+      {
+        "id": 84497,
+        "name": "Aaron Paul"
+      },
+      {
+        "id": 134531,
+        "name": "Anna Gunn"
+      },
+      {
+        "id": 209674,
+        "name": "RJ Mitte"
+      },
+      {
+        "id": 14329,
+        "name": "Dean Norris"
+      },
+      {
+        "id": 1217934,
+        "name": "Betsy Brandt"
+      },
+      {
+        "id": 59410,
+        "name": "Bob Odenkirk"
+      },
+      {
+        "id": 783,
+        "name": "Jonathan Banks"
+      },
+      {
+        "id": 61535,
+        "name": "Steven Michael Quezada"
+      }
+    ],
+    "rating": 9.5,
+    "votes": 2710294,
+    "year": 2008,
+    "runtime": 48,
+    "originalTitle": "Breaking Bad",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0001093",
+        "name": "John Dahl",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0002835",
+        "name": "Adam Bernstein",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0006853",
+        "name": "Tim Hunter",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0008971",
+        "name": "Phil Abraham",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0110644",
+        "name": "Tricia Brock",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0118778",
+        "name": "Colin Bucksey",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0186505",
+        "name": "Bryan Cranston",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0258066",
+        "name": "Félix Enríquez Alcalá",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0319213",
+        "name": "Vince Gilligan",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0332467",
+        "name": "Peter Gould",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0354024",
+        "name": "Charles Haid",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0400486",
+        "name": "Bronwen Hughes",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0426059",
+        "name": "Rian Johnson",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0533713",
+        "name": "Michelle MacLaren",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0568192",
+        "name": "Terry McDonough",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0570995",
+        "name": "Jim McKay",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0575389",
+        "name": "Peter Medak",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0719307",
+        "name": "Johan Renck",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0793062",
+        "name": "John Shiban",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0806252",
+        "name": "Michael Slovis",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0934525",
+        "name": "Scott Winant",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1028558",
+        "name": "Sam Catlin",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1041475",
+        "name": "Thomas Schnauz",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1720541",
+        "name": "David Slade",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm2297407",
+        "name": "George Mastras",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 100088,
+    "imdbId": "tt3581920",
+    "type": "tv",
+    "key": "tv:100088",
+    "title": "The Last of Us",
+    "poster": "/dmo6TYuuJgaYinXBPjrgG9mB5od.jpg",
+    "backdrop": "/lY2DhbA7Hy44fAKddr06UrXWWaQ.jpg",
+    "overview": "Twenty years after modern civilization has been destroyed, Joel, a hardened survivor, is hired to smuggle Ellie, a 14-year-old girl, out of an oppressive quarantine zone. What starts as a small job soon becomes a brutal, heartbreaking journey, as they both must traverse the United States and depend on each other for survival.",
+    "cast": [
+      {
+        "id": 1668004,
+        "name": "Bella Ramsey"
+      },
+      {
+        "id": 1253360,
+        "name": "Pedro Pascal"
+      },
+      {
+        "id": 111016,
+        "name": "Gabriel Luna"
+      },
+      {
+        "id": 1428070,
+        "name": "Isabela Merced"
+      },
+      {
+        "id": 2569691,
+        "name": "Young Mazino"
+      },
+      {
+        "id": 210773,
+        "name": "Rutina Wesley"
+      },
+      {
+        "id": 1151408,
+        "name": "Samuel Hoeksema"
+      },
+      {
+        "id": 1773397,
+        "name": "Danny Ramirez"
+      },
+      {
+        "id": 31512,
+        "name": "Robert John Burke"
+      }
+    ],
+    "rating": 8.4,
+    "votes": 757270,
+    "year": 2023,
+    "runtime": 50,
+    "originalTitle": "The Last of Us",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0007008",
+        "name": "David Petrarca",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0387486",
+        "name": "Peter Hoar",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0563301",
+        "name": "Craig Mazin",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0617042",
+        "name": "Mark Mylod",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0931724",
+        "name": "Stephen Williams",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1120092",
+        "name": "Jasmila Zbanic",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1637785",
+        "name": "Liza Johnson",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm2007278",
+        "name": "Jeremy Webb",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm2745490",
+        "name": "Nina Lopez-Corrado",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm3513341",
+        "name": "Kate Herron",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm3773654",
+        "name": "Neil Druckmann",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm4389150",
+        "name": "Ali Abbasi",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 94997,
+    "imdbId": "tt11198330",
+    "type": "tv",
+    "key": "tv:94997",
+    "title": "House of the Dragon",
+    "poster": "/7V0Ebks0GgpKvQ7QbLAIdX5dos4.jpg",
+    "backdrop": "/577eXC8wFQT0eUrJcgznSiFPRmk.jpg",
+    "overview": "The Targaryen dynasty is at the absolute apex of its power, with more than 15 dragons under their yoke. Most empires crumble from such heights. In the case of the Targaryens, their slow fall begins when King Viserys breaks with a century of tradition by naming his daughter Rhaenyra heir to the Iron Throne. But when Viserys later fathers a son, the court is shocked when Rhaenyra retains her status as his heir, and seeds of division sow friction across the realm.",
+    "cast": [
+      {
+        "id": 136532,
+        "name": "Matt Smith"
+      },
+      {
+        "id": 55412,
+        "name": "Steve Toussaint"
+      },
+      {
+        "id": 1457238,
+        "name": "Sonoya Mizuno"
+      },
+      {
+        "id": 2583704,
+        "name": "Fabien Frankel"
+      },
+      {
+        "id": 1584566,
+        "name": "Matthew Needham"
+      },
+      {
+        "id": 1526130,
+        "name": "Kurt Egyiawan"
+      },
+      {
+        "id": 1173984,
+        "name": "Olivia Cooke"
+      },
+      {
+        "id": 2121005,
+        "name": "Emma D'Arcy"
+      },
+      {
+        "id": 1829122,
+        "name": "Ewan Mitchell"
+      }
+    ],
+    "rating": 8.2,
+    "votes": 579228,
+    "year": 2022,
+    "runtime": 60,
+    "originalTitle": "House of the Dragon",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0003398",
+        "name": "Loni Peristere",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0453270",
+        "name": "Clare Kilner",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0661238",
+        "name": "Andrij Parekh",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0764601",
+        "name": "Miguel Sapochnik",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0851930",
+        "name": "Alan Taylor",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0944981",
+        "name": "Greg Yaitanes",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1203789",
+        "name": "Geeta Vasant Patel",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm2745490",
+        "name": "Nina Lopez-Corrado",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 66732,
+    "imdbId": "tt4574334",
+    "type": "tv",
+    "key": "tv:66732",
+    "title": "Stranger Things",
+    "poster": "/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg",
+    "backdrop": "/9P4IIMYY3HifqeruZq0ZZ9g7YUi.jpg",
+    "overview": "When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces, and one strange little girl.",
+    "cast": [
+      {
+        "id": 1920,
+        "name": "Winona Ryder"
+      },
+      {
+        "id": 35029,
+        "name": "David Harbour"
+      },
+      {
+        "id": 1356210,
+        "name": "Millie Bobby Brown"
+      },
+      {
+        "id": 1442069,
+        "name": "Finn Wolfhard"
+      },
+      {
+        "id": 1653291,
+        "name": "Gaten Matarazzo"
+      },
+      {
+        "id": 1474123,
+        "name": "Caleb McLaughlin"
+      },
+      {
+        "id": 1039011,
+        "name": "Natalia Dyer"
+      },
+      {
+        "id": 1448222,
+        "name": "Charlie Heaton"
+      },
+      {
+        "id": 1467219,
+        "name": "Joe Keery"
+      }
+    ],
+    "rating": 8.6,
+    "votes": 1758470,
+    "year": 2016,
+    "runtime": 60,
+    "originalTitle": "Stranger Things",
+    "genres": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0001104",
+        "name": "Frank Darabont",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0003802",
+        "name": "Uta Briesewitz",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0004056",
+        "name": "Andrew Stanton",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0030735",
+        "name": "Nimród Antal",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0506613",
+        "name": "Shawn Levy",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1819972",
+        "name": "Matt Duffer",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1819973",
+        "name": "Ross Duffer",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm3275942",
+        "name": "Rebecca Thomas",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 136315,
+    "imdbId": "tt14452776",
+    "type": "tv",
+    "key": "tv:136315",
+    "title": "The Bear",
+    "poster": "/eKfVzzEazSIjJMrw9ADa2x8ksLz.jpg",
+    "backdrop": "/aJtG4txtmiRHwAAqENQHZvBs6kY.jpg",
+    "overview": "Carmy, a young fine-dining chef, comes home to Chicago to run his family sandwich shop. As he fights to transform the shop and himself, he works alongside a rough-around-the-edges crew that ultimately reveal themselves as his chosen family.",
+    "cast": [
+      {
+        "id": 206905,
+        "name": "Jeremy Allen White"
+      },
+      {
+        "id": 21042,
+        "name": "Ebon Moss-Bachrach"
+      },
+      {
+        "id": 2195140,
+        "name": "Ayo Edebiri"
+      },
+      {
+        "id": 2320708,
+        "name": "Lionel Boyce"
+      },
+      {
+        "id": 1240486,
+        "name": "Abby Elliott"
+      },
+      {
+        "id": 59693,
+        "name": "Liza Colón-Zayas"
+      },
+      {
+        "id": 1646864,
+        "name": "Matty Matheson"
+      },
+      {
+        "id": 1472895,
+        "name": "Edwin Lee Gibson"
+      },
+      {
+        "id": 1531587,
+        "name": "Corey Hendrix"
+      }
+    ],
+    "rating": 8.5,
+    "votes": 331022,
+    "year": 2022,
+    "runtime": 1611,
+    "originalTitle": "The Bear",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0264421",
+        "name": "Duccio Fabbri",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1891632",
+        "name": "Janicza Bravo",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm3355108",
+        "name": "Joanna Calo",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm3846239",
+        "name": "Christopher Storer",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm3858973",
+        "name": "Ramy Youssef",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm8731249",
+        "name": "Ayo Edebiri",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 1399,
+    "imdbId": "tt0944947",
+    "type": "tv",
+    "key": "tv:1399",
+    "title": "Game of Thrones",
+    "poster": "/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
+    "backdrop": "/zZqpAXxVSBtxV9qPBcscfXBcL2w.jpg",
+    "overview": "Seven noble families fight for control of the mythical land of Westeros. Friction between the houses leads to full-scale war. All while a very ancient evil awakens in the farthest north. Amidst the war, a neglected military order of misfits, the Night's Watch, is all that stands between the realms of men and icy horrors beyond.",
+    "cast": [
+      {
+        "id": 22970,
+        "name": "Peter Dinklage"
+      },
+      {
+        "id": 239019,
+        "name": "Kit Harington"
+      },
+      {
+        "id": 12795,
+        "name": "Nikolaj Coster-Waldau"
+      },
+      {
+        "id": 17286,
+        "name": "Lena Headey"
+      },
+      {
+        "id": 1223786,
+        "name": "Emilia Clarke"
+      },
+      {
+        "id": 1181313,
+        "name": "Maisie Williams"
+      },
+      {
+        "id": 239020,
+        "name": "Isaac Hempstead Wright"
+      },
+      {
+        "id": 1001657,
+        "name": "Sophie Turner"
+      },
+      {
+        "id": 20508,
+        "name": "Iain Glen"
+      }
+    ],
+    "rating": 9.2,
+    "votes": 2688260,
+    "year": 2011,
+    "runtime": 60,
+    "originalTitle": "Game of Thrones",
+    "genres": [
+      "Drama",
+      "Fantasy"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0002399",
+        "name": "Alik Sakharov",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0007008",
+        "name": "David Petrarca",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0070474",
+        "name": "Jack Bender",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0336241",
+        "name": "Alex Graves",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0533713",
+        "name": "Michelle MacLaren",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0551076",
+        "name": "Neil Marshall",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0565336",
+        "name": "Tom McCarthy",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0590889",
+        "name": "Daniel Minahan",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0617042",
+        "name": "Mark Mylod",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0638354",
+        "name": "David Nutter",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0687964",
+        "name": "Jeremy Podeswa",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0755261",
+        "name": "Daniel Sackheim",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0764601",
+        "name": "Miguel Sapochnik",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0787687",
+        "name": "Matt Shakman",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0806252",
+        "name": "Michael Slovis",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0851930",
+        "name": "Alan Taylor",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0887700",
+        "name": "Timothy Van Patten",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1047532",
+        "name": "Brian Kirk",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1125275",
+        "name": "David Benioff",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1888967",
+        "name": "D.B. Weiss",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 95396,
+    "imdbId": "tt11280740",
+    "type": "tv",
+    "key": "tv:95396",
+    "title": "Severance",
+    "poster": "/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
+    "backdrop": "/ixgFmf1X59PUZam2qbAfskx2gQr.jpg",
+    "overview": "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives. When a mysterious colleague appears outside of work, it begins a journey to discover the truth about their jobs.",
+    "cast": [
+      {
+        "id": 36801,
+        "name": "Adam Scott"
+      },
+      {
+        "id": 973497,
+        "name": "Britt Lower"
+      },
+      {
+        "id": 2028037,
+        "name": "Tramell Tillman"
+      },
+      {
+        "id": 1838225,
+        "name": "Zach Cherry"
+      },
+      {
+        "id": 4687,
+        "name": "Patricia Arquette"
+      },
+      {
+        "id": 1569165,
+        "name": "Jen Tullock"
+      },
+      {
+        "id": 94797,
+        "name": "Dichen Lachman"
+      },
+      {
+        "id": 1241,
+        "name": "John Turturro"
+      },
+      {
+        "id": 4690,
+        "name": "Christopher Walken"
+      }
+    ],
+    "rating": 8.6,
+    "votes": 417309,
+    "year": 2022,
+    "runtime": 50,
+    "originalTitle": "Severance",
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Sci-Fi"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0001774",
+        "name": "Ben Stiller",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0003802",
+        "name": "Uta Briesewitz",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm2403495",
+        "name": "Samuel Donovan",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm3226379",
+        "name": "Kogonada",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm3911064",
+        "name": "Jessica Lee Gagné",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm5685519",
+        "name": "Aoife McArdle",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 348,
+    "imdbId": "tt0078748",
+    "type": "movie",
+    "key": "movie:348",
+    "title": "Alien",
+    "poster": "/vfrQk5IPloGg1v9Rzbh2Eg3VGyM.jpg",
+    "backdrop": "/gZbcm1ADEXuxs1TsBVOBdk4heGI.jpg",
+    "overview": "During its return to the earth, commercial spaceship Nostromo intercepts a distress signal from a distant planet. When a three-member team of the crew discovers a chamber containing thousands of eggs on the planet, a creature inside one of the eggs attacks an explorer. The entire crew is unaware of the impending nightmare set to descend upon them when the alien parasite planted inside its unfortunate host is birthed.",
+    "date": "1979-09-12",
+    "cast": [
+      {
+        "id": 4139,
+        "name": "Tom Skerritt"
+      },
+      {
+        "id": 10205,
+        "name": "Sigourney Weaver"
+      },
+      {
+        "id": 5047,
+        "name": "Veronica Cartwright"
+      },
+      {
+        "id": 5048,
+        "name": "Harry Dean Stanton"
+      },
+      {
+        "id": 5049,
+        "name": "John Hurt"
+      },
+      {
+        "id": 65,
+        "name": "Ian Holm"
+      },
+      {
+        "id": 5050,
+        "name": "Yaphet Kotto"
+      },
+      {
+        "id": 5051,
+        "name": "Bolaji Badejo"
+      },
+      {
+        "id": 5052,
+        "name": "Helen Horton"
+      }
+    ],
+    "rating": 8.4,
+    "votes": 1084799,
+    "year": 1979,
+    "runtime": 117,
+    "originalTitle": "Alien",
+    "genres": [
+      "Horror",
+      "Sci-Fi"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0000631",
+        "name": "Ridley Scott",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "imdbId": "tt0266543",
+    "type": "movie",
+    "key": "movie:12",
+    "title": "Finding Nemo",
+    "poster": "/eHuGQ10FUzK1mdOY69wF5pGgEf5.jpg",
+    "backdrop": "/eCynaAOgYYiw5yN5lBwz3IxqvaW.jpg",
+    "overview": "Nemo, an adventurous young clownfish, is unexpectedly taken from his Great Barrier Reef home to a dentist's office aquarium. It's up to his worrisome father Marlin and a friendly but forgetful fish Dory to bring Nemo home -- meeting vegetarian sharks, surfer dude turtles, hypnotic jellyfish, hungry seagulls, and more along the way.",
+    "date": "2003-11-27",
+    "cast": [
+      {
+        "id": 13,
+        "name": "Albert Brooks"
+      },
+      {
+        "id": 14,
+        "name": "Ellen DeGeneres"
+      },
+      {
+        "id": 12,
+        "name": "Alexander Gould"
+      },
+      {
+        "id": 5293,
+        "name": "Willem Dafoe"
+      },
+      {
+        "id": 118,
+        "name": "Geoffrey Rush"
+      },
+      {
+        "id": 18,
+        "name": "Brad Garrett"
+      },
+      {
+        "id": 19,
+        "name": "Allison Janney"
+      },
+      {
+        "id": 6168,
+        "name": "Austin Pendleton"
+      },
+      {
+        "id": 17401,
+        "name": "Stephen Root"
+      }
+    ],
+    "rating": 8.2,
+    "votes": 1233146,
+    "year": 2003,
+    "runtime": 100,
+    "originalTitle": "Finding Nemo",
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Comedy"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0004056",
+        "name": "Andrew Stanton",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0881279",
+        "name": "Lee Unkrich",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 42009,
+    "imdbId": "tt2085059",
+    "type": "tv",
+    "key": "tv:42009",
+    "title": "Black Mirror",
+    "poster": "/seN6rRfN0I6n8iDXjlSMk1QjNcq.jpg",
+    "backdrop": "/dg3OindVAGZBjlT3xYKqIAdukPL.jpg",
+    "overview": "Twisted tales run wild in this mind-bending anthology series that reveals humanity's worst traits, greatest innovations and more.",
+    "cast": [
+      {
+        "id": 88124,
+        "name": "Jesse Plemons"
+      },
+      {
+        "id": 204392,
+        "name": "Cristin Milioti"
+      },
+      {
+        "id": 22125,
+        "name": "Jimmi Simpson"
+      },
+      {
+        "id": 1579304,
+        "name": "Milanka Brooks"
+      },
+      {
+        "id": 1388917,
+        "name": "Osy Ikhile"
+      },
+      {
+        "id": 1951011,
+        "name": "Paul G. Raymond"
+      },
+      {
+        "id": 229606,
+        "name": "Monica Dolan"
+      },
+      {
+        "id": 3072,
+        "name": "Daniel Lapaine"
+      },
+      {
+        "id": 1344715,
+        "name": "Joshua James"
+      }
+    ],
+    "rating": 8.7,
+    "votes": 755593,
+    "year": 2011,
+    "runtime": 60,
+    "originalTitle": "Black Mirror",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mystery"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0000149",
+        "name": "Jodie Foster",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0003802",
+        "name": "Uta Briesewitz",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0369949",
+        "name": "James Hawes",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0383343",
+        "name": "Bryn Higgins",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0384825",
+        "name": "John Hillcoat",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0528186",
+        "name": "Euros Lyn",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0589284",
+        "name": "Sam Miller",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0870469",
+        "name": "Dan Trachtenberg",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0887700",
+        "name": "Timothy Van Patten",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0942504",
+        "name": "Joe Wright",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1142073",
+        "name": "Colm McCarthy",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1163264",
+        "name": "Otto Bathurst",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1220140",
+        "name": "James Watkins",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1259871",
+        "name": "John Crowley",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1347708",
+        "name": "Jakob Verbruggen",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1595284",
+        "name": "Toby Haynes",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1720541",
+        "name": "David Slade",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm2787176",
+        "name": "Owen Harris",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm2965282",
+        "name": "Brian Welsh",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm3205815",
+        "name": "Anne Sewitsky",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm3393440",
+        "name": "Carl Tibbetts",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm5294992",
+        "name": "Ally Pankiw",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm6468760",
+        "name": "Haolu Wang",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm8083193",
+        "name": "Christopher Barrett",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm8534614",
+        "name": "Luke Taylor",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 119051,
+    "imdbId": "tt13443470",
+    "type": "tv",
+    "key": "tv:119051",
+    "title": "Wednesday",
+    "poster": "/9PFonBhy4cQy7Jz20NpMygczOkv.jpg",
+    "backdrop": "/iHSwvRVsRyxpX7FE7GbviaDvgGZ.jpg",
+    "overview": "Smart, sarcastic and a little dead inside, Wednesday Addams investigates twisted mysteries while making new friends — and foes — at Nevermore Academy.",
+    "cast": [
+      {
+        "id": 974169,
+        "name": "Jenna Ortega"
+      },
+      {
+        "id": 2604515,
+        "name": "Emma Myers"
+      },
+      {
+        "id": 1911865,
+        "name": "Hunter Doohan"
+      },
+      {
+        "id": 2189049,
+        "name": "Joy Sunday"
+      },
+      {
+        "id": 3235624,
+        "name": "Moosa Mostafa"
+      },
+      {
+        "id": 1908241,
+        "name": "Georgie Farmer"
+      },
+      {
+        "id": 3235628,
+        "name": "Victor Dorobantu"
+      },
+      {
+        "id": 2571568,
+        "name": "Luyanda Unati Lewis-Nyawo"
+      },
+      {
+        "id": 4943343,
+        "name": "Oliver Watson"
+      }
+    ],
+    "rating": 8,
+    "votes": 515979,
+    "year": 2022,
+    "runtime": 45,
+    "originalTitle": "Wednesday",
+    "genres": [
+      "Comedy",
+      "Crime",
+      "Fantasy"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0000318",
+        "name": "Tim Burton",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0550931",
+        "name": "James Marshall",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1286340",
+        "name": "Angela Robinson",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1499979",
+        "name": "Gandja Monteiro",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm2161247",
+        "name": "Paco Cabezas",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 8592,
+    "imdbId": "tt1266020",
+    "type": "tv",
+    "key": "tv:8592",
+    "title": "Parks and Recreation",
+    "poster": "/5IOj62y2Eb2ngyYmEn1IJ7bFhzH.jpg",
+    "backdrop": "/v7FPlZuuwJZ6YwJggf3Jx5pZNAz.jpg",
+    "overview": "In an attempt to beautify her town — and advance her career — Leslie Knope, a mid-level bureaucrat in the Parks and Recreation Department of Pawnee, Indiana, takes on bureaucrats, cranky neighbors, and single-issue fanatics whose weapons are lawsuits, the jumble of city codes, and the democratic process she loves so much.",
+    "cast": [
+      {
+        "id": 56322,
+        "name": "Amy Poehler"
+      },
+      {
+        "id": 86626,
+        "name": "Aziz Ansari"
+      },
+      {
+        "id": 17039,
+        "name": "Nick Offerman"
+      },
+      {
+        "id": 119592,
+        "name": "Aubrey Plaza"
+      },
+      {
+        "id": 73457,
+        "name": "Chris Pratt"
+      },
+      {
+        "id": 1219597,
+        "name": "Jim O'Heir"
+      },
+      {
+        "id": 75318,
+        "name": "Retta"
+      },
+      {
+        "id": 80591,
+        "name": "Rashida Jones"
+      },
+      {
+        "id": 36801,
+        "name": "Adam Scott"
+      }
+    ],
+    "rating": 8.6,
+    "votes": 321846,
+    "year": 2009,
+    "runtime": 22,
+    "originalTitle": "Parks and Recreation",
+    "genres": [
+      "Comedy"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0003163",
+        "name": "Tucker Gates",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0003474",
+        "name": "Troy Miller",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0004332",
+        "name": "Robert B. Weide",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0004395",
+        "name": "Adam Scott",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0007096",
+        "name": "Wendey Stanzler",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0082450",
+        "name": "Paul Feig",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0199948",
+        "name": "Greg Daniels",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0251848",
+        "name": "Randall Einhorn",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0329634",
+        "name": "Dan Goor",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0386780",
+        "name": "Norm Hiscock",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0390657",
+        "name": "Dean Holland",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0392237",
+        "name": "Nicole Holofcener",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0477129",
+        "name": "Ken Kwapis",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0565063",
+        "name": "Beth McCarthy-Miller",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0567112",
+        "name": "Michael McCullers",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0568224",
+        "name": "Charles McDougall",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0644406",
+        "name": "Nick Offerman",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0688132",
+        "name": "Amy Poehler",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0736821",
+        "name": "David Rogers",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0755254",
+        "name": "Morgan Sackett",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0788426",
+        "name": "Tristram Shapeero",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0791381",
+        "name": "Millicent Shelton",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0812304",
+        "name": "Matt Sohn",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0872841",
+        "name": "Michael Trim",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0926526",
+        "name": "Ken Whittingham",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0938471",
+        "name": "Jason Woliner",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0957197",
+        "name": "Craig Zisk",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0998825",
+        "name": "Jeffrey Blitz",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1015063",
+        "name": "Jaime Eliezer Karas",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1041479",
+        "name": "Rob Schrab",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1083844",
+        "name": "Tom Magill",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1164861",
+        "name": "Seth Gordon",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1321658",
+        "name": "Michael Schur",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1420377",
+        "name": "Alex Hardcastle",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1455688",
+        "name": "Julie Anne Robinson",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1520649",
+        "name": "Alan Yang",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1672246",
+        "name": "Jorma Taccone",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1760830",
+        "name": "Kyle Newacheck",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 324857,
+    "imdbId": "tt4633694",
+    "type": "movie",
+    "key": "movie:324857",
+    "title": "Spider-Man: Into the Spider-Verse",
+    "poster": "/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg",
+    "backdrop": "/1ntePsIqeklfmrQJqZPncCydsqY.jpg",
+    "overview": "Struggling to find his place in the world while juggling school and family, Brooklyn teenager Miles Morales is unexpectedly bitten by a radioactive spider and develops unfathomable powers just like the one and only Spider-Man. While wrestling with the implications of his new abilities, Miles discovers a super collider created by the madman Wilson \"Kingpin\" Fisk, causing others from across the Spider-Verse to be inadvertently transported to his dimension.",
+    "date": "2018-12-20",
+    "cast": [
+      {
+        "id": 107446,
+        "name": "Phil Lord"
+      },
+      {
+        "id": 587506,
+        "name": "Shameik Moore"
+      },
+      {
+        "id": 543505,
+        "name": "Jake Johnson"
+      },
+      {
+        "id": 130640,
+        "name": "Hailee Steinfeld"
+      },
+      {
+        "id": 932967,
+        "name": "Mahershala Ali"
+      },
+      {
+        "id": 226366,
+        "name": "Brian Tyree Henry"
+      },
+      {
+        "id": 10437,
+        "name": "Lily Tomlin"
+      },
+      {
+        "id": 141610,
+        "name": "Luna Lauren Vélez"
+      },
+      {
+        "id": 37153,
+        "name": "Zoë Kravitz"
+      }
+    ],
+    "rating": 8.4,
+    "votes": 826592,
+    "year": 2018,
+    "runtime": 117,
+    "originalTitle": "Spider-Man: Into the Spider-Verse",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Animation"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0709056",
+        "name": "Peter Ramsey",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0745247",
+        "name": "Rodney Rothman",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm2130108",
+        "name": "Bob Persichetti",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 550,
+    "imdbId": "tt0137523",
+    "type": "movie",
+    "key": "movie:550",
+    "title": "Fight Club",
+    "poster": "/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg",
+    "backdrop": "/c6OLXfKAk5BKeR6broC8pYiCquX.jpg",
+    "overview": "A ticking-time-bomb insomniac and a slippery soap salesman channel primal male aggression into a shocking new form of therapy. Their concept catches on, with underground \"fight clubs\" forming in every town, until an eccentric gets in the way and ignites an out-of-control spiral toward oblivion.",
+    "date": "1999-11-04",
+    "cast": [
+      {
+        "id": 819,
+        "name": "Edward Norton"
+      },
+      {
+        "id": 287,
+        "name": "Brad Pitt"
+      },
+      {
+        "id": 1283,
+        "name": "Helena Bonham Carter"
+      },
+      {
+        "id": 7470,
+        "name": "Meat Loaf"
+      },
+      {
+        "id": 7499,
+        "name": "Jared Leto"
+      },
+      {
+        "id": 7471,
+        "name": "Zach Grenier"
+      },
+      {
+        "id": 7497,
+        "name": "Holt McCallany"
+      },
+      {
+        "id": 7498,
+        "name": "Eion Bailey"
+      },
+      {
+        "id": 7472,
+        "name": "Richmond Arquette"
+      }
+    ],
+    "rating": 8.8,
+    "votes": 2688142,
+    "year": 1999,
+    "runtime": 139,
+    "originalTitle": "Fight Club",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0000399",
+        "name": "David Fincher",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 590223,
+    "imdbId": "tt2222042",
+    "type": "movie",
+    "key": "movie:590223",
+    "title": "Love and Monsters",
+    "poster": "/718NnyxyQuBQcGWt9sdelA1Zc3h.jpg",
+    "backdrop": "/lA5fOBqTOQBQ1s9lEYYPmNXoYLi.jpg",
+    "overview": "Seven years since the Monsterpocalypse began, Joel Dawson has been living underground in order to survive. But after reconnecting over radio with his high school girlfriend Aimee, Joel decides to venture out to reunite with her, despite all the dangerous monsters that stand in his way.",
+    "date": "2020-10-16",
+    "cast": [
+      {
+        "id": 527393,
+        "name": "Dylan O'Brien"
+      },
+      {
+        "id": 1202689,
+        "name": "Jessica Henwick"
+      },
+      {
+        "id": 12132,
+        "name": "Michael Rooker"
+      },
+      {
+        "id": 1231108,
+        "name": "Dan Ewing"
+      },
+      {
+        "id": 1767250,
+        "name": "Ariana Greenblatt"
+      },
+      {
+        "id": 83218,
+        "name": "Ellen Hollman"
+      },
+      {
+        "id": 1800820,
+        "name": "Tre Hale"
+      },
+      {
+        "id": 1576672,
+        "name": "Pacharo Mzembe"
+      },
+      {
+        "id": 1396575,
+        "name": "Senie Priti"
+      }
+    ],
+    "rating": 6.9,
+    "votes": 163551,
+    "year": 2020,
+    "runtime": 109,
+    "originalTitle": "Love and Monsters",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm3462290",
+        "name": "Michael Matthews",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 515042,
+    "imdbId": "tt7775622",
+    "type": "movie",
+    "key": "movie:515042",
+    "title": "Free Solo",
+    "poster": "/v4QfYZMACODlWul9doN9RxE99ag.jpg",
+    "backdrop": "/z2uuQasY4gQJ8VDAFki746JWeQJ.jpg",
+    "overview": "Follow Alex Honnold as he attempts to become the first person to ever free solo climb Yosemite's 3,000 foot high El Capitan wall. With no ropes or safety gear, this would arguably be the greatest feat in rock climbing history.",
+    "date": "2019-01-10",
+    "cast": [
+      {
+        "id": 107800,
+        "name": "Alex Honnold"
+      },
+      {
+        "id": 107798,
+        "name": "Tommy Caldwell"
+      },
+      {
+        "id": 1403129,
+        "name": "Jimmy Chin"
+      },
+      {
+        "id": 2132377,
+        "name": "Sanni McCandless"
+      },
+      {
+        "id": 1283186,
+        "name": "Mikey Schaefer"
+      },
+      {
+        "id": 1403123,
+        "name": "Cheyne Lempe"
+      },
+      {
+        "id": 2131832,
+        "name": "Mark Synnott"
+      },
+      {
+        "id": 1403143,
+        "name": "Peter Croft"
+      },
+      {
+        "id": 5305252,
+        "name": "Dierdre Wolownick"
+      }
+    ],
+    "rating": 8.1,
+    "votes": 89521,
+    "year": 2018,
+    "runtime": 100,
+    "originalTitle": "Free Solo",
+    "genres": [
+      "Adventure",
+      "Documentary",
+      "Sport"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm1888091",
+        "name": "Elizabeth Chai Vasarhelyi",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm3011011",
+        "name": "Jimmy Chin",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 58496,
+    "imdbId": "tt1424432",
+    "type": "movie",
+    "key": "movie:58496",
+    "title": "Senna",
+    "poster": "/nZbLCbRoP6iJq5sr8daHQzjnzFh.jpg",
+    "backdrop": "/vtXCGAkCx5o2p0jn3A1QmdR5u5i.jpg",
+    "overview": "The remarkable story of Brazilian racing driver Ayrton Senna, charting his physical and spiritual achievements on the track and off, his quest for perfection, and the mythical status he has since attained, is the subject of Senna, a documentary feature that spans the racing legend's years as an F1 driver, from his opening season in 1984 to his untimely death a decade later.",
+    "date": "2011-10-25",
+    "cast": [
+      {
+        "id": 149192,
+        "name": "Ayrton Senna"
+      },
+      {
+        "id": 149193,
+        "name": "Alain Prost"
+      },
+      {
+        "id": 229855,
+        "name": "Frank Williams"
+      },
+      {
+        "id": 167391,
+        "name": "Ron Dennis"
+      },
+      {
+        "id": 149204,
+        "name": "Viviane Senna"
+      },
+      {
+        "id": 1724035,
+        "name": "Milton da Silva"
+      },
+      {
+        "id": 1724037,
+        "name": "Neyde Senna"
+      },
+      {
+        "id": 567278,
+        "name": "Jackie Stewart"
+      },
+      {
+        "id": 149211,
+        "name": "Sid Watkins"
+      }
+    ],
+    "rating": 8.4,
+    "votes": 84761,
+    "year": 2010,
+    "runtime": 106,
+    "originalTitle": "Senna",
+    "genres": [
+      "Biography",
+      "Documentary",
+      "Sport"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0438090",
+        "name": "Asif Kapadia",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 1058616,
+    "imdbId": "tt24082438",
+    "type": "movie",
+    "key": "movie:1058616",
+    "title": "20 Days in Mariupol",
+    "poster": "/zIRp1IeuPh4GgqFCH3y0DQuY9xP.jpg",
+    "backdrop": "/986n9SAXsuxpPJzFAWK3azPknX0.jpg",
+    "overview": "As the Russian invasion begins, a team of Ukrainian journalists trapped in the besieged city of Mariupol struggle to continue their work documenting the war's atrocities.",
+    "date": "2026-02-26",
+    "cast": [
+      {
+        "id": 3820182,
+        "name": "Mstyslav Chernov"
+      },
+      {
+        "id": 3820182,
+        "name": "Mstyslav Chernov"
+      },
+      {
+        "id": 3895248,
+        "name": "Evgeniy Maloletka"
+      },
+      {
+        "id": 4590144,
+        "name": "Liudmyla Amelkina"
+      },
+      {
+        "id": 4590146,
+        "name": "Zhanna Homa"
+      },
+      {
+        "id": 4590149,
+        "name": "Oleksandr Ivanov"
+      },
+      {
+        "id": 4590150,
+        "name": "Irina Kalinina"
+      },
+      {
+        "id": 4590151,
+        "name": "Volodymyr Nikulin"
+      },
+      {
+        "id": 4590152,
+        "name": "Anastasiya Yerashova"
+      }
+    ],
+    "rating": 8.5,
+    "votes": 66245,
+    "year": 2023,
+    "runtime": 97,
+    "originalTitle": "20 Days in Mariupol",
+    "genres": [
+      "Documentary",
+      "War"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm13512939",
+        "name": "Mstyslav Chernov",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 1170608,
+    "imdbId": "tt31378509",
+    "type": "movie",
+    "key": "movie:1170608",
+    "title": "Dune: Part Three",
+    "poster": "/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg",
+    "backdrop": "/i5E9H7Ik0u61ylDDTbmUpTL3Yw.jpg",
+    "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
+    "date": "2026-12-16",
+    "cast": [
+      {
+        "id": 1190668,
+        "name": "Timothée Chalamet"
+      },
+      {
+        "id": 505710,
+        "name": "Zendaya"
+      },
+      {
+        "id": 117642,
+        "name": "Jason Momoa"
+      },
+      {
+        "id": 1373737,
+        "name": "Florence Pugh"
+      },
+      {
+        "id": 933238,
+        "name": "Rebecca Ferguson"
+      },
+      {
+        "id": 4812,
+        "name": "Isaach de Bankolé"
+      },
+      {
+        "id": 44079,
+        "name": "Charlotte Rampling"
+      },
+      {
+        "id": 1397778,
+        "name": "Anya Taylor-Joy"
+      },
+      {
+        "id": 11288,
+        "name": "Robert Pattinson"
+      }
+    ],
+    "year": 2026,
+    "runtime": 150,
+    "originalTitle": "Dune: Part Three",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama"
+    ],
+    "trailer": "NdvqHc56lE0",
+    "directors": [
+      {
+        "key": "imdb-person:nm0898288",
+        "name": "Denis Villeneuve",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 1003596,
+    "imdbId": "tt21357150",
+    "type": "movie",
+    "key": "movie:1003596",
+    "title": "Avengers: Doomsday",
+    "poster": "/1zqWkLwC1zLBBBtIWzmkmWeMWnT.jpg",
+    "backdrop": "/rObL4of4eFA8yWaN9pRFo9aOVNi.jpg",
+    "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+    "date": "2026-12-16",
+    "cast": [
+      {
+        "id": 2094567,
+        "name": "Michael Waldron"
+      },
+      {
+        "id": 18866,
+        "name": "Jack Kirby"
+      },
+      {
+        "id": 7624,
+        "name": "Stan Lee"
+      },
+      {
+        "id": 2476524,
+        "name": "Mark Bagley"
+      },
+      {
+        "id": 3451807,
+        "name": "Paul Jenkins"
+      },
+      {
+        "id": 5416544,
+        "name": "Jae Lee"
+      },
+      {
+        "id": 1381997,
+        "name": "Kurt Busiek"
+      },
+      {
+        "id": 18996,
+        "name": "Joe Simon"
+      },
+      {
+        "id": 3223,
+        "name": "Robert Downey Jr."
+      }
+    ],
+    "year": 2026,
+    "runtime": 150,
+    "originalTitle": "Avengers: Doomsday",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Sci-Fi"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0751577",
+        "name": "Anthony Russo",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm0751648",
+        "name": "Joe Russo",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 1084242,
+    "imdbId": "tt26443597",
+    "type": "movie",
+    "key": "movie:1084242",
+    "title": "Zootopia 2",
+    "poster": "/oJ7g2CifqpStmoYQyaLQgEU32qO.jpg",
+    "backdrop": "/lgotja3xMoJZbynwHfcQcJAEMWH.jpg",
+    "overview": "After cracking the biggest case in Zootopia's history, rookie cops Judy Hopps and Nick Wilde find themselves on the twisting trail of a great mystery when Gary De'Snake arrives and turns the animal metropolis upside down. To crack the case, Judy and Nick must go undercover to unexpected new parts of town, where their growing partnership is tested like never before.",
+    "date": "2025-11-26",
+    "cast": [
+      {
+        "id": 417,
+        "name": "Ginnifer Goodwin"
+      },
+      {
+        "id": 23532,
+        "name": "Jason Bateman"
+      },
+      {
+        "id": 690,
+        "name": "Ke Huy Quan"
+      },
+      {
+        "id": 1183672,
+        "name": "Fortune Feimster"
+      },
+      {
+        "id": 62861,
+        "name": "Andy Samberg"
+      },
+      {
+        "id": 11064,
+        "name": "David Strathairn"
+      },
+      {
+        "id": 17605,
+        "name": "Idris Elba"
+      },
+      {
+        "id": 446511,
+        "name": "Shakira"
+      },
+      {
+        "id": 9657,
+        "name": "Patrick Warburton"
+      }
+    ],
+    "rating": 7.3,
+    "votes": 161280,
+    "year": 2025,
+    "runtime": 108,
+    "originalTitle": "Zootopia 2",
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Comedy"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0397174",
+        "name": "Byron Howard",
+        "role": "Director"
+      },
+      {
+        "key": "imdb-person:nm1158544",
+        "name": "Jared Bush",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 1228710,
+    "imdbId": "tt30825738",
+    "type": "movie",
+    "key": "movie:1228710",
+    "title": "The Mandalorian and Grogu",
+    "poster": "/uwMKWjcNID0D9jjplsjkQS2OrB4.jpg",
+    "backdrop": "/ysLlsAxwgNSxBWHCgTKJrmjxpRQ.jpg",
+    "overview": "The evil Empire has fallen, and Imperial warlords remain scattered throughout the galaxy. As the fledgling New Republic works to protect everything the Rebellion fought for, they have enlisted the help of legendary Mandalorian bounty hunter Din Djarin and his young apprentice Grogu.",
+    "date": "2026-05-20",
+    "cast": [
+      {
+        "id": 1,
+        "name": "George Lucas"
+      },
+      {
+        "id": 1253360,
+        "name": "Pedro Pascal"
+      },
+      {
+        "id": 206905,
+        "name": "Jeremy Allen White"
+      },
+      {
+        "id": 10205,
+        "name": "Sigourney Weaver"
+      },
+      {
+        "id": 946854,
+        "name": "Brendan Wayne"
+      },
+      {
+        "id": 123812,
+        "name": "Lateef Crowder"
+      },
+      {
+        "id": 571562,
+        "name": "Steve Blum"
+      },
+      {
+        "id": 1323612,
+        "name": "Jonny Coyne"
+      },
+      {
+        "id": 92617,
+        "name": "Matthew Willig"
+      }
+    ],
+    "rating": 6.7,
+    "votes": 128003,
+    "year": 2026,
+    "runtime": 132,
+    "originalTitle": "The Mandalorian and Grogu",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Family"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0269463",
+        "name": "Jon Favreau",
+        "role": "Director"
+      }
+    ]
+  },
+  {
+    "id": 83533,
+    "imdbId": "tt1757678",
+    "type": "movie",
+    "key": "movie:83533",
+    "title": "Avatar: Fire and Ash",
+    "poster": "/bRBeSHfGHwkEpImlhxPmOcUsaeg.jpg",
+    "backdrop": "/u8DU5fkLoM5tTRukzPC31oGPxaQ.jpg",
+    "overview": "In the wake of the devastating war against the RDA and the loss of their eldest son, Jake Sully and Neytiri face a new threat on Pandora: the Ash People, a violent and power-hungry Na'vi tribe led by the ruthless Varang. Jake's family must fight for their survival and the future of Pandora in a conflict that pushes them to their emotional and physical limits.",
+    "date": "2025-12-17",
+    "cast": [
+      {
+        "id": 6039,
+        "name": "Shane Salerno"
+      },
+      {
+        "id": 507,
+        "name": "Josh Friedman"
+      },
+      {
+        "id": 65731,
+        "name": "Sam Worthington"
+      },
+      {
+        "id": 8691,
+        "name": "Zoe Saldaña"
+      },
+      {
+        "id": 10205,
+        "name": "Sigourney Weaver"
+      },
+      {
+        "id": 32747,
+        "name": "Stephen Lang"
+      },
+      {
+        "id": 566331,
+        "name": "Oona Chaplin"
+      },
+      {
+        "id": 1895760,
+        "name": "Jack Champion"
+      },
+      {
+        "id": 204,
+        "name": "Kate Winslet"
+      }
+    ],
+    "rating": 7.2,
+    "votes": 221006,
+    "year": 2025,
+    "runtime": 197,
+    "originalTitle": "Avatar: Fire and Ash",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama"
+    ],
+    "directors": [
+      {
+        "key": "imdb-person:nm0000116",
+        "name": "James Cameron",
+        "role": "Director"
+      }
+    ]
+  }
+]

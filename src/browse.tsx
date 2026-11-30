@@ -1,0 +1,104 @@
+import {useEffect,useState} from 'react';
+import { Bookmark, Check, ChevronLeft, ChevronRight, Film, Info, Play, Search, SlidersHorizontal, Sparkles } from 'lucide-react';
+import {AnimatePresence,motion,useReducedMotion} from 'framer-motion';
+import type { Actions, HomeData, Media, Person, SearchData } from './types';
+import {api, distinct, imageUrl, useDebounced} from './lib';
+import {Art, Card, Empty, Facts, IconButton, Loading, PersonCard} from './ui';
+
+export function Hero({data,actions}:{data:HomeData;actions:Actions}) {
+  const [index,setIndex]=useState(0);
+  const reduced=useReducedMotion();
+  const current=data.heroes[index%Math.max(data.heroes.length,1)];
+  if(!current) return <section className="hero compact-hero"><h1>TIM MOVIES</h1><p>Your personal cinema</p></section>;
+  const saved=actions.lookup(current)?.watchLater===true;
+  const change=(direction:number)=>setIndex(i=>(i+direction+data.heroes.length)%data.heroes.length);
+  return <section className={'hero '+(current.id===693134?'hero-dune':'')} aria-label="Featured titles">
+    <AnimatePresence initial={false}>
+      <motion.div key={current.key} className="hero-background" initial={{opacity:reduced?1:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:reduced?0:.48}}>
+        <img src={imageUrl(current.backdrop,'original')} alt="" fetchPriority="high"/>
+      </motion.div>
+    </AnimatePresence>
+    <div className="hero-fade"/>
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div className="hero-content" key={current.key} initial={{opacity:reduced?1:0,y:reduced?0:8}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:reduced?0:.2}}>
+        <div className="eyebrow hero-kicker"><span aria-hidden="true"/><Film size={15}/> Featured {current.type==='tv'?'Series':'Film'}</div>
+        <h1 className={current.id===693134?'dune-title':''}>{current.id===693134?<><span>DUNE</span><small>PART TWO</small></>:current.title}</h1>
+        <Facts media={current}/>
+        <p className="hero-description">{current.overview}</p>
+        <div className="hero-actions">
+          <button className="button primary" onClick={()=>actions.watch(current)}><Play fill="currentColor" size={19}/>Watch Now</button>
+          <button className="button secondary" onClick={()=>actions.open(current)}><Info size={20}/>More Info</button>
+          <IconButton label={saved?'Remove from Watch Later':'Add to Watch Later'} className="hero-bookmark" aria-pressed={saved} onClick={()=>actions.change(current,{watchLater:!saved})}>{saved?<Check size={20}/>:<Bookmark size={20}/>}</IconButton>
+        </div>
+      </motion.div>
+    </AnimatePresence>
+    {data.heroes.length>1&&<div className="hero-controls">
+      <div className="hero-dots">{data.heroes.map((item,i)=><button key={item.key} type="button" aria-current={i===index%data.heroes.length?'true':undefined} aria-label={'Feature '+item.title} onClick={()=>setIndex(i)}><span/></button>)}</div>
+      <div className="hero-arrows"><IconButton label="Previous featured film" onClick={()=>change(-1)}><ChevronLeft size={19}/></IconButton><IconButton label="Next featured film" onClick={()=>change(1)}><ChevronRight size={19}/></IconButton></div>
+    </div>}
+  </section>;
+}
+
+type Filters={q:string;genre:string;year:string;rating:string;runtime:string;sort:string;type:string;shelf:string};
+export function Browse({initial,title,genres,actions,openPerson,queryFocus}:{initial:Partial<Filters>;title:string;genres:string[];actions:Actions;openPerson:(p:Person)=>void;queryFocus:boolean}) {
+  const [filters,setFilters]=useState<Filters>({q:'',genre:'',year:'',rating:'',runtime:'',sort:'',type:'',shelf:'',...initial});
+  const debounced=useDebounced(filters);
+  const [results,setResults]=useState<SearchData>({items:[],people:[],next:false,live:false});
+  const [page,setPage]=useState(1);
+  const [loading,setLoading]=useState(true);
+  const [message,setMessage]=useState('');
+  const [retry,setRetry]=useState(0);
+  const [focused,setFocused]=useState(false);
+  const [suggestions,setSuggestions]=useState(false);
+  const [showFilters,setShowFilters]=useState(false);
+  const query=JSON.stringify(debounced);
+  useEffect(()=>{setPage(1);},[query]);
+  useEffect(()=>{
+    const controller=new AbortController();
+    setMessage('');
+    setLoading(true);
+    const params=new URLSearchParams({...JSON.parse(query),page:String(page)});
+    api<SearchData>('/search?'+params,{signal:controller.signal}).then(data=>{
+      setResults(prev=>({...data,items:page===1?distinct(data.items):distinct([...prev.items,...data.items]),people:page===1?data.people:prev.people}));
+      setLoading(false);
+    }).catch(error=>{if(!controller.signal.aborted){setLoading(false);setMessage(error.message);}});
+    return()=>controller.abort();
+  },[query,page,retry]);
+  const update=(name:keyof Filters,value:string)=>{
+    setFilters(f=>({...f,[name]:value}));
+    if(name==='q')setSuggestions(true);
+  };
+  const options=(key:keyof Filters,label:string,items:[string,string][])=> <label>{label}<select value={filters[key]} onChange={e=>update(key,e.target.value)}>{items.map(([value,name])=><option key={value} value={value}>{name}</option>)}</select></label>;
+  const activeSuggestions=focused&&suggestions&&filters.q.trim().length>1&&filters.q===debounced.q&&!loading&&Boolean(results.items.length||results.people.length);
+  return <main className="page catalog-page">
+    <div className="page-heading">
+      <p className="eyebrow"><Sparkles size={16}/> DISCOVER</p><h1>{title}</h1>
+    </div>
+    <div className="browse-controls">
+      <form className="search-form" role="search" onSubmit={event=>{event.preventDefault();setSuggestions(false);setFocused(false);}}>
+        <Search size={23} aria-hidden="true"/><input type="search" value={filters.q} autoFocus={queryFocus} placeholder="Search movies, TV shows, actors, and more" aria-label="Search the catalog"
+          autoComplete="off" onFocus={()=>{setFocused(true);setSuggestions(true);}} onBlur={event=>{if(!event.currentTarget.form?.contains(event.relatedTarget))setFocused(false);}}
+          onKeyDown={event=>{if(event.key==='Escape'){setSuggestions(false);setFocused(false);}}} onChange={e=>update('q',e.target.value)}/>
+        {activeSuggestions&&<div className="autocomplete" aria-label="Suggestions">
+          {results.items.slice(0,5).map(m=><button type="button" key={m.key} onFocus={()=>setFocused(true)} onClick={()=>{setSuggestions(false);actions.open(m);}}><Art path={m.poster||m.backdrop} size="w92"/><span>{m.title}<small>{m.year|| (m.type==='tv'?'TV show':'Movie')}</small></span></button>)}
+          {results.people.slice(0,2).map(p=><button type="button" key={p.key} onFocus={()=>setFocused(true)} onClick={()=>{setSuggestions(false);openPerson(p);}}><Art path={p.photo} size="w92" person/><span>{p.name}<small>Person</small></span></button>)}
+        </div>}
+      </form>
+      <button className="button secondary filter-toggle" aria-expanded={showFilters} onClick={()=>setShowFilters(v=>!v)}><SlidersHorizontal size={18}/>Filters</button>
+    </div>
+    {showFilters&&<div className="filters">
+      {options('type','Type',[['','Movies and TV'],['movie','Movies'],['tv','TV shows']])}
+      {options('genre','Genre',[['','All genres'],...genres.map(g=>[g,g] as [string,string])])}
+      <label>Release year<input type="number" min="1880" max="2200" placeholder="Any year" value={filters.year} onChange={e=>update('year',e.target.value)}/></label>
+      {options('rating','IMDb rating',[['','Any rating'],['6','6+'],['7','7+'],['8','8+'],['9','9+']])}
+      {options('runtime','Runtime',[['','Any length'],['60','Up to 1h'],['90','Up to 1h 30m'],['120','Up to 2h'],['180','Up to 3h']])}
+      {options('sort','Sort by',[['','Relevance'],['popular','Popularity'],['newest','Newest releases'],['rating','IMDb rating'],['runtime','Shortest runtime'],['alpha','Alphabetical']])}
+    </div>}
+    {results.people.length>0&&<section className="people-results"><h2>People</h2><div className="person-rail">{results.people.map(p=><PersonCard key={p.key} person={p} open={()=>openPerson(p)}/>)}</div></section>}
+    {message&&<p className="error-box" role="alert">{message} <button className="text-button" onClick={()=>setRetry(x=>x+1)}>Try again</button></p>}
+    {results.items.length>0&&<><h2 className="results-heading">{filters.q?'Titles':'Browse Titles'}</h2><div className="poster-grid">{results.items.map((media,index)=><Card key={media.key} media={media} poster actions={actions} eager={index<8}/>)}</div></>}
+    {loading&&<Loading label={page===1?'Finding titles':'Loading more titles'}/>}
+    {!loading&&!message&&!results.items.length&&<Empty title="No titles found"><p>Try a different search or adjust your filters.</p></Empty>}
+    {!loading&&results.next&&<button type="button" className="button secondary load-more" onClick={()=>setPage(p=>p+1)}>Load More Titles</button>}
+  </main>;
+}

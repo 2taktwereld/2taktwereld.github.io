@@ -1,0 +1,36 @@
+# TIM MOVIES progress
+
+## Implemented
+
+- Responsive private cinema homepage, original TIM MOVIES branding, featured carousel, movie and TV shelves, and sticky navigation.
+- Live TMDB integration and offline starter selections with real artwork and matched IMDb facts. Streaming IMDb bulk importer with full-text title and name search and an indexed credit database.
+- Paginated browse and search, instant suggestions, filters, title details, filmographies, cast pages, official trailers, and regional JustWatch availability.
+- Six library views backed by SQLite, manual and automatic progress, likes and dislikes, favorites, history, and personalized recommendations. The Home page shows My List directly below Continue Watching. Watch Later and Favorites are independent of playback status. Existing Watch Later entries with saved progress recover their viewing status.
+- Browser-local video association, playback resume, subtitles, playback controls, avatar and catalog preferences, and JSON backup and restore.
+- On-demand VidNest movie and episode embeds, TMDB season and episode selection, and SQLite playback positions for movies and individual episodes. Available on lists streaming providers for the selected region.
+
+## Configuration and limits
+
+- Live TMDB calls need your own API Read Access Token or v3 key in `.env`. Without one, the app uses its starter metadata and any locally imported IMDb data.
+- The full IMDb catalog is independent of the starter selection. Import and refresh instructions are in README.md.
+- A single local profile is supported. Media files and subtitles stay in the current browser and are constrained by browser codec support and storage quota.
+- TMDB and IMDb report only the details they have for each title, actor, and region. Some independent titles have sparse metadata. IMDb principals are a subset of credits; TMDB supplies the additional cast and filmography where available.
+- Catalog filters sort the current results from TMDB and locally available IMDb candidates. TMDB and IMDb use different popularity signals. Availability, trailers, and artwork can change upstream.
+
+## Verification
+
+TypeScript and the Vite production build pass. Browser and runtime verification results are recorded below as they are completed.
+
+## Verification on 30 November 2026
+
+- TypeScript and Vite production build passed. The production server returned the page and reported the imported IMDb catalog ready.
+- The official IMDb TSV import completed in this workspace. Title and credit lookups, actor and director filmographies, title and person search, year and genre filters, and pagination passed against the imported catalog.
+- Browser verification covered desktop and mobile layout, movie details, actor navigation, search suggestions, and genre filters.
+- An isolated test profile passed local video and subtitle linking, play and pause, seeking, resume after reload, Continue Watching progress, library moves, profile changes, and JSON export. API checks passed for valid backup restore and rollback on invalid backups.
+- TMDB authorization headers, IMDb ID joins, provider mapping, age ratings, trailers, actor credits, pagination, and response caching passed with controlled TMDB responses. A configured v3 API key later passed a live smoke test for trends, an official trailer, and regional providers.
+- VidNest browser checks confirmed on-demand iframe creation, correct TMDB IDs for two movies, playback controls and an advancing position for the provider sample, iframe teardown, and continued access to trailers and regional providers.
+
+
+- Automatic resume verification used live VidNest playback in a separate library. A movie and a selected TV episode both restored saved positions after reload. Switching episodes kept their positions separate.
+- Catalog checks confirmed unique streaming providers, live TMDB season and episode data, and removal of rent and buy listings. Storage checks covered episode completion, separate episode positions, and backup round-trip.
+- Library regression checks passed for legacy backups and the browser flow. A movie remained in Currently Watching, Watch Later, and Favorites after a reload with the same playback progress.
