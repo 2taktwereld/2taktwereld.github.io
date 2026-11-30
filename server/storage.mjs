@@ -13,7 +13,7 @@ db.exec(`
 const imdbPath = join(dataDir,'imdb.sqlite');
 export const imdb = existsSync(imdbPath) ? new DatabaseSync(imdbPath,{readOnly:true}) : null;
 
-const defaultProfile = {name:'Tim',avatar:'',genres:[],actors:[],language:'en-US',region:'NL',autoplay:false,subtitles:false};
+const defaultProfile = {name:'Guest',avatar:'',genres:[],actors:[],language:'en-US',region:'NL',autoplay:false,subtitles:false};
 const library = () => db.prepare('SELECT value FROM library').all().map(row=>normalizeEntry(JSON.parse(row.value)));
 const profile = () => ({...defaultProfile,...JSON.parse(db.prepare('SELECT value FROM settings WHERE id=1').get()?.value || '{}')});
 export const state = () => ({profile:profile(),library:library()});
@@ -48,7 +48,7 @@ export function saveProfile(input) {
     if (!Object.hasOwn(input,field)) continue;
     const next=input[field];
     if (field==='avatar') value.avatar = typeof next==='string' && /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(next) && next.length<1_500_000 ? next : '';
-    else if (field==='name') value.name=string(next,60).trim() || 'Tim';
+    else if (field==='name') value.name=string(next,60).trim() || 'Guest';
     else if (field==='genres'||field==='actors') value[field]=list(next,30);
     else if (field==='language' && /^[a-z]{2}-[A-Z]{2}$/.test(next)) value.language=next;
     else if (field==='region' && /^[A-Z]{2}$/.test(next)) value.region=next;

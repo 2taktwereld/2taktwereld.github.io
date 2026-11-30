@@ -12,7 +12,7 @@ export const percent=(entry?:Entry)=>entry?.duration ? Math.min(100,Math.round(e
 export const keyOf=(media:Media)=>media.imdbId || media.key;
 export const distinct=(media:Media[])=>[...new Map(media.map(x=>[keyOf(x),x])).values()];
 export const statusLabels={none:'No status',watching:'Currently Watching',finished:'Finished Watching'};
-export const defaultProfile={name:'Tim',avatar:'',genres:[],actors:[],language:'en-US',region:'NL',autoplay:false,subtitles:false};
+export const defaultProfile={name:'Guest',avatar:'',genres:[],actors:[],language:'en-US',region:'NL',autoplay:false,subtitles:false};
 const tmdbKeyStorage='tim-movies-tmdb-api-key';
 export const getTmdbApiKey=()=>window.localStorage.getItem(tmdbKeyStorage)||'';
 export const saveTmdbApiKey=(value:string)=>value.trim()?window.localStorage.setItem(tmdbKeyStorage,value.trim()):window.localStorage.removeItem(tmdbKeyStorage);
