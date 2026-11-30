@@ -35,3 +35,19 @@ TypeScript and the Vite production build pass. Browser and runtime verification 
 - Automatic resume verification used live VidNest playback in a separate library. A movie and a selected TV episode both restored saved positions after reload. Switching episodes kept their positions separate.
 - Catalog checks confirmed unique streaming providers, live TMDB season and episode data, and removal of rent and buy listings. Storage checks covered episode completion, separate episode positions, and backup round-trip.
 - Library regression checks passed for legacy backups and the browser flow. A movie remained in Currently Watching, Watch Later, and Favorites after a reload with the same playback progress.
+
+## Portable profiles, languages, and key-free discovery
+
+- Shared SQLite and browser profile validation, JSON v2 transfers with v1 compatibility, deduplication and merge by playback and preference timestamp.
+- Per-episode positions and completion, independent local movie progress, recent provider selection, viewing-session deduplication, manual tracking for Emboser and episode progress without external playback.
+- English and Dutch main interface, separate metadata/audio/subtitle settings, available local tracks and custom subtitle options, browse filters for original language and locally verified tracks.
+- CORS-compatible Wikidata and TVmaze discovery with optional TMDB and local IMDb data. Static builds use an open title selection instead of packaging the local IMDb dataset.
+
+Remaining limits include browser-dependent access to native audio tracks, provider-owned embed language controls, and variable source data for older or less documented titles. Browser-local media files must be relinked on another device.
+
+### Verification
+
+- Built the Express production bundle and the static Pages bundle. Confirmed the static bundle uses the public catalog rather than the local IMDb selection.
+- Exercised live key-free movie, TV and person search, original-language filtering, TVmaze episodes, TMDB-key search, and controlled metadata outages.
+- Imported a local SQLite profile into the static build at phone width. Verified English/Dutch switching, export, old backup defaults, duplicate-session handling, invalid-import rollback, and a 625.5-second merge.
+- Confirmed exact local playback resume after refresh, SRT and WebVTT track switching, subtitle restoration, and separate TV episode positions. Native multi-audio selection was tested with track fixtures because the verification browser did not expose native audio-track switching.

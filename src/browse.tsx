@@ -6,6 +6,7 @@ import {api, distinct, imageUrl, useDebounced} from './lib';
 import {Art, Card, Empty, Facts, IconButton, Loading, PersonCard} from './ui';
 
 export function Hero({data,actions,name}:{data:HomeData;actions:Actions;name:string}) {
+  const t=useLocale();
   const [index,setIndex]=useState(0);
   const reduced=useReducedMotion();
   const hour=new Date().getHours();
@@ -29,8 +30,8 @@ export function Hero({data,actions,name}:{data:HomeData;actions:Actions;name:str
         <Facts media={current}/>
         <p className="hero-description">{current.overview}</p>
         <div className="hero-actions">
-          <button className="button primary" onClick={()=>actions.watch(current)}><Play fill="currentColor" size={19}/>Watch Now</button>
-          <button className="button secondary" onClick={()=>actions.open(current)}><Info size={20}/>More Info</button>
+          <button className="button primary" onClick={()=>actions.watch(current)}><Play fill="currentColor" size={19}/>{t('Watch Now')}</button>
+          <button className="button secondary" onClick={()=>actions.open(current)}><Info size={20}/>{t('More Info')}</button>
           <IconButton label={saved?'Remove from Watch Later':'Add to Watch Later'} className="hero-bookmark" aria-pressed={saved} onClick={()=>actions.change(current,{watchLater:!saved})}>{saved?<Check size={20}/>:<Bookmark size={20}/>}</IconButton>
         </div>
       </motion.div>
@@ -42,9 +43,13 @@ export function Hero({data,actions,name}:{data:HomeData;actions:Actions;name:str
   </section>;
 }
 
-type Filters={q:string;genre:string;year:string;rating:string;runtime:string;sort:string;type:string;shelf:string};
+import {verifiedTitles} from './track-inventory';
+import {languageOptions,useLocale} from './locale';
+
+type Filters={q:string;genre:string;year:string;rating:string;runtime:string;sort:string;type:string;shelf:string;originalLanguage:string;availableAudio:string;availableSubtitle:string};
 export function Browse({initial,title,genres,actions,openPerson,queryFocus}:{initial:Partial<Filters>;title:string;genres:string[];actions:Actions;openPerson:(p:Person)=>void;queryFocus:boolean}) {
-  const [filters,setFilters]=useState<Filters>({q:'',genre:'',year:'',rating:'',runtime:'',sort:'',type:'',shelf:'',...initial});
+  const t=useLocale();
+  const [filters,setFilters]=useState<Filters>({q:'',genre:'',year:'',rating:'',runtime:'',sort:'',type:'',shelf:'',originalLanguage:'',availableAudio:'',availableSubtitle:'',...initial});
   const debounced=useDebounced(filters);
   const [results,setResults]=useState<SearchData>({items:[],people:[],next:false,live:false});
   const [page,setPage]=useState(1);
@@ -60,7 +65,20 @@ export function Browse({initial,title,genres,actions,openPerson,queryFocus}:{ini
     const controller=new AbortController();
     setMessage('');
     setLoading(true);
-    const params=new URLSearchParams({...JSON.parse(query),page:String(page)});
+    const values=JSON.parse(query) as Filters;
+    if(values.availableAudio||values.availableSubtitle){
+      const q=values.q.trim().toLowerCase();
+      const items=verifiedTitles().filter(({media,audio,subtitles})=>
+        (!values.availableAudio||audio.includes(values.availableAudio))&&(!values.availableSubtitle||subtitles.includes(values.availableSubtitle))
+        &&(!q||[media.title,media.originalTitle].some(x=>x?.toLowerCase().includes(q)))
+        &&(!values.type||media.type===values.type)&&(!values.genre||media.genres.includes(values.genre))
+        &&(!values.originalLanguage||media.originalLanguage===values.originalLanguage||(values.originalLanguage==='international'&&Boolean(media.originalLanguage&&media.originalLanguage!=='en')))
+        &&(!values.year||media.year===Number(values.year))&&(!values.rating||(media.rating||0)>=Number(values.rating))
+        &&(!values.runtime||Boolean(media.runtime&&media.runtime<=Number(values.runtime)))).map(({media})=>media);
+      setResults({items,people:[],next:false,live:false});setLoading(false);
+      return ()=>controller.abort();
+    }
+    const params=new URLSearchParams({...values,page:String(page)});
     api<SearchData>('/search?'+params,{signal:controller.signal}).then(data=>{
       setResults(prev=>({...data,items:page===1?distinct(data.items):distinct([...prev.items,...data.items]),people:page===1?data.people:prev.people}));
       setLoading(false);
@@ -71,7 +89,7 @@ export function Browse({initial,title,genres,actions,openPerson,queryFocus}:{ini
     setFilters(f=>({...f,[name]:value}));
     if(name==='q')setSuggestions(true);
   };
-  const options=(key:keyof Filters,label:string,items:[string,string][])=> <label>{label}<select value={filters[key]} onChange={e=>update(key,e.target.value)}>{items.map(([value,name])=><option key={value} value={value}>{name}</option>)}</select></label>;
+  const options=(key:keyof Filters,label:string,items:[string,string][])=> <label>{t(label)}<select value={filters[key]} onChange={e=>update(key,e.target.value)}>{items.map(([value,name])=><option key={value} value={value}>{t(name)}</option>)}</select></label>;
   const activeSuggestions=focused&&suggestions&&filters.q.trim().length>1&&filters.q===debounced.q&&!loading&&Boolean(results.items.length||results.people.length);
   return <main className="page catalog-page">
     <div className="page-heading">
@@ -79,7 +97,7 @@ export function Browse({initial,title,genres,actions,openPerson,queryFocus}:{ini
     </div>
     <div className="browse-controls">
       <form className="search-form" role="search" onSubmit={event=>{event.preventDefault();setSuggestions(false);setFocused(false);}}>
-        <Search size={23} aria-hidden="true"/><input type="search" value={filters.q} autoFocus={queryFocus} placeholder="Search movies, TV shows, actors, and more" aria-label="Search the catalog"
+        <Search size={23} aria-hidden="true"/><input type="search" value={filters.q} autoFocus={queryFocus} placeholder={t('Search movies, TV shows, actors, and more')} aria-label="Search the catalog"
           autoComplete="off" onFocus={()=>{setFocused(true);setSuggestions(true);}} onBlur={event=>{if(!event.currentTarget.form?.contains(event.relatedTarget))setFocused(false);}}
           onKeyDown={event=>{if(event.key==='Escape'){setSuggestions(false);setFocused(false);}}} onChange={e=>update('q',e.target.value)}/>
         {activeSuggestions&&<div className="autocomplete" aria-label="Suggestions">
@@ -87,9 +105,12 @@ export function Browse({initial,title,genres,actions,openPerson,queryFocus}:{ini
           {results.people.slice(0,2).map(p=><button type="button" key={p.key} onFocus={()=>setFocused(true)} onClick={()=>{setSuggestions(false);openPerson(p);}}><Art path={p.photo} size="w92" person/><span>{p.name}<small>Person</small></span></button>)}
         </div>}
       </form>
-      <button className="button secondary filter-toggle" aria-expanded={showFilters} onClick={()=>setShowFilters(v=>!v)}><SlidersHorizontal size={18}/>Filters</button>
+      <button className="button secondary filter-toggle" aria-expanded={showFilters} onClick={()=>setShowFilters(v=>!v)}><SlidersHorizontal size={18}/>{t('Filters')}</button>
     </div>
     {showFilters&&<div className="filters">
+      {options('originalLanguage','Original language',[['','Any language'],['international','International Movies & TV'],...languageOptions as [string,string][]])}
+      {options('availableAudio','Verified audio on this device',[['','Any language'],...languageOptions as [string,string][]])}
+      {options('availableSubtitle','Verified subtitles on this device',[['','Any language'],...languageOptions as [string,string][]])}
       {options('type','Type',[['','Movies and TV'],['movie','Movies'],['tv','TV shows']])}
       {options('genre','Genre',[['','All genres'],...genres.map(g=>[g,g] as [string,string])])}
       <label>Release year<input type="number" min="1880" max="2200" placeholder="Any year" value={filters.year} onChange={e=>update('year',e.target.value)}/></label>
@@ -99,9 +120,9 @@ export function Browse({initial,title,genres,actions,openPerson,queryFocus}:{ini
     </div>}
     {results.people.length>0&&<section className="people-results"><h2>People</h2><div className="person-rail">{results.people.map(p=><PersonCard key={p.key} person={p} open={()=>openPerson(p)}/>)}</div></section>}
     {message&&<p className="error-box" role="alert">{message} <button className="text-button" onClick={()=>setRetry(x=>x+1)}>Try again</button></p>}
-    {results.items.length>0&&<><h2 className="results-heading">{filters.q?'Titles':'Browse Titles'}</h2><div className="poster-grid">{results.items.map((media,index)=><Card key={media.key} media={media} poster actions={actions} eager={index<8}/>)}</div></>}
+    {results.items.length>0&&<><h2 className="results-heading">{t(filters.q?'Titles':'Browse Titles')}</h2><div className="poster-grid">{results.items.map((media,index)=><Card key={media.key} media={media} poster actions={actions} eager={index<8}/>)}</div></>}
     {loading&&<Loading label={page===1?'Finding titles':'Loading more titles'}/>}
-    {!loading&&!message&&!results.items.length&&<Empty title="No titles found"><p>Try a different search or adjust your filters.</p></Empty>}
+    {!loading&&!message&&!results.items.length&&<Empty title={t('No titles found')}><p>Try a different search or adjust your filters.</p></Empty>}
     {!loading&&results.next&&<button type="button" className="button secondary load-more" onClick={()=>setPage(p=>p+1)}>Load More Titles</button>}
   </main>;
 }

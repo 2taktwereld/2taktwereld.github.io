@@ -1,19 +1,11 @@
 # TIM MOVIES development
 
-## Architecture
+Run `npm ci` and `npm run build` before delivery. Verify both the Express app and the static Pages mode when changing shared features. Use Node.js 24 or later.
 
-- `src/main.tsx` owns navigation, personal state, and dialog history.
-- `src/browse.tsx`, `src/details.tsx`, `src/library.tsx`, and `src/player.tsx` implement the main screens. `src/ui.tsx` contains shared card, artwork, loading, shelf, and dialog components.
-- `src/lib.ts` contains the JSON API client and IndexedDB video and subtitle access. `src/types.ts` describes client data contracts. `src/styles.css` owns the responsive design and loads Tailwind CSS.
-- `server/index.mjs` serves Vite in development and the production bundle otherwise. `server/catalog.mjs` owns TMDB requests, IMDb enrichment, catalog search, and recommendations. `server/storage.mjs` owns SQLite and input validation.
-- `server/editorial.json` contains a small starter selection from TMDB public title metadata and official IMDb dataset records. Keep IDs cross-checked. Use real source data and distinguish editorial selections from live popularity.
-- `scripts/import-imdb.mjs` streams official gzipped TSVs and atomically installs a separate searchable SQLite catalog. `scripts/datasets.mjs` owns downloads and decompression.
-
-## Working rules
-
-- Keep the app suitable for private, personal use. Preserve loopback binding and never expose provider credentials through client bundles or responses.
-- Use IMDb's official non-commercial exports for IMDb facts. Keep IMDb, TMDB, and JustWatch attribution visible. Fill absent metadata from a documented source or render an unavailable state.
-- Keep movie and TV keys type-qualified. Cross-reference via IMDb IDs whenever available. Never display a TMDB score as an IMDb rating.
-- Keep personal metadata and browser-local media independent of catalog refreshes. Validate backups transactionally and preserve the existing library if a restore fails.
-- Keep interactions keyboard-accessible and respect reduced motion. Use the shared controls and keep hover movement independent of surrounding layout.
-- Run `npm run build` before delivery. For changes to catalog, media, or persistence, start the server and verify the affected flow end to end. Update README.md and PROGRESS.md for significant changes.
+- `shared/personal.mjs` owns validation, portable profile versions, merging, playback positions and viewing sessions. The SQLite adapter is in `server/storage.mjs`. The static browser adapter is in `src/browser-storage.mjs`.
+- `shared/catalog.mjs` owns catalog combination and filters. `shared/open-catalog.mjs` contains TVmaze and Wikidata adapters, CORS-compatible requests, throttling and caching. Local and browser entry points are `server/catalog.mjs` and `src/browser-catalog.mjs`.
+- Pages builds load the small public discovery selection in `shared/public-catalog.json`. Keep local IMDb dataset rows and credentials out of the static module graph, build output, and repository changes.
+- `src/player.tsx` and `src/tracks.tsx` handle local playback and options. Accept external player messages only from the selected provider origin and active frame, and check title and episode identifiers. Never claim availability for tracks an integration does not expose.
+- Keep profile imports transactional. Preserve older backup compatibility, keep secrets and files out of exports, and reuse stable viewing session IDs when calculating totals.
+- The Express server remains loopback-only. External playback requires the existing operator authorization settings. Static Pages keeps external provider gates closed.
+- Put new interface strings in `src/locale.ts`. UI language, metadata language, audio and subtitle settings are separate.

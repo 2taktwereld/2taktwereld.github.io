@@ -8,12 +8,13 @@ export function VidNest({id,title,episode,position,onProgress}:{
   id:number;title:string;episode?:EpisodeKey;position:number;onProgress:(value:Patch)=>void;
 }) {
   const iframe=useRef<HTMLIFrameElement>(null);
+  const watchSession=useRef(crypto.randomUUID());
   const callback=useRef(onProgress);
   callback.current=onProgress;
   const [url]=useState(()=>{
     const path=episode?'/tv/'+id+'/'+episode.season+'/'+episode.episode:'/movie/'+id;
     const src=new URL(path,origin);
-    src.searchParams.set('startAt',String(Math.max(0,Math.floor(position))));
+    src.searchParams.set('startAt',String(Math.max(0,position)));
     if(episode) {
       src.searchParams.set('prevepisode','hide');
       src.searchParams.set('nextepisode','hide');
@@ -30,7 +31,7 @@ export function VidNest({id,title,episode,position,onProgress}:{
     let lastSave=-Infinity;
     const save=()=>{
       if(!pending)return;
-      callback.current({...pending,watchedDelta:played});
+      callback.current({...pending,watchSession:watchSession.current,watchedDelta:played});
       pending=undefined;
       played=0;
       lastSave=performance.now();
@@ -53,7 +54,7 @@ export function VidNest({id,title,episode,position,onProgress}:{
       if(event==='play'||event==='timeupdate')playing=true;
       if(event==='pause'||event==='ended')playing=false;
       previous={position:time,at:now};
-      pending={embedProgress:{position:time,duration,finished:event==='ended',episode},history:true};
+      pending={provider:'vidnest',embedProgress:{position:time,duration,finished:event==='ended',episode},history:true};
       if(event!=='timeupdate'||now-lastSave>=4800)save();
       if(event==='ended')closed=true;
     };

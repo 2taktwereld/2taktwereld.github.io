@@ -1,6 +1,7 @@
 import express from 'express';
 import {resolve} from 'node:path';
-import {home,details,seasonDetails,person,search,hasTmdbApiKey,withTmdbApiKey,genres} from './catalog.mjs';
+import {home,details,seasonDetails,person,search,hasTmdbApiKey,withTmdbApiKey,genres,sources,checkSources} from './catalog.mjs';
+import {mazeSeason} from '../shared/open-catalog.mjs';
 import {imdb,state,saveProfile,updateItem,importState,resetPersonalData} from './storage.mjs';
 
 const app=express();
@@ -20,15 +21,15 @@ app.use((req,res,next)=>{
 });
 app.use('/api',express.json({limit:'12mb'}));
 app.use('/api',(req,res,next)=>{
-  const apiKey=req.get('x-tmdb-api-key')?.trim()||'';
+  const apiKey=req.get('x-tmdb-api-key')?.trim()||process.env.TMDB_API_KEY||'';
   if(apiKey.length>512) return res.status(400).json({error:'TMDB API key is too long.'});
   withTmdbApiKey(apiKey,next);
 });
-const mediaKey=/^(?:(?:movie|tv):[1-9]\d{0,10}|imdb:tt\d{6,12})$/;
-const personKey=/^(?:person:[1-9]\d{0,10}|imdb-person:nm\d{6,12})$/;
-app.get('/api/status',(_req,res)=>res.json({
+const mediaKey=/^(?:(?:movie|tv):[1-9]\d{0,10}|imdb:tt\d{6,12}|tvmaze:[1-9]\d{0,10}|wikidata:Q[1-9]\d{0,14})$/;
+const personKey=/^(?:person:[1-9]\d{0,10}|imdb-person:nm\d{6,12}|maze-person:[1-9]\d{0,10}|wiki-person:Q[1-9]\d{0,14})$/;
+app.get('/api/status',async(req,res)=>res.json({
   tmdb:hasTmdbApiKey(),
-  imdb:Boolean(imdb),
+  imdb:Boolean(imdb),sources:req.query.check==='1'?await checkSources():sources(),
   genres:[...new Set([...Object.values(genres),'Biography','Sport','Musical','Film-Noir'])].sort(),
   playbackProviders:{
     vidnest:process.env.VIDNEST_ENABLED==='true'&&process.env.VIDNEST_LICENSE_VERIFIED==='true',
@@ -46,6 +47,12 @@ app.get('/api/tv/:id/season/:season',async(req,res)=>{
   const {id,season}=req.params;
   if(!/^[1-9]\d{0,10}$/.test(id)||!/^\d{1,4}$/.test(season)) return res.status(400).json({error:'Invalid season.'});
   const result=await seasonDetails(id,Number(season));
+  return result?res.json(result):res.status(404).json({error:'Episode details are unavailable.'});
+});
+app.get('/api/tvmaze/:id/season/:season',async(req,res)=>{
+  const {id,season}=req.params;
+  if(!/^[1-9]\d{0,10}$/.test(id)||!/^\d{1,4}$/.test(season)) return res.status(400).json({error:'Invalid season.'});
+  const result=await mazeSeason(id,Number(season));
   return result?res.json(result):res.status(404).json({error:'Episode details are unavailable.'});
 });
 app.get('/api/person/:key',async(req,res)=>{

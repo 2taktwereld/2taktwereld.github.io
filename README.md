@@ -1,11 +1,33 @@
-# 2taktwereld.github.io
+# TIM MOVIES
 
-## TMDB setup
+TIM MOVIES is a movie and series discovery app with a personal library and playback progress. The static GitHub Pages version stores the profile in its browser. The local Node.js version stores it in SQLite.
 
-To use live TMDB features, create a TMDB account first, then follow the [official getting-started guide](https://developer.themoviedb.org/docs/getting-started) to request your own v3 API key. Add it under **Profile & Settings**. The key is stored in that browser, sent to the app server only for catalog requests, and excluded from profile exports. Do not put an API key in source files or commit it to the repository. The starter catalog works without a key.
+## Run locally
 
-Use **Export Data** in Profile & Settings to save a JSON backup. **Delete All User Data** clears the profile, library and watch history, browser-stored TMDB key, and linked video and subtitle files. This action cannot be undone; export first if you want to keep a backup.
+Use Node.js 24 or later. Run `npm ci` and `npm run dev`, then open http://127.0.0.1:4173. For a production run, use `npm run build` and `npm start`. Local Node binds to loopback. GitHub Pages uses the existing deployment workflow and serves the contents of `dist`. To verify static behavior locally, build with `npm run build -- --mode pages` and run `npm exec -- vite preview`.
 
-TIM MOVIES does not set cookies. It uses browser storage for your TMDB key and linked media, and the app server stores your profile and library. Catalog data, ratings, trailers, and streaming availability come from third parties and may be incomplete or change.
+## Discovery and optional data sources
 
-See [LEGAL.md](./LEGAL.md) for the legal disclaimer, privacy policy, copyright reporting process, terms, provider review, and credits. Unverified VidNest and Emboser playback integrations are disabled by default.
+Search movies, series, and people without an API credential. Wikidata supplies film facts, aliases, original languages, and available credits. TVmaze supplies series metadata, ratings, cast, artwork, and episode lists. The local installation can additionally import the official IMDb non-commercial datasets with `npm run imdb:import`. Keep the downloaded data and private credentials in the local data directory or environment file.
+
+For enhanced artwork, trailers, discovery, and regional availability, optionally add a personal TMDB v3 API key in **Profile & Settings**. The Express environment can also use `TMDB_API_KEY` from the local `.env`. The Pages build never contains a deployment credential. Use **Check connections** to see which sources are reachable. [TMDB setup](https://developer.themoviedb.org/docs/getting-started)
+
+Original-language filters use source metadata. Verified audio and subtitle filters search tracks detected on this device in linked local files. Translated descriptions and titles do not determine playback languages.
+
+## Transfer a profile
+
+1. Open **Profile & Settings → Export Profile** on the first device.
+2. Transfer the dated JSON file to your other device.
+3. Open **Import Profile**, then choose **Merge Profile** or **Replace Profile**.
+
+Version 2 files include profile settings, avatar, library flags, language preferences, watch history and statistics, playback provider, and movie and episode progress. Version 1 backups still import. Merge matches titles by source identifiers, preserves separate episode progress, and uses newer progress and preference timestamps. Viewing sessions use stable IDs across exports, so importing the same backup again does not add the same viewing time. Older aggregate watch times merge conservatively using the larger value.
+
+The file contains personal viewing information. It excludes API keys, linked videos, and subtitle files. Relink your local media on the destination device to use its saved position and available tracks.
+
+## Playback and accessibility
+
+**Continue Watching** reopens saved movie or episode positions. A completed episode advances the picker to the next listed episode when available. The local player and enabled VidNest integrations record supported playback events. Emboser uses its own controls and the app offers a manual saved position. Authorized external players are offered only when enabled by the local operator. Public Pages uses the local player, official trailers, and links to availability.
+
+**Profile & Settings → Language & Accessibility** separates website, catalog metadata, audio, and subtitle preferences. English and Dutch are available for the main interface. The local **Audio & Subtitles** panel lists tracks exposed by the browser and accepts linked SRT or WebVTT subtitles. Embedded playback uses the provider’s own controls for audio and subtitles. Browser audio track support varies, including browsers that expose only the default file audio.
+
+See [LEGAL.md](./LEGAL.md) for data sources, privacy, and playback terms.

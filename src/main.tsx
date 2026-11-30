@@ -11,21 +11,24 @@ import {Library,Settings} from './library';
 import {WatchModal} from './player';
 import {LegalModal,legalSections} from './legal';
 import type {LegalSection} from './legal';
+import {WebsiteLanguage,useLocale} from './locale';
 import './styles.css';
 
 type Screen = {kind:'title'|'watch';media:Media}|{kind:'person';person:Person}|{kind:'settings'}|{kind:'legal';section:LegalSection};
-const filters=['q','type','genre','sort','shelf','year','rating','runtime'] as const;
+const filters=['q','type','genre','sort','shelf','year','rating','runtime','originalLanguage'] as const;
 const pages = [['home','Home'],['movies','Movies'],['tv','TV Shows'],['new','New & Popular']] as const;
 const defaultGenres=['Action','Adventure','Animation','Comedy','Crime','Documentary','Drama','Family','Fantasy','History','Horror','Music','Mystery','Romance','Sci-Fi','Thriller','War','Western'];
 const initialPersonal:Personal={profile:defaultProfile,library:[]};
 const currentHash=()=>window.location.hash.slice(1)||'home';
-const idFor=(media:Media,library:Entry[])=>library.find(x=>x.media.key===media.key||Boolean(media.imdbId&&x.media.imdbId===media.imdbId));
-function App(){
+const idFor=(media:Media,library:Entry[])=>library.find(x=>x.media.type===media.type&&(x.media.key===media.key||Boolean(media.imdbId&&x.media.imdbId===media.imdbId)||Boolean(media.id&&x.media.id===media.id)||Boolean(media.tvmazeId&&x.media.tvmazeId===media.tvmazeId)||Boolean(media.wikidataId&&x.media.wikidataId===media.wikidataId)));
+function App({websiteLanguage,changeLanguage}:{websiteLanguage:Profile['websiteLanguage'];changeLanguage:(value:Profile['websiteLanguage'])=>void}){
+  const t=useLocale();
   const [hash,setHash]=useState(currentHash);
   const token=hash.split('?')[0];
   const args=new URLSearchParams(hash.split('?')[1]);
   const [personal,setPersonal]=useState<Personal>(initialPersonal);
   const [ready,setReady]=useState(false);
+  useEffect(()=>{if(ready&&personal.profile.websiteLanguage!==websiteLanguage)changeLanguage(personal.profile.websiteLanguage);},[ready,personal.profile.websiteLanguage,websiteLanguage,changeLanguage]);
   const [savingMessage,setSavingMessage]=useState('');
   const [announce,setAnnounce]=useState('');
   const [revision,setRevision]=useState(0);
@@ -73,7 +76,7 @@ function App(){
     const perform=async()=>{
       const old=idFor(media,stateRef.current.library);
       const existingKey=old?.media.key||media.key;
-      const existingMedia={...old?.media,...media,key:existingKey,imdbId:media.imdbId||old?.media.imdbId};
+      const existingMedia={...old?.media,...media,key:existingKey,imdbId:media.imdbId||old?.media.imdbId,id:media.id||old?.media.id,tvmazeId:media.tvmazeId||old?.media.tvmazeId,wikidataId:media.wikidataId||old?.media.wikidataId};
       try{
         const updated=await api<Entry>('/library/'+existingKey,patch({media:existingMedia,...changes}));
         const library=[updated,...stateRef.current.library.filter(x=>x.media.key!==updated.media.key)];
@@ -99,7 +102,8 @@ function App(){
   const watching=personal.library.filter(item=>item.status==='watching').sort((a,b)=>(b.lastWatched||0)-(a.lastWatched||0)).map(x=>x.media);
   const watchLater=personal.library.filter(item=>item.watchLater).sort((a,b)=>b.updatedAt-a.updatedAt).map(x=>x.media);
   const selectShelf=(id:string)=>{
-    if(id==='tv')go('tv');
+    if(id.startsWith('language-'))toBrowse({originalLanguage:id.slice(9),...(id==='language-ja'?{genre:'Animation',type:'movie'}:{})});
+    else if(id==='tv')go('tv');
     else if(id.startsWith('genre-')){
       const name=home.data?.shelves.find(s=>s.id===id)?.title;
       if(name)toBrowse({type:'movie',genre:name==='Animated Movies'?'Animation':name==='Documentaries'?'Documentary':name.replace(/ Movies$/,'')});
@@ -114,9 +118,9 @@ function App(){
     <header className={'topbar '+(scrolled||token!=='home'?'solid':'')}>
       <Brand onClick={()=>go('home')}/>
       <nav className={mobile?'nav-open':''} aria-label="Main navigation">
-        {pages.map(([key,label])=><a key={key} href={'#'+key} aria-current={token===key?'page':undefined} onClick={e=>{e.preventDefault();go(key);}}>{label}</a>)}
-        <details className="genre-menu" ref={genresMenu}><summary>Genres <ChevronDown size={14}/></summary><div className="genre-content">{availability.genres.map(genre=><button type="button" key={genre} onClick={()=>toBrowse({genre})}>{genre}</button>)}</div></details>
-        <a href="#list" aria-current={token==='list'?'page':undefined} onClick={e=>{e.preventDefault();go('list');}}>My List</a>
+        {pages.map(([key,label])=><a key={key} href={'#'+key} aria-current={token===key?'page':undefined} onClick={e=>{e.preventDefault();go(key);}}>{t(label)}</a>)}
+        <details className="genre-menu" ref={genresMenu}><summary>{t('Genres')} <ChevronDown size={14}/></summary><div className="genre-content">{availability.genres.map(genre=><button type="button" key={genre} onClick={()=>toBrowse({genre})}>{genre}</button>)}</div></details>
+        <a href="#list" aria-current={token==='list'?'page':undefined} onClick={e=>{e.preventDefault();go('list');}}>{t('My List')}</a>
       </nav>
       <div className="header-tools">
         <IconButton label="Search" className="search-button" onClick={()=>go(token==='search'?'search?focus='+Date.now():'search')}><Search size={22}/></IconButton>
@@ -141,12 +145,12 @@ function App(){
         </>:home.error?<div className="page"><Empty title="The catalog couldn’t load"><p>{home.error}</p><button className="button secondary" onClick={()=>setRevision(x=>x+1)}>Try Again</button></Empty></div>:<div role="status" aria-label="Loading catalog"><div className="hero hero-skeleton"><img src="/tim.svg" alt=""/><div className="skeleton-bar"/><div className="skeleton-bar"/></div><div className="skeleton-rail">{[1,2,3,4,5].map(x=><div key={x}/>)}</div></div>}
       </main>}
       {token==='list'&&(ready?<Library key={hash} data={personal} actions={actions} onBrowse={()=>go('movies')} initial={args.get('tab')||'later'}/>:<div className="page"><Empty title={savingMessage?'Library unavailable':'Loading your library'}>{savingMessage&&<button className="button secondary" onClick={()=>setLibraryRetry(x=>x+1)}>Try Again</button>}</Empty></div>)}
-      {browsing&&<Browse key={hash} initial={{...(token==='movies'?{type:'movie'}:token==='tv'?{type:'tv'}:token==='new'?{shelf:'recent',sort:'newest'}:{}),...initialFilters}} title={browseTitle} genres={availability.genres} actions={actions} openPerson={openPerson} queryFocus={token==='search'}/>}
+      {browsing&&<Browse key={hash} initial={{...(token==='movies'?{type:'movie'}:token==='tv'?{type:'tv'}:token==='new'?{shelf:'recent',sort:'newest'}:{}),...initialFilters}} title={t(browseTitle)} genres={availability.genres} actions={actions} openPerson={openPerson} queryFocus={token==='search'}/>}
     </div>
     <footer className="footer">
       <div className="footer-brand"><Brand onClick={()=>go('home')}/><span>Private cinema & film library</span></div>
       <div className="credits"><a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer"><img src="/tmdb.svg" alt="TMDB"/></a>
-      <div><p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p><p>Information courtesy of <a href="https://www.imdb.com" target="_blank" rel="noreferrer">IMDb</a> (https://www.imdb.com). Used with permission.</p><p>Streaming availability provided by JustWatch.</p><p>Ratings, metadata, trailers, and availability may be incomplete or change; check the provider for current information.</p><p>TIM MOVIES does not set cookies. It stores your TMDB key and linked media in this browser; your profile and library are stored in this browser on GitHub Pages, or by the app server in local mode.</p></div></div>
+      <div><p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p><p>Information courtesy of <a href="https://www.imdb.com" target="_blank" rel="noreferrer">IMDb</a> (https://www.imdb.com). Used with permission.</p><p>Streaming availability provided by JustWatch.</p><p>Additional title facts from <a href="https://www.wikidata.org/" target="_blank" rel="noreferrer">Wikidata</a>. Series data from <a href="https://www.tvmaze.com/api" target="_blank" rel="noreferrer">TVmaze</a>.</p><p>Ratings, metadata, trailers, and availability may be incomplete or change; check the provider for current information.</p><p>TIM MOVIES does not set cookies. It stores your TMDB key and linked media in this browser; your profile and library are stored in this browser on GitHub Pages, or by the app server in local mode.</p></div></div>
       <nav className="legal-links" aria-label="Legal and about">{legalSections.map(page=><button type="button" key={page.id} onClick={()=>open({kind:'legal',section:page.id})}>{page.label}</button>)}</nav>
     </footer>
     {active?.kind==='title'&&<MovieDetails key={'detail-'+active.media.key} media={active.media} profile={personal.profile} actions={actions} openPerson={openPerson} close={close}/>}
@@ -157,5 +161,10 @@ function App(){
     <div className="toast-area" aria-live="polite">{savingMessage?<div className="toast"><Clapperboard size={18}/>{savingMessage}<button className="text-button" onClick={()=>setSavingMessage('')}>Dismiss</button></div>:announce?<div className="toast"><Bookmark size={18}/>{announce}</div>:null}</div>
   </>;
 }
-createRoot(document.getElementById('root')!).render(<MotionConfig reducedMotion="user"><App/></MotionConfig>);
+function LocalizedApp(){
+  const [language,setLanguage]=useState<Profile['websiteLanguage']>('en');
+  useEffect(()=>{document.documentElement.lang=language;},[language]);
+  return <WebsiteLanguage.Provider value={language}><App websiteLanguage={language} changeLanguage={setLanguage}/></WebsiteLanguage.Provider>;
+}
+createRoot(document.getElementById('root')!).render(<MotionConfig reducedMotion="user"><LocalizedApp/></MotionConfig>);
 

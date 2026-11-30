@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Entry, Media } from './types';
+import type { Entry, Media, Profile } from './types';
 
-export const imageUrl=(path?:string|null,size='w780')=>path?'https://image.tmdb.org/t/p/'+size+path:undefined;
+export const imageUrl=(path?:string|null,size='w780')=>path?(path.startsWith('https://')?path:'https://image.tmdb.org/t/p/'+size+path):undefined;
 export const runtime=(minutes?:number|null)=>minutes ? (minutes>=60?Math.floor(minutes/60)+'h ':'')+(minutes%60?minutes%60+'m':'').trim() : '';
 export const clock=(seconds:number)=>{
   const s=Math.max(0,Math.floor(seconds||0));
@@ -12,11 +12,11 @@ export const percent=(entry?:Entry)=>entry?.duration ? Math.min(100,Math.round(e
 export const keyOf=(media:Media)=>media.imdbId || media.key;
 export const distinct=(media:Media[])=>[...new Map(media.map(x=>[keyOf(x),x])).values()];
 export const statusLabels={none:'No status',watching:'Currently Watching',finished:'Finished Watching'};
-export const defaultProfile={name:'Guest',avatar:'',genres:[],actors:[],language:'en-US',region:'NL',autoplay:false,subtitles:false}; 
+export const defaultProfile:Profile={name:'Guest',avatar:'',genres:[],actors:[],language:'en-US',region:'NL',autoplay:false,subtitles:false,websiteLanguage:'en',audioLanguage:'auto',subtitleLanguage:'auto',audioMode:'auto',rememberTracks:true,subtitleSize:'medium',subtitleBackground:'dark',originalLanguages:[],updatedAt:0};
 const tmdbKeyStorage='tim-movies-tmdb-api-key';
 export const getTmdbApiKey=()=>window.localStorage.getItem(tmdbKeyStorage)||'';
 export const saveTmdbApiKey=(value:string)=>value.trim()?window.localStorage.setItem(tmdbKeyStorage,value.trim()):window.localStorage.removeItem(tmdbKeyStorage);
-const usesTmdbApi= (path:string)=>path==='/status'||path==='/home'||path.startsWith('/search?')||path.startsWith('/title/')||path.startsWith('/person/')||path.startsWith('/tv/');
+const usesTmdbApi= (path:string)=>path.startsWith('/status')||path==='/home'||path.startsWith('/search?')||path.startsWith('/title/')||path.startsWith('/person/')||path.startsWith('/tv/');
 
 export async function api<T>(path:string,options?:RequestInit):Promise<T> {
   if(location.hostname.endsWith('.github.io') || (import.meta as ImportMeta & {env?:{MODE?:string}}).env?.MODE==='pages') {
@@ -56,7 +56,7 @@ export function useResource<T>(path:string|null,revision=0) {
   return state;
 }
 
-export type LocalMedia = {video:Blob;name:string;subtitles?:Blob;subtitleName?:string};
+export type LocalMedia = {video:Blob;name:string;subtitles?:Blob;subtitleName?:string;subtitleLanguage?:string;subtitleFiles?:{blob:Blob;name:string;language:string}[]};
 function files() {
   return new Promise<IDBDatabase>((resolve,reject)=>{
     const request=indexedDB.open('tim-movies-media',1);

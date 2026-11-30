@@ -6,8 +6,10 @@ import {
     person,
     search,
     hasTmdbApiKey,
-    genres
+    genres,sources,checkSources
 } from './browser-catalog.mjs';
+
+import {mazeSeason} from '../shared/open-catalog.mjs';
 
 import {
     state,
@@ -26,7 +28,7 @@ export async function browserApi(path,options){
     if(p==='/status')
         return {
             tmdb:hasTmdbApiKey(),
-            imdb:false,
+            imdb:false,sources:url.searchParams.get('check')==='1'?await checkSources():sources(),
             genres:[
                 ...new Set([
                     ...Object.values(genres),
@@ -37,8 +39,8 @@ export async function browserApi(path,options){
                 ])
             ].sort(),
             playbackProviders:{
-                vidnest:true,
-                emboser:true
+                vidnest:false,
+                emboser:false
             }
         };
 
@@ -71,9 +73,9 @@ export async function browserApi(path,options){
     else if(p.startsWith('/person/'))
         result=await person(decodeURIComponent(p.slice(8)));
 
-    else if(/^\/tv\/\d+\/season\/\d+$/.test(p)){
-        const [,,id,,season]=p.split('/');
-        result=await seasonDetails(id,Number(season));
+    else if(/^\/(tv|tvmaze)\/\d+\/season\/\d+$/.test(p)){
+        const [,catalog,id,,season]=p.split('/');
+        result=await (catalog==='tvmaze'?mazeSeason:seasonDetails)(id,Number(season));
     }
 
     if(result)return result;
