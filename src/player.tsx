@@ -162,7 +162,7 @@ function Emboser({id,title,episode}:{id:number;title:string;episode?:EpisodeKey}
     referrerPolicy="no-referrer" allowFullScreen/>;
 }
 
-export function WatchModal({media,entry,profile,playbackProviders,onProgress,close}:{media:Media;entry?:Entry;profile:Profile;playbackProviders:{vidnest:boolean;emboser:boolean};onProgress:(value:Patch)=>void;close:()=>void}) {
+export function WatchModal({media,entry,profile,playbackProviders,runtime,onProgress,close}:{media:Media;entry?:Entry;profile:Profile;playbackProviders:{vidnest:boolean;emboser:boolean};runtime?:'local'|'static';onProgress:(value:Patch)=>void;close:()=>void}) {
   const t=useLocale();
   const [local,setLocal]=useState<LocalMedia|null>(null);
   const [subtitleLanguage,setSubtitleLanguage]=useState(profile.subtitleLanguage==='auto'?'und':profile.subtitleLanguage);
@@ -205,6 +205,7 @@ export function WatchModal({media,entry,profile,playbackProviders,onProgress,clo
     setEmbed(null);
   };
   const saved=series?entry?.episodes?.[season+':'+episode?.number]:entry?.movieProgress;
+  const externalEnabled=playbackProviders.vidnest||playbackProviders.emboser;
   const canEmbed=tmdbId!==null&&(!series||(season!==undefined&&Boolean(episode)));
   const resume=saved&&!saved.finished&&saved.position>0;
   const openEmbed=(provider:EmbedProvider)=>{
@@ -274,6 +275,9 @@ export function WatchModal({media,entry,profile,playbackProviders,onProgress,clo
             })()}
           </div>}
           {canAdvance&&saved?.finished&&<button type="button" className="button secondary" onClick={advanceEpisode}>{t('Next episode')}</button>}
+          {runtime==='static'&&<p className="notice" role="status">{t('VidNest and Emboser are available through the configured local TIM MOVIES server.')}</p>}
+          {runtime==='local'&&!externalEnabled&&<p className="notice" role="status">{t('External players are disabled in this server configuration.')}</p>}
+          {runtime==='local'&&externalEnabled&&!catalogLoading&&!tmdbId&&<p className="notice" role="status">{t('This title has no verified TMDB ID for external playback.')}</p>}
           {series&&episodeData.error&&<p className="notice">{episodeData.error} <button type="button" className="text-button" onClick={()=>setSeasonRevision(x=>x+1)}>Try again</button></p>}
           {embed?<div className="watch-fallback embed-player">
             <p className="muted small">External playback from {embed.provider==='vidnest'
@@ -292,7 +296,7 @@ export function WatchModal({media,entry,profile,playbackProviders,onProgress,clo
               ?<p className="muted small">Use VidNest’s controls for audio and subtitles.</p>
               :<ManualPosition key={embedTitle} initial={saved?.position||0} duration={saved?.duration||((series?episode?.runtime:media.runtime)||0)*60}
                 onSave={(position,duration)=>onProgress({provider:'emboser',manual:true,embedProgress:{position,duration,finished:position>=duration,episode:embed.episode}})}/>}
-          </div>:canEmbed&&(playbackProviders.vidnest||playbackProviders.emboser)?<div className="watch-fallback embed-choices" role="group" aria-label="External playback providers">
+          </div>:canEmbed&&externalEnabled?<div className="watch-fallback embed-choices" role="group" aria-label="External playback providers">
             {playbackProviders.vidnest&&<button type="button" className={"button "+(entry?.provider==="emboser"&&playbackProviders.emboser?"secondary":"primary")} onClick={()=>openEmbed('vidnest')}>
               <Play size={19} fill="currentColor"/>{resume&&saved?'Resume on VidNest · '+clock(saved.position):'Play on VidNest (external)'}
             </button>}

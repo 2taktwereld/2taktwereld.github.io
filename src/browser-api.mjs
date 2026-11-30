@@ -27,6 +27,7 @@ export async function browserApi(path,options){
 
     if(p==='/status')
         return {
+            runtime:'static',
             tmdb:hasTmdbApiKey(),
             imdb:false,sources:url.searchParams.get('check')==='1'?await checkSources():sources(),
             genres:[

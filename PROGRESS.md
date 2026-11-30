@@ -51,3 +51,5 @@ Remaining limits include browser-dependent access to native audio tracks, provid
 - Exercised live key-free movie, TV and person search, original-language filtering, TVmaze episodes, TMDB-key search, and controlled metadata outages.
 - Imported a local SQLite profile into the static build at phone width. Verified English/Dutch switching, export, old backup defaults, duplicate-session handling, invalid-import rollback, and a 625.5-second merge.
 - Confirmed exact local playback resume after refresh, SRT and WebVTT track switching, subtitle restoration, and separate TV episode positions. Native multi-audio selection was tested with track fixtures because the verification browser did not expose native audio-track switching.
+
+- Local production playback was verified with a live VidNest movie. Runtime detection now checks for Express on the current origin, so the built app uses the local server when available and keeps the static playback safeguards.

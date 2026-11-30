@@ -231,7 +231,17 @@ export function createCatalog({editorial,db,imdb,state,requestCredentials}) {
     const {language,region}=profile;
     if(/^(tvmaze:|wikidata:)/.test(inputKey)) {
       const open=await openDetails(inputKey,language);
-      return open?enrichOpen(open,inputKey):null;
+      if(!open)return null;
+      const fallback=enrichOpen(open,inputKey);
+      if(!configured||fallback.id||!fallback.imdbId)return fallback;
+      try {
+        const matched=await findTmdb(fallback.imdbId,language);
+        if(matched&&matched.startsWith(fallback.type+':')){
+          const id=Number(matched.split(':')[1]);
+          if(Number.isSafeInteger(id)&&id>0)return {...fallback,id};
+        }
+      } catch {}
+      return fallback;
     }
     let key=inputKey;
     const seed=byEditorial.get(key)||byEditorialImdb.get(key.slice(5));

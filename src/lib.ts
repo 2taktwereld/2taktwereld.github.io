@@ -18,8 +18,19 @@ export const getTmdbApiKey=()=>window.localStorage.getItem(tmdbKeyStorage)||'';
 export const saveTmdbApiKey=(value:string)=>value.trim()?window.localStorage.setItem(tmdbKeyStorage,value.trim()):window.localStorage.removeItem(tmdbKeyStorage);
 const usesTmdbApi= (path:string)=>path.startsWith('/status')||path==='/home'||path.startsWith('/search?')||path.startsWith('/title/')||path.startsWith('/person/')||path.startsWith('/tv/');
 
+let runtimeCheck:Promise<boolean>|undefined;
+function useBrowserStorage(){
+  if(location.hostname.endsWith('.github.io'))return Promise.resolve(true);
+  runtimeCheck??=fetch('/api/status',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(3500)})
+    .then(async response=>{
+      if(!response.ok||!response.headers.get('content-type')?.includes('application/json'))return true;
+      return (await response.json()).runtime!=='local';
+    }).catch(()=>true);
+  return runtimeCheck;
+}
+
 export async function api<T>(path:string,options?:RequestInit):Promise<T> {
-  if(location.hostname.endsWith('.github.io') || (import.meta as ImportMeta & {env?:{MODE?:string}}).env?.MODE==='pages') {
+  if(await useBrowserStorage()) {
     const {browserApi}=await import('./browser-api.mjs');
     const result=await browserApi(path,options);
 

@@ -4,7 +4,7 @@ TIM MOVIES is a movie and series discovery app with a personal library and playb
 
 ## Run locally
 
-Use Node.js 24 or later. Run `npm ci` and `npm run dev`, then open http://127.0.0.1:4173. For a production run, use `npm run build` and `npm start`. Local Node binds to loopback. GitHub Pages uses the existing deployment workflow and serves the contents of `dist`. To verify static behavior locally, build with `npm run build -- --mode pages` and run `npm exec -- vite preview`.
+Use Node.js 24 or later. Run `npm ci` and `npm run dev`, then open http://127.0.0.1:4173. For a production run, use `npm run build` and `npm start`. Local Node binds to loopback. Run the compiled app with `npm start` after building to use SQLite and server-configured players. A static preview and GitHub Pages use browser storage and leave external players disabled. GitHub Pages uses the existing deployment workflow and serves the contents of `dist`. To verify static behavior locally, build with `npm run build -- --mode pages` and run `npm exec -- vite preview`.
 
 ## Discovery and optional data sources
 

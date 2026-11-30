@@ -28,6 +28,7 @@ app.use('/api',(req,res,next)=>{
 const mediaKey=/^(?:(?:movie|tv):[1-9]\d{0,10}|imdb:tt\d{6,12}|tvmaze:[1-9]\d{0,10}|wikidata:Q[1-9]\d{0,14})$/;
 const personKey=/^(?:person:[1-9]\d{0,10}|imdb-person:nm\d{6,12}|maze-person:[1-9]\d{0,10}|wiki-person:Q[1-9]\d{0,14})$/;
 app.get('/api/status',async(req,res)=>res.json({
+  runtime:'local',
   tmdb:hasTmdbApiKey(),
   imdb:Boolean(imdb),sources:req.query.check==='1'?await checkSources():sources(),
   genres:[...new Set([...Object.values(genres),'Biography','Sport','Musical','Film-Noir'])].sort(),
