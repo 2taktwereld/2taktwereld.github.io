@@ -19,6 +19,16 @@ export const saveTmdbApiKey=(value:string)=>value.trim()?window.localStorage.set
 const usesTmdbApi= (path:string)=>path==='/status'||path==='/home'||path.startsWith('/search?')||path.startsWith('/title/')||path.startsWith('/person/')||path.startsWith('/tv/');
 
 export async function api<T>(path:string,options?:RequestInit):Promise<T> {
+  if(location.hostname.endsWith('.github.io') || (import.meta as ImportMeta & {env?:{MODE?:string}}).env?.MODE==='pages') {
+    const {browserApi}=await import('./browser-api.mjs');
+    const result=await browserApi(path,options);
+
+    if(options?.signal?.aborted)
+        throw new DOMException('Aborted','AbortError');
+
+    return result as T;
+  }
+
   const apiKey=getTmdbApiKey();
   const res=await fetch('/api'+path,{...options,headers:{Accept:'application/json',...(options?.body?{'Content-Type':'application/json'}:{}),...(apiKey&&usesTmdbApi(path)?{'X-TMDB-API-Key':apiKey}:{}),...options?.headers}});
   if(!res.ok) throw new Error((await res.json().catch(()=>null))?.error || 'Something went wrong. Please try again.');
