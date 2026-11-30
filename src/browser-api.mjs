@@ -40,8 +40,8 @@ export async function browserApi(path,options){
                 ])
             ].sort(),
             playbackProviders:{
-                vidnest:false,
-                emboser:false
+                vidnest:true,
+                emboser:true
             }
         };
 
