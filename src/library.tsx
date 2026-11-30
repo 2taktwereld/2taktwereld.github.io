@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react';
-import { Bookmark, Check, Clapperboard, Download, Heart, History, Settings2, ThumbsUp, Upload, UserRound } from 'lucide-react';
+import { Bookmark, Check, Clapperboard, Download, Heart, History, Settings2, ThumbsUp, Trash2, Upload, UserRound } from 'lucide-react';
 import type {Actions, Availability, Personal, Profile} from './types';
-import {api,clock,patch} from './lib';
+import {api,clearLocalMedia,clock,getTmdbApiKey,patch,saveTmdbApiKey} from './lib';
 import {Card,Empty,Overlay} from './ui';
 
 const filters=[
@@ -25,6 +25,7 @@ export function Library({data,actions,onBrowse,initial='later'}:{data:Personal;a
 export function Settings({data,status,close,save,restore,history}:{data:Personal;status:Availability;close:()=>void;save:(profile:Profile)=>void;restore:(data:Personal)=>void;history:()=>void}) {
   const [profile,setProfile]=useState(data.profile);
   const [actors,setActors]=useState(profile.actors.join(', '));
+  const [tmdbApiKey,setTmdbApiKey]=useState(getTmdbApiKey);
   const [saving,setSaving]=useState(false);
   const [notice,setNotice]=useState('');
   const [backup,setBackup]=useState<File|null>(null);
@@ -47,7 +48,7 @@ export function Settings({data,status,close,save,restore,history}:{data:Personal
       <div className="stats"><div><strong>{totalMovies}</strong><span>Movies finished</span></div><div><strong>{clock(totalTime)}</strong><span>Local watch time</span></div><button className="button subtle" onClick={history}><History size={18}/>Watch History</button></div>
       <form className="settings-form" onSubmit={async event=>{
         event.preventDefault();setSaving(true);setNotice('');
-        try{const result=await api<Profile>('/profile',patch({...profile,actors:actors.split(',').map(x=>x.trim()).filter(Boolean)}));save(result);setNotice('Profile saved.');}
+        try{const result=await api<Profile>('/profile',patch({...profile,actors:actors.split(',').map(x=>x.trim()).filter(Boolean)}));saveTmdbApiKey(tmdbApiKey);save(result);setNotice('Profile saved.');}
         catch(e){setNotice((e as Error).message);}
         finally{setSaving(false);}
       }}>
@@ -68,6 +69,7 @@ export function Settings({data,status,close,save,restore,history}:{data:Personal
         </div>
         <fieldset><legend>Favorite genres</legend><div className="chips">{status.genres.map(genre=><button type="button" className={profile.genres.includes(genre)?'selected':''} aria-pressed={profile.genres.includes(genre)} key={genre} onClick={()=>update('genres',profile.genres.includes(genre)?profile.genres.filter(g=>g!==genre):[...profile.genres,genre])}>{genre}</button>)}</div></fieldset>
         <label>Favorite actors<input value={actors} onChange={e=>setActors(e.target.value)} placeholder="Enter names separated by commas"/></label>
+        <label>TMDB API key<input type="password" autoComplete="new-password" value={tmdbApiKey} onChange={e=>setTmdbApiKey(e.target.value)} placeholder="Enter your TMDB v3 API key"/><span className="muted small">To use live TMDB features, create a TMDB account first, then follow the <a className="inline-link" href="https://developer.themoviedb.org/docs/getting-started" target="_blank" rel="noreferrer">official getting-started guide</a> to request your own v3 API key. The key is stored in this browser and excluded from backups.</span></label>
         <label className="check-field"><input type="checkbox" checked={profile.autoplay} onChange={e=>update('autoplay',e.target.checked)}/>Autoplay linked videos when opened</label>
         <label className="check-field"><input type="checkbox" checked={profile.subtitles} onChange={e=>update('subtitles',e.target.checked)}/>Show linked subtitles by default</label>
         <button className="button primary" disabled={saving} type="submit">{saving?'Saving…':'Save Settings'}</button>
@@ -81,6 +83,21 @@ export function Settings({data,status,close,save,restore,history}:{data:Personal
           catch(e){setNotice(e instanceof SyntaxError?'Choose a valid JSON backup.':(e as Error).message);}
           finally{setSaving(false);}
         }}>Restore Backup</button><button className="button subtle" onClick={()=>setBackup(null)}>Cancel</button></div></div>}
+      </section>
+      <section className="settings-section"><h3>Delete User Data</h3><p className="muted">Permanently deletes your profile, library, watch history, TMDB key, and linked video and subtitle files from this browser. Export your data first if you want to keep a backup.</p>
+        <button type="button" className="button danger" disabled={saving} onClick={async()=>{
+          if(!window.confirm('Delete all saved profile, library, watch history, TMDB key, and linked video and subtitle files? This cannot be undone.'))return;
+          setSaving(true);setNotice('');
+          try{
+            const empty=await api<Personal>('/library/reset',{method:'POST'});
+            restore(empty);
+            const failed:string[]=[];
+            try{saveTmdbApiKey('');setTmdbApiKey('');}catch{failed.push('the TMDB API key');}
+            try{await clearLocalMedia();}catch{failed.push('linked video and subtitle files');}
+            setNotice(failed.length?'Profile, library, and watch history were deleted, but could not clear '+failed.join(' and ')+'. Try resetting again.':'All stored user data has been deleted.');
+          }catch(e){setNotice((e as Error).message);}
+          finally{setSaving(false);}
+        }}><Trash2 size={17}/>{saving?'Deleting…':'Delete All User Data'}</button>
       </section>
       <section className="settings-section"><h3>Catalog Connections</h3><dl className="connection-list"><dt>TMDB</dt><dd>{status.tmdb?'Credentials configured':'Starter collection'}</dd><dt>IMDb</dt><dd>{status.imdb?'Official datasets imported':'Starter IMDb metadata'}</dd></dl></section>
       {notice&&<p className="notice" role="status">{notice}</p>}

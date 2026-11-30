@@ -9,9 +9,11 @@ import {Browse,Hero} from './browse';
 import {ActorPage,MovieDetails} from './details';
 import {Library,Settings} from './library';
 import {WatchModal} from './player';
+import {LegalModal,legalSections} from './legal';
+import type {LegalSection} from './legal';
 import './styles.css';
 
-type Screen = {kind:'title'|'watch';media:Media}|{kind:'person';person:Person}|{kind:'settings'};
+type Screen = {kind:'title'|'watch';media:Media}|{kind:'person';person:Person}|{kind:'settings'}|{kind:'legal';section:LegalSection};
 const filters=['q','type','genre','sort','shelf','year','rating','runtime'] as const;
 const pages = [['home','Home'],['movies','Movies'],['tv','TV Shows'],['new','New & Popular']] as const;
 const defaultGenres=['Action','Adventure','Animation','Comedy','Crime','Documentary','Drama','Family','Fantasy','History','Horror','Music','Mystery','Romance','Sci-Fi','Thriller','War','Western'];
@@ -37,8 +39,8 @@ function App(){
   const genresMenu=useRef<HTMLDetailsElement>(null);
   const browsing=token!=='home'&&token!=='list';
   const home=useResource<HomeData>(browsing?null:'/home',revision);
-  const {data:status}=useResource<Availability>('/status');
-  const availability=status||{tmdb:false,imdb:false,genres:defaultGenres};
+  const {data:status}=useResource<Availability>('/status',revision);
+  const availability=status||{tmdb:false,imdb:false,genres:defaultGenres,playbackProviders:{vidnest:false,emboser:false}};
   const active=stack.at(-1);
   const open=(value:Screen)=>setStack(prior=>prior.at(-1)?.kind===value.kind&&value.kind==='settings'?prior:[...prior,value]);
   const close=()=>setStack(prior=>prior.slice(0,-1));
@@ -127,7 +129,7 @@ function App(){
     </header>
     <div id="main-content" tabIndex={-1}>
       {token==='home'&&<main className="home">
-        {home.data?<><Hero data={home.data} actions={actions}/>
+        {home.data?<><Hero data={home.data} actions={actions} name={personal.profile.name}/>
           <div className="home-shelves">
             <Shelf shelf={{id:'continue',title:'Continue Watching',items:watching}} actions={actions}
               seeAll={()=>go('list?tab=watching')} empty="Start watching to pick up where you left off." first/>
@@ -144,12 +146,14 @@ function App(){
     <footer className="footer">
       <div className="footer-brand"><Brand onClick={()=>go('home')}/><span>Private cinema & film library</span></div>
       <div className="credits"><a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer"><img src="/tmdb.svg" alt="TMDB"/></a>
-      <div><p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p><p>Information courtesy of <a href="https://www.imdb.com" target="_blank" rel="noreferrer">IMDb</a> (https://www.imdb.com). Used with permission.</p><p>Streaming availability provided by JustWatch.</p></div></div>
+      <div><p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p><p>Information courtesy of <a href="https://www.imdb.com" target="_blank" rel="noreferrer">IMDb</a> (https://www.imdb.com). Used with permission.</p><p>Streaming availability provided by JustWatch.</p><p>Ratings, metadata, trailers, and availability may be incomplete or change; check the provider for current information.</p><p>TIM MOVIES does not set cookies. It stores your TMDB key and linked media in this browser; your profile and library are stored by the app server.</p></div></div>
+      <nav className="legal-links" aria-label="Legal and about">{legalSections.map(page=><button type="button" key={page.id} onClick={()=>open({kind:'legal',section:page.id})}>{page.label}</button>)}</nav>
     </footer>
     {active?.kind==='title'&&<MovieDetails key={'detail-'+active.media.key} media={active.media} profile={personal.profile} actions={actions} openPerson={openPerson} close={close}/>}
     {active?.kind==='person'&&<ActorPage key={'person-'+active.person.key} person={active.person} actions={actions} close={close}/>}
-    {watchMedia&&<WatchModal key={'watch-'+watchMedia.key} media={watchMedia} entry={actions.lookup(watchMedia)} profile={personal.profile} onProgress={value=>change(watchMedia,value)} close={close}/>}
+    {watchMedia&&<WatchModal key={'watch-'+watchMedia.key} media={watchMedia} entry={actions.lookup(watchMedia)} profile={personal.profile} playbackProviders={availability.playbackProviders} onProgress={value=>change(watchMedia,value)} close={close}/>}
     {active?.kind==='settings'&&<Settings data={personal} status={availability} close={close} save={applyProfile} restore={restore} history={()=>go('list?tab=history')}/>}
+    {active?.kind==='legal'&&<LegalModal section={active.section} close={close}/>}
     <div className="toast-area" aria-live="polite">{savingMessage?<div className="toast"><Clapperboard size={18}/>{savingMessage}<button className="text-button" onClick={()=>setSavingMessage('')}>Dismiss</button></div>:announce?<div className="toast"><Bookmark size={18}/>{announce}</div>:null}</div>
   </>;
 }

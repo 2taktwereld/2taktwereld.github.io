@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { db, imdb, state } from './storage.mjs';
 
 const editorial = JSON.parse(readFileSync(new URL('./editorial.json',import.meta.url),'utf8'));
+const requestCredentials = new AsyncLocalStorage();
 const byEditorial = new Map(editorial.map(x=>[x.key,x]));
 const byEditorialImdb = new Map(editorial.map(x=>[x.imdbId,x]));
 const known = db.prepare('SELECT imdb FROM identity WHERE key=?');
@@ -9,7 +11,8 @@ const remember = db.prepare('INSERT OR REPLACE INTO identity VALUES (?,?)');
 const titleRow=imdb?.prepare('SELECT * FROM title WHERE id=?');
 const personRow=imdb?.prepare('SELECT * FROM person WHERE id=?');
 const creditRows=imdb?.prepare('SELECT p.id,p.name,c.role,c.characters FROM credit c JOIN person p ON p.id=c.person WHERE c.title=? ORDER BY c.ordering');
-export const configured=Boolean(process.env.TMDB_READ_TOKEN || process.env.TMDB_API_KEY);
+export const withTmdbApiKey=(apiKey,callback)=>requestCredentials.run(apiKey,callback);
+export const hasTmdbApiKey=()=>Boolean(requestCredentials.getStore());
 export const genres = {28:'Action',12:'Adventure',16:'Animation',35:'Comedy',80:'Crime',99:'Documentary',18:'Drama',10751:'Family',14:'Fantasy',36:'History',27:'Horror',10402:'Music',9648:'Mystery',10749:'Romance',878:'Sci-Fi',10770:'TV Movie',53:'Thriller',10752:'War',37:'Western',10759:'Action & Adventure',10762:'Kids',10763:'News',10764:'Reality',10765:'Sci-Fi & Fantasy',10766:'Soap',10767:'Talk',10768:'War & Politics'};
 const genreLabels = label => label==='Science Fiction'?'Sci-Fi':label;
 const genreMatch=(labels,filter)=>labels.includes(filter)||((filter==='Action'||filter==='Adventure')&&labels.includes('Action & Adventure'))||((filter==='Sci-Fi'||filter==='Fantasy')&&labels.includes('Sci-Fi & Fantasy'));
@@ -23,27 +26,27 @@ async function throttle(task) {
   finally { if(waiters.length) waiters.shift()(); else active--; }
 }
 async function tmdb(path,params={},language='en-US') {
-  if (!configured) return null;
+  const apiKey=requestCredentials.getStore();
+  if (!apiKey) return null;
   const url=new URL('https://api.themoviedb.org/3'+path);
   if (/^[a-z]{2}-[A-Z]{2}$/.test(language)) url.searchParams.set('language',language);
   for (const [key,value] of Object.entries(params)) if (value!==null && value!==undefined && value!=='') url.searchParams.set(key,String(value));
-  const key=url.href;
-  const saved=cache.get(key);
+  const cacheKey=url.href;
+  const saved=cache.get(cacheKey);
   if(saved && saved.expires>Date.now()) return saved.promise;
-  if(process.env.TMDB_API_KEY && !process.env.TMDB_READ_TOKEN) url.searchParams.set('api_key',process.env.TMDB_API_KEY);
+  url.searchParams.set('api_key',apiKey);
   const promise=throttle(async()=>{
     try {
-      const headers=process.env.TMDB_READ_TOKEN ? {Authorization:'Bearer '+process.env.TMDB_READ_TOKEN} : {};
-      const response=await fetch(url,{headers,signal:AbortSignal.timeout(8500)});
+      const response=await fetch(url,{signal:AbortSignal.timeout(8500)});
       if (!response.ok) throw new Error('TMDB returned HTTP '+response.status);
       return await response.json();
     } catch (error) {
-      cache.delete(key);
+      cache.delete(cacheKey);
       throw error;
     }
   });
   if(cache.size>=1800) cache.delete(cache.keys().next().value);
-  cache.set(key,{expires:Date.now()+1000*60*45,promise});
+  cache.set(cacheKey,{expires:Date.now()+1000*60*45,promise});
   return promise;
 }
 const unique = rows => [...new Map(rows.filter(Boolean).map(row=>[row.key,row])).values()];
@@ -99,7 +102,7 @@ async function findTmdb(imdbId,lang) {
   return person ? 'person:'+person.id : null;
 }
 async function hydrate(media,language) {
-  if (!configured || media.imdbId || !media.id) return media;
+  if (!hasTmdbApiKey() || media.imdbId || !media.id) return media;
   try {
     const result=await tmdb('/'+media.type+'/'+media.id+'/external_ids',{},language);
     if (result?.imdb_id) { remember.run(media.key,result.imdb_id); return merge(media,result.imdb_id); }
@@ -107,6 +110,7 @@ async function hydrate(media,language) {
   return media;
 }
 export async function home() {
+  const configured=hasTmdbApiKey();
   const current=state();
   const language=current.profile.language;
   const region=current.profile.region;
@@ -202,6 +206,7 @@ function fallbackDetail(seed, imdbRow) {
   return {...media,cast,directors:unique([...(seed?.directors||[]),...credits.filter(x=>x.director&&!seed?.directors?.some(p=>p.name===x.name))]),similar,recommendations:similar.slice(0,6),providers:null};
 }
 export async function details(inputKey) {
+  const configured=hasTmdbApiKey();
   const {profile}=state();
   const {language,region}=profile;
   let key=inputKey;
@@ -259,6 +264,7 @@ function localFilmography(imdbId) {
   return imdb.prepare('SELECT DISTINCT t.* FROM credit c JOIN title t ON t.id=c.title WHERE c.person=? ORDER BY t.year DESC,t.votes DESC').all(imdbId).map(fromImdb);
 }
 export async function person(key) {
+  const configured=hasTmdbApiKey();
   const {profile:{language}}=state();
   let imdbId=key.startsWith('imdb-person:')?key.split(':')[1]:null;
   let local=imdbId ? personRow?.get(imdbId) : null;
@@ -313,6 +319,7 @@ function searchLocal(q) {
   return {titles:unique([...titles,...titleMatches.map(fromImdb),...extra.map(fromImdb)]),people:[...matchingPeople.values(),...people.filter(p=>![...matchingPeople.values()].some(x=>x.name===p.name)).map(p=>({key:'imdb-person:'+p.id,name:p.name}))]};
 }
 export async function search(params) {
+  const configured=hasTmdbApiKey();
   const {profile:{language}}=state();
   const q=String(params.q||'').slice(0,100).trim();
   const page=Math.min(500,Math.max(1,Math.trunc(Number(params.page)||1)));

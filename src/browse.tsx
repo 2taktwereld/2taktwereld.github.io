@@ -5,11 +5,13 @@ import type { Actions, HomeData, Media, Person, SearchData } from './types';
 import {api, distinct, imageUrl, useDebounced} from './lib';
 import {Art, Card, Empty, Facts, IconButton, Loading, PersonCard} from './ui';
 
-export function Hero({data,actions}:{data:HomeData;actions:Actions}) {
+export function Hero({data,actions,name}:{data:HomeData;actions:Actions;name:string}) {
   const [index,setIndex]=useState(0);
   const reduced=useReducedMotion();
+  const hour=new Date().getHours();
+  const greeting=hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
   const current=data.heroes[index%Math.max(data.heroes.length,1)];
-  if(!current) return <section className="hero compact-hero"><h1>TIM MOVIES</h1><p>Your personal cinema</p></section>;
+  if(!current) return <section className="hero compact-hero"><p className="hero-greeting">{greeting}, {name}</p><h1>TIM MOVIES</h1><p>Your personal cinema</p></section>;
   const saved=actions.lookup(current)?.watchLater===true;
   const change=(direction:number)=>setIndex(i=>(i+direction+data.heroes.length)%data.heroes.length);
   return <section className={'hero '+(current.id===693134?'hero-dune':'')} aria-label="Featured titles">
@@ -21,6 +23,7 @@ export function Hero({data,actions}:{data:HomeData;actions:Actions}) {
     <div className="hero-fade"/>
     <AnimatePresence mode="wait" initial={false}>
       <motion.div className="hero-content" key={current.key} initial={{opacity:reduced?1:0,y:reduced?0:8}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:reduced?0:.2}}>
+        <p className="hero-greeting">{greeting}, {name}</p>
         <div className="eyebrow hero-kicker"><span aria-hidden="true"/><Film size={15}/> Featured {current.type==='tv'?'Series':'Film'}</div>
         <h1 className={current.id===693134?'dune-title':''}>{current.id===693134?<><span>DUNE</span><small>PART TWO</small></>:current.title}</h1>
         <Facts media={current}/>

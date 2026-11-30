@@ -17,6 +17,17 @@ const defaultProfile = {name:'Tim',avatar:'',genres:[],actors:[],language:'en-US
 const library = () => db.prepare('SELECT value FROM library').all().map(row=>normalizeEntry(JSON.parse(row.value)));
 const profile = () => ({...defaultProfile,...JSON.parse(db.prepare('SELECT value FROM settings WHERE id=1').get()?.value || '{}')});
 export const state = () => ({profile:profile(),library:library()});
+export function resetPersonalData() {
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    db.exec('DELETE FROM library; DELETE FROM settings');
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+  return state();
+}
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const string = (value,limit=250) => typeof value === 'string' ? value.slice(0,limit) : '';
 const limitNumber = (value,max) => typeof value === 'number' && Number.isFinite(value) ? Math.min(max,Math.max(0,value)) : 0;

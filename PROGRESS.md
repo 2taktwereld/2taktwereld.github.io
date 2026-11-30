@@ -6,12 +6,13 @@
 - Live TMDB integration and offline starter selections with real artwork and matched IMDb facts. Streaming IMDb bulk importer with full-text title and name search and an indexed credit database.
 - Paginated browse and search, instant suggestions, filters, title details, filmographies, cast pages, official trailers, and regional JustWatch availability.
 - Six library views backed by SQLite, manual and automatic progress, likes and dislikes, favorites, history, and personalized recommendations. The Home page shows My List directly below Continue Watching. Watch Later and Favorites are independent of playback status. Existing Watch Later entries with saved progress recover their viewing status.
-- Browser-local video association, playback resume, subtitles, playback controls, avatar and catalog preferences, and JSON backup and restore.
-- On-demand VidNest movie and episode embeds, TMDB season and episode selection, and SQLite playback positions for movies and individual episodes. Available on lists streaming providers for the selected region.
+- Browser-local video association, playback resume, subtitles, playback controls, avatar and catalog preferences, JSON backup and restore, and a full user-data reset.
+- Time-aware home greeting, TMDB account/key setup guidance, and visible data-source and browser-storage notices. The app does not set cookies.
+- VidNest and Emboser embed integrations remain in code but are disabled pending independent rights and terms verification. Iframe sandboxing and server-side per-provider licensing gates are in place.
 
 ## Configuration and limits
 
-- Live TMDB calls need your own API Read Access Token or v3 key in `.env`. Without one, the app uses its starter metadata and any locally imported IMDb data.
+- Live TMDB calls use the v3 API key entered under Profile & Settings. The key stays in the user's browser and is not included in profile backups. Without one, the app uses its starter metadata and any locally imported IMDb data.
 - The full IMDb catalog is independent of the starter selection. Import and refresh instructions are in README.md.
 - A single local profile is supported. Media files and subtitles stay in the current browser and are constrained by browser codec support and storage quota.
 - TMDB and IMDb report only the details they have for each title, actor, and region. Some independent titles have sparse metadata. IMDb principals are a subset of credits; TMDB supplies the additional cast and filmography where available.

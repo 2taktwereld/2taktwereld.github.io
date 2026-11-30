@@ -1,7 +1,7 @@
 import express from 'express';
 import {resolve} from 'node:path';
-import {home,details,seasonDetails,person,search,configured,genres} from './catalog.mjs';
-import {imdb,state,saveProfile,updateItem,importState} from './storage.mjs';
+import {home,details,seasonDetails,person,search,hasTmdbApiKey,withTmdbApiKey,genres} from './catalog.mjs';
+import {imdb,state,saveProfile,updateItem,importState,resetPersonalData} from './storage.mjs';
 
 const app=express();
 const port=Number(process.env.PORT||4173);
@@ -19,9 +19,22 @@ app.use((req,res,next)=>{
   next();
 });
 app.use('/api',express.json({limit:'12mb'}));
+app.use('/api',(req,res,next)=>{
+  const apiKey=req.get('x-tmdb-api-key')?.trim()||'';
+  if(apiKey.length>512) return res.status(400).json({error:'TMDB API key is too long.'});
+  withTmdbApiKey(apiKey,next);
+});
 const mediaKey=/^(?:(?:movie|tv):[1-9]\d{0,10}|imdb:tt\d{6,12})$/;
 const personKey=/^(?:person:[1-9]\d{0,10}|imdb-person:nm\d{6,12})$/;
-app.get('/api/status',(_req,res)=>res.json({tmdb:configured,imdb:Boolean(imdb),genres:[...new Set([...Object.values(genres),'Biography','Sport','Musical','Film-Noir'])].sort()}));
+app.get('/api/status',(_req,res)=>res.json({
+  tmdb:hasTmdbApiKey(),
+  imdb:Boolean(imdb),
+  genres:[...new Set([...Object.values(genres),'Biography','Sport','Musical','Film-Noir'])].sort(),
+  playbackProviders:{
+    vidnest:process.env.VIDNEST_ENABLED==='true'&&process.env.VIDNEST_LICENSE_VERIFIED==='true',
+    emboser:process.env.EMBOSER_ENABLED==='true'&&process.env.EMBOSER_LICENSE_VERIFIED==='true'
+  }
+}));
 app.get('/api/home',async(_req,res)=>res.json(await home()));
 app.get('/api/search',async(req,res)=>res.json(await search(req.query)));
 app.get('/api/title/:key',async(req,res)=>{
@@ -49,6 +62,9 @@ app.patch('/api/library/:key',(req,res)=>{
 });
 app.post('/api/library/import',(req,res)=>{
   try{res.json(importState(req.body));}catch{res.status(400).json({error:'The backup could not be imported. Your existing library was preserved.'});}
+});
+app.post('/api/library/reset',(_req,res)=>{
+  try{res.json(resetPersonalData());}catch(error){console.error(error.message);res.status(500).json({error:'Your profile and library could not be reset.'});}
 });
 app.use('/api',(_req,res)=>res.status(404).json({error:'Unknown endpoint.'}));
 app.use('/api',(error,_req,res,_next)=>{

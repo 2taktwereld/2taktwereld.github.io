@@ -13,9 +13,14 @@ export const keyOf=(media:Media)=>media.imdbId || media.key;
 export const distinct=(media:Media[])=>[...new Map(media.map(x=>[keyOf(x),x])).values()];
 export const statusLabels={none:'No status',watching:'Currently Watching',finished:'Finished Watching'};
 export const defaultProfile={name:'Tim',avatar:'',genres:[],actors:[],language:'en-US',region:'NL',autoplay:false,subtitles:false};
+const tmdbKeyStorage='tim-movies-tmdb-api-key';
+export const getTmdbApiKey=()=>window.localStorage.getItem(tmdbKeyStorage)||'';
+export const saveTmdbApiKey=(value:string)=>value.trim()?window.localStorage.setItem(tmdbKeyStorage,value.trim()):window.localStorage.removeItem(tmdbKeyStorage);
+const usesTmdbApi= (path:string)=>path==='/status'||path==='/home'||path.startsWith('/search?')||path.startsWith('/title/')||path.startsWith('/person/')||path.startsWith('/tv/');
 
 export async function api<T>(path:string,options?:RequestInit):Promise<T> {
-  const res=await fetch('/api'+path,{...options,headers:{Accept:'application/json',...(options?.body?{'Content-Type':'application/json'}:{}),...options?.headers}});
+  const apiKey=getTmdbApiKey();
+  const res=await fetch('/api'+path,{...options,headers:{Accept:'application/json',...(options?.body?{'Content-Type':'application/json'}:{}),...(apiKey&&usesTmdbApi(path)?{'X-TMDB-API-Key':apiKey}:{}),...options?.headers}});
   if(!res.ok) throw new Error((await res.json().catch(()=>null))?.error || 'Something went wrong. Please try again.');
   return res.json() as Promise<T>;
 }
@@ -65,6 +70,7 @@ async function mediaTransaction<T>(mode:IDBTransactionMode, operation:(store:IDB
 export const getLocal=(key:string)=>mediaTransaction<LocalMedia|undefined>('readonly',store=>store.get(key));
 export const putLocal=(key:string,data:LocalMedia)=>mediaTransaction('readwrite',store=>store.put(data,key));
 export const removeLocal=(key:string)=>mediaTransaction('readwrite',store=>store.delete(key));
+export const clearLocalMedia=()=>mediaTransaction<undefined>('readwrite',store=>store.clear());
 
 export async function subtitleFile(file:File) {
   const text=await file.text();

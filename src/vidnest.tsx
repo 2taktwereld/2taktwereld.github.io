@@ -66,6 +66,7 @@ export function VidNest({id,title,episode,position,onProgress}:{
     };
   },[id,position,episode]);
   return <iframe ref={iframe} src={url} title={title+' on VidNest'}
+    sandbox="allow-scripts allow-same-origin allow-presentation"
     allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
     referrerPolicy="no-referrer" allowFullScreen/>;
 }

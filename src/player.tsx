@@ -15,7 +15,7 @@ export function Providers({data,region}:{data:Details['providers'];region:string
 }
 export function Trailer({id,title,autoplay=false}:{id:string;title:string;autoplay?:boolean}) {
   const [play,setPlay]=useState(autoplay);
-  return <div className="trailer">{play?<iframe src={'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0'} title={title+' official trailer'} referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen/>
+  return <div className="trailer">{play?<iframe src={'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0'} title={title+' official trailer'} sandbox="allow-scripts allow-same-origin allow-presentation" referrerPolicy="no-referrer" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>
     :<button type="button" className="trailer-cover" onClick={()=>setPlay(true)}><Play fill="currentColor"/> Play official trailer</button>}
     <a className="inline-link" href={'https://www.youtube.com/watch?v='+id} target="_blank" rel="noreferrer">Open on YouTube <ExternalLink size={14}/></a>
   </div>;
@@ -151,11 +151,12 @@ function Emboser({id,title,episode}:{id:number;title:string;episode?:EpisodeKey}
     url.searchParams.set('e',String(episode.episode));
   }
   return <iframe src={url.href} title={title+' on Emboser'}
+    sandbox="allow-scripts allow-same-origin allow-presentation"
     allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
     referrerPolicy="no-referrer" allowFullScreen/>;
 }
 
-export function WatchModal({media,entry,profile,onProgress,close}:{media:Media;entry?:Entry;profile:Profile;onProgress:(value:Patch)=>void;close:()=>void}) {
+export function WatchModal({media,entry,profile,playbackProviders,onProgress,close}:{media:Media;entry?:Entry;profile:Profile;playbackProviders:{vidnest:boolean;emboser:boolean};onProgress:(value:Patch)=>void;close:()=>void}) {
   const [local,setLocal]=useState<LocalMedia|null>(null);
   const [selection,setSelection]=useState<EpisodeKey|null>(null);
   const [embed,setEmbed]=useState<{provider:EmbedProvider;id:number;position:number;episode?:EpisodeKey}|null>(null);
@@ -186,6 +187,7 @@ export function WatchModal({media,entry,profile,onProgress,close}:{media:Media;e
   const canEmbed=tmdbId!==null&&(!series||(season!==undefined&&Boolean(episode)));
   const resume=saved&&!saved.finished&&saved.position>0;
   const openEmbed=(provider:EmbedProvider)=>{
+    if(provider==='vidnest'&&!playbackProviders.vidnest||provider==='emboser'&&!playbackProviders.emboser)return;
     if(tmdbId===null)return;
     const chosen=series&&season!==undefined&&episode?{season,episode:episode.number}:undefined;
     if(series&&!chosen)return;
@@ -237,6 +239,9 @@ export function WatchModal({media,entry,profile,onProgress,close}:{media:Media;e
           </div>}
           {series&&episodeData.error&&<p className="notice">{episodeData.error} <button type="button" className="text-button" onClick={()=>setSeasonRevision(x=>x+1)}>Try again</button></p>}
           {embed?<div className="watch-fallback embed-player">
+            <p className="muted small">External playback from {embed.provider==='vidnest'
+              ?<a href="https://vidnest.fun" target="_blank" rel="noreferrer">VidNest</a>
+              :<a href="https://emboser.com" target="_blank" rel="noreferrer">Emboser</a>}. TIM MOVIES does not host this video.</p>
             {embed.provider==='vidnest'
               ?<VidNest id={embed.id} title={embedTitle} episode={embed.episode} position={embed.position} onProgress={onProgress}/>
               :<Emboser id={embed.id} title={embedTitle} episode={embed.episode}/>}
@@ -246,12 +251,12 @@ export function WatchModal({media,entry,profile,onProgress,close}:{media:Media;e
                 ?saved&&<span className="muted small">{saved.finished?'Watched':'Progress saved · '+clock(saved.position)}</span>
                 :<span className="muted small">TIM MOVIES resume is available through VidNest.</span>}
             </div>
-          </div>:canEmbed?<div className="watch-fallback embed-choices" role="group" aria-label="Playback source">
-            <button type="button" className="button primary" onClick={()=>openEmbed('vidnest')}>
-              <Play size={19} fill="currentColor"/>{resume&&saved?'Resume on VidNest · '+clock(saved.position):'Play on VidNest'}
-            </button>
-            <button type="button" className="button secondary" onClick={()=>openEmbed('emboser')}><Play size={19}/>Play on Emboser</button>
-          </div>:catalogLoading?<Loading label="Checking available sources"/>:!data?.trailer&&!seasons.length&&<p className="muted">Link a personal video file to play this title.</p>}
+          </div>:canEmbed&&(playbackProviders.vidnest||playbackProviders.emboser)?<div className="watch-fallback embed-choices" role="group" aria-label="External playback providers">
+            {playbackProviders.vidnest&&<button type="button" className="button primary" onClick={()=>openEmbed('vidnest')}>
+              <Play size={19} fill="currentColor"/>{resume&&saved?'Resume on VidNest · '+clock(saved.position):'Play on VidNest (external)'}
+            </button>}
+            {playbackProviders.emboser&&<button type="button" className="button secondary" onClick={()=>openEmbed('emboser')}><Play size={19}/>Play on Emboser (external)</button>}
+          </div>:canEmbed?<p className="muted small">External playback is disabled pending independent verification of provider rights and terms. You can link your own local video file or watch the official trailer.</p>:catalogLoading?<Loading label="Checking available sources"/>:!data?.trailer&&!seasons.length&&<p className="muted">Link a personal video file to play this title.</p>}
         </>}
       <div className="watch-options">
         <label className={'button secondary file-button '+(busy?'disabled':'')}><FolderOpen size={18}/>{local?'Replace video':'Link local video'}<input type="file" accept="video/*,.mkv,.m4v,.mov,.avi" disabled={busy} onChange={e=>{const file=e.target.files?.[0];e.target.value='';if(file)void attach(file);}}/></label>

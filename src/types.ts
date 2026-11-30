@@ -28,5 +28,5 @@ export type Actions = {
   lookup:(m:Media)=>Entry|undefined;
 };
 export type SearchData = {items:Media[];people:Person[];next:boolean;live:boolean};
-export type Availability = {tmdb:boolean;imdb:boolean;genres:string[]};
+export type Availability = {tmdb:boolean;imdb:boolean;genres:string[];playbackProviders:{vidnest:boolean;emboser:boolean}};
 
