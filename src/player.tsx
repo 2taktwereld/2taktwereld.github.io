@@ -15,7 +15,7 @@ export function Providers({data,region}:{data:Details['providers'];region:string
 }
 export function Trailer({id,title,autoplay=false}:{id:string;title:string;autoplay?:boolean}) {
   const [play,setPlay]=useState(autoplay);
-  return <div className="trailer">{play?<iframe src={'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0'} title={title+' official trailer'} sandbox="allow-scripts allow-same-origin allow-presentation" referrerPolicy="no-referrer" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>
+  return <div className="trailer">{play?<iframe src={'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0'} title={title+' official trailer'} referrerPolicy="no-referrer" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>
     :<button type="button" className="trailer-cover" onClick={()=>setPlay(true)}><Play fill="currentColor"/> Play official trailer</button>}
     <a className="inline-link" href={'https://www.youtube.com/watch?v='+id} target="_blank" rel="noreferrer">Open on YouTube <ExternalLink size={14}/></a>
   </div>;
@@ -151,7 +151,6 @@ function Emboser({id,title,episode}:{id:number;title:string;episode?:EpisodeKey}
     url.searchParams.set('e',String(episode.episode));
   }
   return <iframe src={url.href} title={title+' on Emboser'}
-    sandbox="allow-scripts allow-same-origin allow-presentation"
     allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
     referrerPolicy="no-referrer" allowFullScreen/>;
 }
