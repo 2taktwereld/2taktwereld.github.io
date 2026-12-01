@@ -10,7 +10,7 @@ Use Node.js 24 or later. Run `npm ci` and `npm run dev`, then open http://127.0.
 
 Set `TIM_MOVIES_PASSCODE` in the local `.env` and restart the Node server. The server serves the lock screen and its artwork until the password is accepted. The form submits automatically once the password is complete. Playback activity from the local player or a supported VidNest stream keeps the app unlocked. The app relocks after five minutes without tracked playback. The header lock button ends the session immediately. Emboser does not send supported playback events to the app, so the five-minute timer continues there.
 
-GitHub Pages is a public static host. To require authentication for internet visitors, serve the app through a host that checks access before responding, and remove or restrict any public deployment that must also be private. Keep the passcode in the server environment.
+The static build shows the same password screen, submits automatically, and relocks after five minutes without tracked local playback. Unlocking is remembered across reloads in the same tab until the deadline. The build contains a salted password verifier. GitHub Pages serves the build publicly, so the browser-side screen provides a privacy lock for casual visitors. For enforced authentication, use a host that checks access before serving the app. To update the static passcode, set `TIM_MOVIES_PASSCODE` in the ignored local `.env`, run `node --env-file-if-exists=.env scripts/update-static-passcode.mjs`, then build and deploy the updated verifier. Keep the actual passcode in the local environment.
 
 ## Discovery and optional data sources
 

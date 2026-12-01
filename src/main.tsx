@@ -12,6 +12,8 @@ import {WatchModal} from './player';
 import {LegalModal,legalSections} from './legal';
 import type {LegalSection} from './legal';
 import {WebsiteLanguage,useLocale} from './locale';
+import {StaticLock} from './static-lock';
+import type {StaticAccess} from './static-lock';
 import './styles.css';
 
 type Screen = {kind:'title'|'watch';media:Media}|{kind:'person';person:Person}|{kind:'settings'}|{kind:'legal';section:LegalSection};
@@ -21,7 +23,7 @@ const defaultGenres=['Action','Adventure','Animation','Comedy','Crime','Document
 const initialPersonal:Personal={profile:defaultProfile,library:[]};
 const currentHash=()=>window.location.hash.slice(1)||'home';
 const idFor=(media:Media,library:Entry[])=>library.find(x=>x.media.type===media.type&&(x.media.key===media.key||Boolean(media.imdbId&&x.media.imdbId===media.imdbId)||Boolean(media.id&&x.media.id===media.id)||Boolean(media.tvmazeId&&x.media.tvmazeId===media.tvmazeId)||Boolean(media.wikidataId&&x.media.wikidataId===media.wikidataId)));
-function App({websiteLanguage,changeLanguage}:{websiteLanguage:Profile['websiteLanguage'];changeLanguage:(value:Profile['websiteLanguage'])=>void}){
+function App({websiteLanguage,changeLanguage,staticAccess}:{staticAccess?:StaticAccess;websiteLanguage:Profile['websiteLanguage'];changeLanguage:(value:Profile['websiteLanguage'])=>void}){
   const t=useLocale();
   useAccessLock();
   const [hash,setHash]=useState(currentHash);
@@ -80,6 +82,7 @@ function App({websiteLanguage,changeLanguage}:{websiteLanguage:Profile['websiteL
       const existingMedia={...old?.media,...media,key:existingKey,imdbId:media.imdbId||old?.media.imdbId,id:media.id||old?.media.id,tvmazeId:media.tvmazeId||old?.media.tvmazeId,wikidataId:media.wikidataId||old?.media.wikidataId};
       try{
         const updated=await api<Entry>('/library/'+existingKey,patch({media:existingMedia,...changes}));
+        if(changes.source==='local'&&(changes.watchedDelta??0)>0)staticAccess?.renew();
         const library=[updated,...stateRef.current.library.filter(x=>x.media.key!==updated.media.key)];
         const next={...stateRef.current,library};
         stateRef.current=next;
@@ -129,7 +132,7 @@ function App({websiteLanguage,changeLanguage}:{websiteLanguage:Profile['websiteL
         <button type="button" className="profile-button" aria-label="Profile and settings" onClick={()=>open({kind:'settings'})}>
           <span className="avatar">{personal.profile.avatar?<img src={personal.profile.avatar} alt=""/>:<UserRound size={17}/>}</span><ChevronDown size={13}/>
         </button>
-        {status?.accessLock&&<form action="/__lock/logout" method="post">
+        {staticAccess?<IconButton label="Lock 2taktwereld Store" onClick={staticAccess.lock}><LockKeyhole size={19}/></IconButton>:status?.accessLock&&<form action="/__lock/logout" method="post">
           <button type="submit" className="icon-button" aria-label="Lock 2taktwereld Store" title="Lock 2taktwereld Store"><LockKeyhole size={19}/></button>
         </form>}
         <IconButton label={mobile?'Close navigation':'Open navigation'} aria-expanded={mobile} className="menu-toggle" onClick={()=>setMobile(x=>!x)}><Menu size={23}/></IconButton>
@@ -165,10 +168,10 @@ function App({websiteLanguage,changeLanguage}:{websiteLanguage:Profile['websiteL
     <div className="toast-area" aria-live="polite">{savingMessage?<div className="toast"><Clapperboard size={18}/>{savingMessage}<button className="text-button" onClick={()=>setSavingMessage('')}>Dismiss</button></div>:announce?<div className="toast"><Bookmark size={18}/>{announce}</div>:null}</div>
   </>;
 }
-function LocalizedApp(){
+function LocalizedApp({staticAccess}:{staticAccess?:StaticAccess}){
   const [language,setLanguage]=useState<Profile['websiteLanguage']>('en');
   useEffect(()=>{document.documentElement.lang=language;},[language]);
-  return <WebsiteLanguage.Provider value={language}><App websiteLanguage={language} changeLanguage={setLanguage}/></WebsiteLanguage.Provider>;
+  return <WebsiteLanguage.Provider value={language}><App websiteLanguage={language} changeLanguage={setLanguage} staticAccess={staticAccess}/></WebsiteLanguage.Provider>;
 }
-createRoot(document.getElementById('root')!).render(<MotionConfig reducedMotion="user"><LocalizedApp/></MotionConfig>);
+createRoot(document.getElementById('root')!).render(<MotionConfig reducedMotion="user"><StaticLock>{access=><LocalizedApp staticAccess={access}/>}</StaticLock></MotionConfig>);
 

@@ -55,7 +55,7 @@ export function useAccessLock(){
     };
   },[]);
 }
-function useBrowserStorage(){
+export function isBrowserRuntime(){
   if(location.hostname.endsWith('.github.io'))return Promise.resolve(true);
   runtimeCheck??=fetch('/api/status',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(3500)})
     .then(async response=>{
@@ -68,7 +68,7 @@ function useBrowserStorage(){
 }
 
 export async function api<T>(path:string,options?:RequestInit):Promise<T> {
-  if(await useBrowserStorage()) {
+  if(await isBrowserRuntime()) {
     const {browserApi}=await import('./browser-api.mjs');
     const result=await browserApi(path,options);
 

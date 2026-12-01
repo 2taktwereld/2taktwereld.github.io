@@ -3,6 +3,8 @@ import type {Profile} from './types';
 
 export const WebsiteLanguage=createContext<Profile['websiteLanguage']>('en');
 const nl:Record<string,string>={
+  'Password':'Wachtwoord','Unlock':'Ontgrendelen','Incorrect password.':'Onjuist wachtwoord.',
+  'Unlocking requires HTTPS or localhost.':'Ontgrendelen vereist HTTPS of localhost.',
   'Home':'Start','Movies':'Films','TV Shows':'Series','New & Popular':'Nieuw en populair','Genres':'Genres',
   'My List':'Mijn lijst','Search':'Zoeken','Profile and settings':'Profiel en instellingen','Profile & Settings':'Profiel en instellingen',
   'Continue Watching':'Verder kijken','Currently Watching':'Aan het kijken','Watch Later':'Later kijken','Favorites':'Favorieten',

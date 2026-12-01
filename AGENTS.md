@@ -8,4 +8,5 @@ Run `npm ci` and `npm run build` before delivery. Verify both the Express app an
 - `src/player.tsx` and `src/tracks.tsx` handle local playback and options. Accept external player messages only from the selected provider origin and active frame, and check title and episode identifiers. Never claim availability for tracks an integration does not expose.
 - Keep profile imports transactional. Preserve older backup compatibility, keep secrets and files out of exports, and reuse stable viewing session IDs when calculating totals.
 - The Express server remains loopback-only. External playback requires the existing operator authorization settings. Static Pages keeps external provider gates closed.
+- The static lock uses a public salted verifier. Keep the passcode in the ignored local environment and document that Pages files remain public.
 - Put new interface strings in `src/locale.ts`. UI language, metadata language, audio and subtitle settings are separate.

@@ -1,0 +1,16 @@
+.static-lock{position:fixed;inset:0;display:grid;align-items:center;padding:clamp(24px,8vw,130px);background:#000;color:#f5f4f3;font-family:system-ui,sans-serif}
+.static-lock::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#000 3%,#000c 27%,transparent 66%),url('../server/lock-assets/dirt-bike.png') 65% center/cover no-repeat}
+.static-lock section{width:min(100%,360px);position:relative}
+.static-lock h1{font-size:clamp(32px,5vw,52px);font-weight:850;letter-spacing:-.055em;line-height:1;margin:0 0 29px}
+.static-lock label{display:block;color:#e0dfe0;font-size:15px;font-weight:650;margin-bottom:8px}
+.static-lock input,.static-lock button{width:100%;min-height:49px;border-radius:6px;color:inherit;font:inherit}
+.static-lock input{background:#121215;border:1px solid #49484c;padding:10px 14px}
+.static-lock button{margin-top:12px;background:#d70d18;border:0;font-weight:750;cursor:pointer}
+.static-lock button:hover{background:#ed1721}
+.static-lock :is(input,button):focus-visible{outline:2px solid #fff;outline-offset:3px}
+.static-lock p{color:#ff969e;margin:13px 0 0;font-size:14px}
+@media(max-width:620px){
+  .static-lock{padding:24px;align-items:end;padding-bottom:max(36px,env(safe-area-inset-bottom))}
+  .static-lock::before{background:linear-gradient(0deg,#000 0%,#000 13%,#0009 42%,transparent 71%),url('../server/lock-assets/dirt-bike.png') 74% 8%/auto 74% no-repeat}
+  .static-lock section{margin-inline:auto}
+}

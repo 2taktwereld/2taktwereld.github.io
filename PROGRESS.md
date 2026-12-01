@@ -54,5 +54,5 @@ Remaining limits include browser-dependent access to native audio tracks, provid
 
 - Local production playback was verified with a live VidNest movie. Runtime detection now checks for Express on the current origin, so the built app uses the local server when available and keeps the static playback safeguards.
 
-- The local Node app can require a password before serving the catalog, library, or application assets. The lock screen uses an original two-stroke dirt bike image. Public GitHub Pages retains its current hosting behavior.
+- The local Node app can require a password before serving the catalog, library, or application assets. The lock screen uses an original two-stroke dirt bike image. The static build also shows the password screen. Its browser-side lock uses a salted verifier and five-minute playback-based expiration. The underlying GitHub Pages files remain public.
 - Added automatic passcode submission and a five-minute playback-based lock timeout. The browser title, favicon, and site masthead use the 2taktwereld Store identity.
