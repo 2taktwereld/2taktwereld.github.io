@@ -1,9 +1,9 @@
 import {useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import { Bookmark, ChevronDown, Clapperboard, Film, Menu, Search, UserRound } from 'lucide-react';
+import { Bookmark, ChevronDown, Clapperboard, Film, LockKeyhole, Menu, Search, UserRound } from 'lucide-react';
 import {MotionConfig} from 'framer-motion';
 import type {Actions,Availability,Entry,HomeData,Media,Patch,Personal,Person,Profile} from './types';
-import {api, defaultProfile, distinct, patch, useResource} from './lib';
+import {api, defaultProfile, distinct, patch, useAccessLock, useResource} from './lib';
 import {Brand, Empty, IconButton, Shelf} from './ui';
 import {Browse,Hero} from './browse';
 import {ActorPage,MovieDetails} from './details';
@@ -23,6 +23,7 @@ const currentHash=()=>window.location.hash.slice(1)||'home';
 const idFor=(media:Media,library:Entry[])=>library.find(x=>x.media.type===media.type&&(x.media.key===media.key||Boolean(media.imdbId&&x.media.imdbId===media.imdbId)||Boolean(media.id&&x.media.id===media.id)||Boolean(media.tvmazeId&&x.media.tvmazeId===media.tvmazeId)||Boolean(media.wikidataId&&x.media.wikidataId===media.wikidataId)));
 function App({websiteLanguage,changeLanguage}:{websiteLanguage:Profile['websiteLanguage'];changeLanguage:(value:Profile['websiteLanguage'])=>void}){
   const t=useLocale();
+  useAccessLock();
   const [hash,setHash]=useState(currentHash);
   const token=hash.split('?')[0];
   const args=new URLSearchParams(hash.split('?')[1]);
@@ -128,6 +129,9 @@ function App({websiteLanguage,changeLanguage}:{websiteLanguage:Profile['websiteL
         <button type="button" className="profile-button" aria-label="Profile and settings" onClick={()=>open({kind:'settings'})}>
           <span className="avatar">{personal.profile.avatar?<img src={personal.profile.avatar} alt=""/>:<UserRound size={17}/>}</span><ChevronDown size={13}/>
         </button>
+        {status?.accessLock&&<form action="/__lock/logout" method="post">
+          <button type="submit" className="icon-button" aria-label="Lock 2taktwereld Store" title="Lock 2taktwereld Store"><LockKeyhole size={19}/></button>
+        </form>}
         <IconButton label={mobile?'Close navigation':'Open navigation'} aria-expanded={mobile} className="menu-toggle" onClick={()=>setMobile(x=>!x)}><Menu size={23}/></IconButton>
       </div>
     </header>
@@ -142,7 +146,7 @@ function App({websiteLanguage,changeLanguage}:{websiteLanguage:Profile['websiteL
             {home.data.shelves.map(shelf=><Shelf key={shelf.id} shelf={{...shelf,items:distinct(shelf.items)}} actions={actions}
               seeAll={()=>selectShelf(shelf.id)} empty={shelf.id==='trending'&&!home.data?.live?'Connect TMDB in your local configuration to see live trends.':shelf.id==='upcoming'?'No upcoming releases available in the current catalog.':undefined}/>)}
           </div>
-        </>:home.error?<div className="page"><Empty title="The catalog couldn’t load"><p>{home.error}</p><button className="button secondary" onClick={()=>setRevision(x=>x+1)}>Try Again</button></Empty></div>:<div role="status" aria-label="Loading catalog"><div className="hero hero-skeleton"><img src="/tim.svg" alt=""/><div className="skeleton-bar"/><div className="skeleton-bar"/></div><div className="skeleton-rail">{[1,2,3,4,5].map(x=><div key={x}/>)}</div></div>}
+        </>:home.error?<div className="page"><Empty title="The catalog couldn’t load"><p>{home.error}</p><button className="button secondary" onClick={()=>setRevision(x=>x+1)}>Try Again</button></Empty></div>:<div role="status" aria-label="Loading catalog"><div className="hero hero-skeleton"><img src="/2takt.svg" alt=""/><div className="skeleton-bar"/><div className="skeleton-bar"/></div><div className="skeleton-rail">{[1,2,3,4,5].map(x=><div key={x}/>)}</div></div>}
       </main>}
       {token==='list'&&(ready?<Library key={hash} data={personal} actions={actions} onBrowse={()=>go('movies')} initial={args.get('tab')||'later'}/>:<div className="page"><Empty title={savingMessage?'Library unavailable':'Loading your library'}>{savingMessage&&<button className="button secondary" onClick={()=>setLibraryRetry(x=>x+1)}>Try Again</button>}</Empty></div>)}
       {browsing&&<Browse key={hash} initial={{...(token==='movies'?{type:'movie'}:token==='tv'?{type:'tv'}:token==='new'?{shelf:'recent',sort:'newest'}:{}),...initialFilters}} title={t(browseTitle)} genres={availability.genres} actions={actions} openPerson={openPerson} queryFocus={token==='search'}/>}
@@ -150,7 +154,7 @@ function App({websiteLanguage,changeLanguage}:{websiteLanguage:Profile['websiteL
     <footer className="footer">
       <div className="footer-brand"><Brand onClick={()=>go('home')}/><span>Private cinema & film library</span></div>
       <div className="credits"><a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer"><img src="/tmdb.svg" alt="TMDB"/></a>
-      <div><p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p><p>Information courtesy of <a href="https://www.imdb.com" target="_blank" rel="noreferrer">IMDb</a> (https://www.imdb.com). Used with permission.</p><p>Streaming availability provided by JustWatch.</p><p>Additional title facts from <a href="https://www.wikidata.org/" target="_blank" rel="noreferrer">Wikidata</a>. Series data from <a href="https://www.tvmaze.com/api" target="_blank" rel="noreferrer">TVmaze</a>.</p><p>Ratings, metadata, trailers, and availability may be incomplete or change; check the provider for current information.</p><p>TIM MOVIES does not set cookies. It stores your TMDB key and linked media in this browser; your profile and library are stored in this browser on GitHub Pages, or by the app server in local mode.</p></div></div>
+      <div><p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p><p>Information courtesy of <a href="https://www.imdb.com" target="_blank" rel="noreferrer">IMDb</a> (https://www.imdb.com). Used with permission.</p><p>Streaming availability provided by JustWatch.</p><p>Additional title facts from <a href="https://www.wikidata.org/" target="_blank" rel="noreferrer">Wikidata</a>. Series data from <a href="https://www.tvmaze.com/api" target="_blank" rel="noreferrer">TVmaze</a>.</p><p>Ratings, metadata, trailers, and availability may be incomplete or change; check the provider for current information.</p><p>The optional local password lock uses a session cookie. 2taktwereld Store stores your TMDB key and linked media in this browser; your profile and library are stored in this browser on GitHub Pages, or by the app server in local mode.</p></div></div>
       <nav className="legal-links" aria-label="Legal and about">{legalSections.map(page=><button type="button" key={page.id} onClick={()=>open({kind:'legal',section:page.id})}>{page.label}</button>)}</nav>
     </footer>
     {active?.kind==='title'&&<MovieDetails key={'detail-'+active.media.key} media={active.media} profile={personal.profile} actions={actions} openPerson={openPerson} close={close}/>}

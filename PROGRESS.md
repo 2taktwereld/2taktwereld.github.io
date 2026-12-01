@@ -53,3 +53,6 @@ Remaining limits include browser-dependent access to native audio tracks, provid
 - Confirmed exact local playback resume after refresh, SRT and WebVTT track switching, subtitle restoration, and separate TV episode positions. Native multi-audio selection was tested with track fixtures because the verification browser did not expose native audio-track switching.
 
 - Local production playback was verified with a live VidNest movie. Runtime detection now checks for Express on the current origin, so the built app uses the local server when available and keeps the static playback safeguards.
+
+- The local Node app can require a password before serving the catalog, library, or application assets. The lock screen uses an original two-stroke dirt bike image. Public GitHub Pages retains its current hosting behavior.
+- Added automatic passcode submission and a five-minute playback-based lock timeout. The browser title, favicon, and site masthead use the 2taktwereld Store identity.

@@ -1,5 +1,6 @@
 import express from 'express';
 import {resolve} from 'node:path';
+import {installAccessLock} from './access-lock.mjs';
 import {home,details,seasonDetails,person,search,hasTmdbApiKey,withTmdbApiKey,genres,sources,checkSources} from './catalog.mjs';
 import {mazeSeason} from '../shared/open-catalog.mjs';
 import {imdb,state,saveProfile,updateItem,importState,resetPersonalData} from './storage.mjs';
@@ -19,6 +20,7 @@ app.use((req,res,next)=>{
   }
   next();
 });
+installAccessLock(app,process.env.TIM_MOVIES_PASSCODE);
 app.use('/api',express.json({limit:'12mb'}));
 app.use('/api',(req,res,next)=>{
   const apiKey=req.get('x-tmdb-api-key')?.trim()||process.env.TMDB_API_KEY||'';
@@ -28,7 +30,7 @@ app.use('/api',(req,res,next)=>{
 const mediaKey=/^(?:(?:movie|tv):[1-9]\d{0,10}|imdb:tt\d{6,12}|tvmaze:[1-9]\d{0,10}|wikidata:Q[1-9]\d{0,14})$/;
 const personKey=/^(?:person:[1-9]\d{0,10}|imdb-person:nm\d{6,12}|maze-person:[1-9]\d{0,10}|wiki-person:Q[1-9]\d{0,14})$/;
 app.get('/api/status',async(req,res)=>res.json({
-  runtime:'local',
+  runtime:'local',accessLock:Boolean(process.env.TIM_MOVIES_PASSCODE),
   tmdb:hasTmdbApiKey(),
   imdb:Boolean(imdb),sources:req.query.check==='1'?await checkSources():sources(),
   genres:[...new Set([...Object.values(genres),'Biography','Sport','Musical','Film-Noir'])].sort(),
@@ -66,7 +68,15 @@ app.patch('/api/profile',(req,res)=>{
   try{res.json(saveProfile(req.body));}catch{res.status(400).json({error:'Invalid profile data.'});}
 });
 app.patch('/api/library/:key',(req,res)=>{
-  try{res.json(updateItem(req.params.key,req.body));}catch(error){res.status(400).json({error:error.message});}
+  try{
+    const updated=updateItem(req.params.key,req.body);
+    const input=req.body;
+    if(input.watchSession&&Object.hasOwn(updated.historySessions||{},input.watchSession)&&Number.isFinite(input.watchedDelta)&&input.watchedDelta>0&&
+      (input.source==='local'||input.provider==='vidnest'&&input.embedProgress)){
+      res.locals.recordPlaybackActivity?.();
+    }
+    res.json(updated);
+  }catch(error){res.status(400).json({error:error.message});}
 });
 app.post('/api/library/import',(req,res)=>{
   try{res.json(importState(req.body));}catch{res.status(400).json({error:'The backup could not be imported. Your existing library was preserved.'});}

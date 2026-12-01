@@ -19,10 +19,48 @@ export const saveTmdbApiKey=(value:string)=>value.trim()?window.localStorage.set
 const usesTmdbApi= (path:string)=>path.startsWith('/status')||path==='/home'||path.startsWith('/search?')||path.startsWith('/title/')||path.startsWith('/person/')||path.startsWith('/tv/');
 
 let runtimeCheck:Promise<boolean>|undefined;
+let lockDeadline=0;
+const lockEvent='2takt-access-deadline';
+function syncAccessLock(response:Response){
+  if(response.headers.get('X-2takt-Locked')==='1'){
+    location.replace('/');
+    return;
+  }
+  const header=response.headers.get('X-2takt-Lock-Until');
+  if(header===null)return;
+  const deadline=Number(header);
+  if(!Number.isFinite(deadline))return;
+  lockDeadline=Math.max(lockDeadline,deadline);
+  window.dispatchEvent(new Event(lockEvent));
+}
+export function useAccessLock(){
+  useEffect(()=>{
+    let timeout:number|undefined;
+    const schedule=()=>{
+      window.clearTimeout(timeout);
+      if(!lockDeadline)return;
+      const timeLeft=lockDeadline-Date.now();
+      if(timeLeft<=0)location.replace('/');
+      else timeout=window.setTimeout(schedule,timeLeft+50);
+    };
+    window.addEventListener(lockEvent,schedule);
+    window.addEventListener('pageshow',schedule);
+    document.addEventListener('visibilitychange',schedule);
+    schedule();
+    return()=>{
+      window.clearTimeout(timeout);
+      window.removeEventListener(lockEvent,schedule);
+      window.removeEventListener('pageshow',schedule);
+      document.removeEventListener('visibilitychange',schedule);
+    };
+  },[]);
+}
 function useBrowserStorage(){
   if(location.hostname.endsWith('.github.io'))return Promise.resolve(true);
   runtimeCheck??=fetch('/api/status',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(3500)})
     .then(async response=>{
+      syncAccessLock(response);
+      if(response.headers.get('X-2takt-Locked')==='1')return false;
       if(!response.ok||!response.headers.get('content-type')?.includes('application/json'))return true;
       return (await response.json()).runtime!=='local';
     }).catch(()=>true);
@@ -42,6 +80,7 @@ export async function api<T>(path:string,options?:RequestInit):Promise<T> {
 
   const apiKey=getTmdbApiKey();
   const res=await fetch('/api'+path,{...options,headers:{Accept:'application/json',...(options?.body?{'Content-Type':'application/json'}:{}),...(apiKey&&usesTmdbApi(path)?{'X-TMDB-API-Key':apiKey}:{}),...options?.headers}});
+  syncAccessLock(res);
   if(!res.ok) throw new Error((await res.json().catch(()=>null))?.error || 'Something went wrong. Please try again.');
   return res.json() as Promise<T>;
 }

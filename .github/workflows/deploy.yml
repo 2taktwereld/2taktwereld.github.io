@@ -1,4 +1,4 @@
-name: Deploy TIM MOVIES
+name: Deploy 2taktwereld Store
 
 on:
   push:

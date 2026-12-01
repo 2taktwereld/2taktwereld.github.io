@@ -27,7 +27,7 @@ export function LegalModal({section:initialSection,close}:{section:LegalSection;
         <p>This notice is informational and is not legal advice.</p>
       </article>}
       {section==='privacy'&&<article className="legal-content">
-        <p>TIM MOVIES does not set cookies. It uses browser storage for the TMDB API key and linked personal video and subtitle files. On GitHub Pages the key is sent directly to TMDB; in local server mode it is sent to the app server for catalog requests. Linked media files are not uploaded.</p>
+        <p>The optional local password lock uses a session cookie. TIM MOVIES uses browser storage for the TMDB API key and linked personal video and subtitle files. On GitHub Pages the key is sent directly to TMDB; in local server mode it is sent to the app server for catalog requests. Linked media files are not uploaded.</p>
         <p>On GitHub Pages the website is publicly accessible, but your profile and library are stored in your browser. The local server version stores them in SQLite and binds to loopback. GitHub and external services may process connection information. The full imported IMDb database is only available in local server mode.</p>
         <p>IMDb data is imported from its official datasets. JustWatch availability is supplied through TMDB. Their services and policies are separate from TIM MOVIES.</p>
         <p>TMDB requests use <a href="https://api.themoviedb.org" target="_blank" rel="noreferrer">api.themoviedb.org</a>; artwork loads from <a href="https://image.tmdb.org" target="_blank" rel="noreferrer">image.tmdb.org</a>. Official trailers load from YouTube only when opened. These services may receive network and request information under their own policies.</p>

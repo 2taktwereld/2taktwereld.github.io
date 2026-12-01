@@ -24,7 +24,7 @@ export function Facts({media,genre=true}:{media:Media;genre?:boolean}) {
     {media.runtime&&<span>{runtime(media.runtime)}</span>}{genre&&media.genres.slice(0,2).map(label=><span key={label}>{label}</span>)}</div>;
 }
 export function Brand({onClick}:{onClick:()=>void}) {
-  return <button type="button" className="brand" onClick={onClick} aria-label="TIM MOVIES home"><span className="brand-mark" aria-hidden="true"><img src="/tim.svg" alt=""/></span><span>TIM<span className="brand-space"> </span>MOVIES</span></button>;
+  return <button type="button" className="brand" onClick={onClick} aria-label="2taktwereld Store home"><span className="brand-mark" aria-hidden="true"><img src="/2takt.svg" alt=""/></span><span>2taktwereld Store</span></button>;
 }
 export function Card({media,actions,poster=false,rank,eager=false}:{media:Media;actions:Actions;poster?:boolean;rank?:number;eager?:boolean}) {
   const entry=actions.lookup(media);
@@ -88,7 +88,7 @@ export function PersonCard({person,open}:{person:Person;open:()=>void}) {
   return <button className="person-card" onClick={open}><Art path={person.photo} size="w185" person/><strong>{person.name}</strong>{person.role&&<span>{person.role}</span>}</button>;
 }
 export function Loading({label='Loading titles'}:{label?:string}) {
-  return <div className="loading" role="status"><img src="/tim.svg" alt=""/><span>{label}</span></div>;
+  return <div className="loading" role="status"><img src="/2takt.svg" alt=""/><span>{label}</span></div>;
 }
 export function Empty({title,children}:{title:string;children?:ReactNode}) {
   return <div className="empty"><Clapperboard size={30}/><h2>{title}</h2>{children}</div>;

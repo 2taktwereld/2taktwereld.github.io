@@ -12,7 +12,7 @@ export function Hero({data,actions,name}:{data:HomeData;actions:Actions;name:str
   const hour=new Date().getHours();
   const greeting=hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
   const current=data.heroes[index%Math.max(data.heroes.length,1)];
-  if(!current) return <section className="hero compact-hero"><p className="hero-greeting">{greeting}, {name}</p><h1>TIM MOVIES</h1><p>Your personal cinema</p></section>;
+  if(!current) return <section className="hero compact-hero"><p className="hero-greeting">{greeting}, {name}</p><h1>2taktwereld Store</h1><p>Your personal cinema</p></section>;
   const saved=actions.lookup(current)?.watchLater===true;
   const change=(direction:number)=>setIndex(i=>(i+direction+data.heroes.length)%data.heroes.length);
   return <section className={'hero '+(current.id===693134?'hero-dune':'')} aria-label="Featured titles">
