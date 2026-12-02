@@ -25,7 +25,7 @@ const nl:Record<string,string>={
   'Saving changes…':'Wijzigingen opslaan…','All changes saved':'Alle wijzigingen opgeslagen','Could not save your profile.':'Je profiel kon niet worden opgeslagen.',
   'Search your library':'Zoek in je bibliotheek','No matching titles':'Geen overeenkomende titels','Local video':'Lokale video',
   'Enter a 32-character TMDB v3 API key.':'Voer een TMDB v3 API-sleutel van 32 tekens in.',
-  'Version':'Versie','Remove from Continue Watching':'Verwijderen uit Verder kijken','Removed from Continue Watching':'Verwijderd uit Verder kijken',
+  'Version':'Versie','Remove':'Verwijderen','Remove from Continue Watching':'Verwijderen uit Verder kijken','Removed from Continue Watching':'Verwijderd uit Verder kijken',
   'Filters':'Filters','Original language':'Oorspronkelijke taal','Any language':'Alle talen','Genre':'Genre','Type':'Type',
   'Release year':'Jaar van uitgave','Runtime':'Speelduur','Sort by':'Sorteren op','Titles':'Titels','Browse Titles':'Titels bekijken',
   'Search movies, TV shows, actors, and more':'Zoek films, series, acteurs en meer','No titles found':'Geen titels gevonden',

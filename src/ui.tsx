@@ -73,8 +73,6 @@ export function Card({media,actions,poster=false,rank,eager=false,resume=false}:
       </button>
       <div className="card-shade" aria-hidden="true"/>
       {resume&&<span className="resume-mark" aria-hidden="true"><Play size={16} fill="currentColor"/></span>}
-      {resume&&entry?.status==='watching'&&<IconButton className="remove-watching" label={removeLabel} aria-label={removeLabel+' · '+media.title}
-        onClick={()=>actions.change(media,{status:'none'})}><X size={17} aria-hidden="true"/></IconButton>}
       {progress>0&&<div className="card-progress" aria-label={progress+'% watched'}><span style={{width:progress+'%'}}/></div>}
       <div className="card-hover">
         <div className="card-actions">
@@ -90,6 +88,8 @@ export function Card({media,actions,poster=false,rank,eager=false,resume=false}:
     <button className="card-name" onClick={()=>actions.open(media)} title={media.title}>{media.title}</button>
     {lastPlayer&&<span className="card-player">{t(lastPlayer)}</span>}
     <div className="card-meta"><span>{entry?.status==='watching'&&entry.lastEpisode?'S'+entry.lastEpisode.season+' E'+entry.lastEpisode.episode:media.year||(media.type==='tv'?'TV show':'Movie')}</span><Rating value={media.rating}/>{!media.rating&&media.externalRating!=null&&<span>{media.externalRating.toFixed(1)} {media.ratingSource}</span>}</div>
+    {resume&&entry?.status==='watching'&&<button type="button" className="remove-watching" title={removeLabel} aria-label={removeLabel+' · '+media.title}
+      onClick={()=>actions.change(media,{status:'none'})}><X size={15} aria-hidden="true"/>{t('Remove')}</button>}
   </article>;
 }
 import {useLocale} from './locale';

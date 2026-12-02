@@ -55,6 +55,7 @@ Remaining limits include browser-dependent access to native audio tracks, provid
 - Local production playback was verified with a live VidNest movie. Runtime detection now checks for Express on the current origin, so the built app uses the local server when available and keeps the static playback safeguards.
 
 - The local Node app can require a password before serving the catalog, library, or application assets. The lock screen uses an original two-stroke dirt bike image. The static build also shows the password screen. Its browser-side lock uses a salted verifier and five-minute playback-based expiration. The underlying GitHub Pages files remain public.
+- Version 1.0.2 gives Continue Watching and My List → Currently Watching a visible, labeled Remove button below each title.
 - Version 1.0.0 shows the build version in the footer and adds a removal control to Continue Watching and My List → Currently Watching. Removal preserves saved playback data.
 - Added profile autosave with recovery after refresh, per-title or per-show player recall, library search and type filters, and artwork fallback with optional lazy TMDB lookups.
 - Enabled movies default to VidNest when a local video is not linked. Added direct source switching, refresh controls, and copyable saved timestamps. Emboser positions can be saved as seconds or a timestamp, with manual seeking when returning.
