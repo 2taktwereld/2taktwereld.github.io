@@ -139,7 +139,7 @@ export function createCatalog({editorial,db,imdb,state,requestCredentials}) {
       ['recent','Recently Released','/movie/now_playing','movie',{region},newest(movies).filter(x=>!x.date||x.date<=date).slice(0,15)],
       ['upcoming','Upcoming Movies','/discover/movie','movie',{'release_date.gte':date,sort_by:'popularity.desc',region},newest(movies).filter(x=>x.date>date)],
       ['tv','Popular TV Shows','/tv/popular','tv',{},tv],
-      ...Object.entries(genreShelves).map(([name,id])=>['genre-'+id,name==='Animation'?'Animated Movies':name==='Documentary'?'Documentaries':name+' Movies','/discover/movie','movie',{with_genres:id,sort_by:'popularity.desc'},movies.filter(x=>x.genres.includes(name))])
+      ...Object.entries(genreShelves).map(([name,id])=>['genre-'+id,name==='Animation'?'Animated Movies':name==='Documentary'?'Documentaries':name+' Movies','/discover/movie','movie',{with_genres:id,sort_by:'popularity.desc'},movies.filter(x=>x.genres.includes(name)).slice(0,22)])
     ];
     const requests=group.map(async ([id,title,path,type,params,fallback])=>{
       try { const live=await list(path,type,params,language); return {id,title,items:live.length?live:fallback,live:live.length>0}; }
@@ -230,8 +230,9 @@ export function createCatalog({editorial,db,imdb,state,requestCredentials}) {
     const {profile}=state();
     const {language,region}=profile;
     if(/^(tvmaze:|wikidata:)/.test(inputKey)) {
-      const open=await openDetails(inputKey,language);
-      if(!open)return null;
+      const seed=byEditorial.get(inputKey);
+      const open=await openDetails(inputKey,language).catch(error=>{if(!seed)throw error;return null;});
+      if(!open)return fallbackDetail(seed);
       const fallback=enrichOpen(open,inputKey);
       if(!configured||fallback.id||!fallback.imdbId)return fallback;
       try {
@@ -372,12 +373,15 @@ export function createCatalog({editorial,db,imdb,state,requestCredentials}) {
     const year=Math.min(2200,Math.max(0,Math.trunc(Number(params.year)||0)));
     const minRating=Math.min(10,Math.max(0,Number(params.rating)||0));
     const maxRuntime=Math.min(10000,Math.max(0,Number(params.runtime)||0));
+    const decade=Number(params.decade);
+    const hasDecade=Number.isInteger(decade)&&decade>=1880&&decade<=2030&&decade%10===0;
+    const matchesDate=x=>(!year||x.year===year)&&(!hasDecade||(x.year>=decade&&x.year<decade+10));
     const sort=String(params.sort||'');
     const shelf=String(params.shelf||'');
     const originalLanguage=String(params.originalLanguage||'').slice(0,20);
     if (shelf==='picks'||shelf==='because') {
       const data=await home();
-      const rows=(data.shelves.find(row=>row.id===shelf)?.items||[]).filter(x=>types.includes(x.type)&&(!genre||genreMatch(x.genres,genre))&&(!year||x.year===year)&&(!q||x.title.toLowerCase().includes(q.toLowerCase()))&&(!minRating||x.rating>=minRating)&&(!maxRuntime||(x.runtime&&x.runtime<=maxRuntime)));
+      const rows=(data.shelves.find(row=>row.id===shelf)?.items||[]).filter(x=>types.includes(x.type)&&(!genre||genreMatch(x.genres,genre))&&matchesDate(x)&&matchesLanguage(x,originalLanguage)&&(!q||x.title.toLowerCase().includes(q.toLowerCase()))&&(!minRating||x.rating>=minRating)&&(!maxRuntime||(x.runtime&&x.runtime<=maxRuntime)));
       const sorted=sort==='rating'?best(rows):sort==='newest'?newest(rows):sort==='alpha'?[...rows].sort((a,b)=>a.title.localeCompare(b.title)):sort==='runtime'?[...rows].sort((a,b)=>(a.runtime||Infinity)-(b.runtime||Infinity)):sort==='popular'?[...rows].sort((a,b)=>(b.popularity||b.votes||0)-(a.popularity||a.votes||0)):rows;
       return {items:sorted,people:[],next:false,live:data.live};
     }
@@ -391,6 +395,7 @@ export function createCatalog({editorial,db,imdb,state,requestCredentials}) {
       const clauses=['type IN ('+types.map(()=>'?').join(',')+')'];
       const args=[...types];
       if(year){clauses.push('year=?');args.push(year);}
+      if(hasDecade){clauses.push('year BETWEEN ? AND ?');args.push(decade,decade+9);}
       if(genre){clauses.push("(','||genres||',') LIKE ?");args.push('%,'+genre+',%');}
       if(minRating){clauses.push('rating>=?');args.push(minRating);}
       if(maxRuntime){clauses.push('runtime<=?');args.push(maxRuntime);}
@@ -409,8 +414,12 @@ export function createCatalog({editorial,db,imdb,state,requestCredentials}) {
         'with_runtime.lte':maxRuntime||undefined,sort_by:sort==='newest'?prefix+'.desc':'popularity.desc'};
       let path='/discover/'+specific;
       if(shelf==='trending'||shelf==='top10') path='/trending/'+specific+'/week';
-      if(shelf==='popular'||shelf==='tv') path='/'+specific+'/popular';
+      if(!hasDecade&&(shelf==='popular'||shelf==='tv')) path='/'+specific+'/popular';
       if(shelf==='recent') {path='/'+specific+'/'+(specific==='tv'?'on_the_air':'now_playing');filter.region=state().profile.region;}
+      if(hasDecade&&path.startsWith('/discover/')){
+        filter[prefix+'.gte']=decade+'-01-01';
+        filter[prefix+'.lte']=(decade+9)+'-12-31';
+      }
       if(shelf==='upcoming'&&specific==='movie') filter['release_date.gte']=date;
       const result=await tmdb(path,filter,language);
       hasNext ||= pageNumber<(result?.total_pages||0);
@@ -445,7 +454,7 @@ export function createCatalog({editorial,db,imdb,state,requestCredentials}) {
     if(needsFacts) liveResults=await Promise.all(unique(liveResults).map(x=>hydrate(x,language)));
     const liveIds=new Set(liveResults.map(x=>x.imdbId).filter(Boolean));
     const liveKeys=new Set(liveResults.map(x=>x.type+'|'+x.title.toLowerCase()+'|'+x.year));
-    const filtered=items=>items.filter(x=>types.includes(x.type)&&matchesLanguage(x,originalLanguage)&&(!genre||genreMatch(x.genres,genre))&&(!year||x.year===year)
+    const filtered=items=>items.filter(x=>types.includes(x.type)&&matchesLanguage(x,originalLanguage)&&(!genre||genreMatch(x.genres,genre))&&matchesDate(x)
       &&(!minRating||x.rating>=minRating)&&(!maxRuntime||(x.runtime&&x.runtime<=maxRuntime)));
     const sorted=items=>{
       if(sort==='rating'||shelf==='rated'||(shelf==='top10'&&!configured)) return best(items);
@@ -475,7 +484,8 @@ export function createCatalog({editorial,db,imdb,state,requestCredentials}) {
   }
   function enrichOpen(media,key){
     const seed=byWiki.get(media.wikidataId)||byEditorialImdb.get(media.imdbId);
-    const data=merge({...seed,...media,key,id:media.id||seed?.id,poster:media.poster||seed?.poster,backdrop:media.backdrop||seed?.backdrop},media.imdbId);
+    const data=merge({...seed,...media,key,id:media.id||seed?.id,poster:seed?.poster||media.poster,backdrop:media.backdrop||seed?.backdrop,
+      genres:seed?.genres?.length?seed.genres:media.genres},media.imdbId);
     const similar=curated().filter(row=>row.key!==data.key&&row.imdbId!==data.imdbId&&
       (row.originalLanguage&&row.originalLanguage===data.originalLanguage||row.genres.some(g=>data.genres.includes(g)))).slice(0,12);
     return {...data,similar:data.similar?.length?data.similar:similar,recommendations:data.recommendations?.length?data.recommendations:similar.slice(0,6)};

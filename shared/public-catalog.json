@@ -9,8 +9,8 @@
     "originalTitle": "Dune: Part Two",
     "originalLanguage": "en",
     "aliases": [],
-    "date": "2023-10-18",
-    "year": 2023,
+    "date": "2024-02-27",
+    "year": 2024,
     "runtime": 165,
     "overview": "2024 film directed by Denis Villeneuve",
     "genres": [
@@ -1162,6 +1162,2760 @@
     ],
     "originalLanguages": [
       "en"
+    ]
+  },
+  {
+    "key": "movie:137",
+    "id": 137,
+    "type": "movie",
+    "title": "Groundhog Day",
+    "imdbId": "tt0107048",
+    "wikidataId": "Q488655",
+    "originalTitle": "Groundhog Day",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "1993-02-12",
+    "year": 1993,
+    "runtime": 101,
+    "overview": "1993 film by Harold Ramis",
+    "genres": [
+      "Comedy",
+      "Romance",
+      "Drama",
+      "Fantasy",
+      "Sci-Fi"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:629",
+    "id": 629,
+    "type": "movie",
+    "title": "The Usual Suspects",
+    "imdbId": "tt0114814",
+    "wikidataId": "Q132351",
+    "originalTitle": "The Usual Suspects",
+    "originalLanguage": "en",
+    "aliases": [
+      "Usual Suspects"
+    ],
+    "date": "1995-01-01",
+    "year": 1995,
+    "runtime": 106,
+    "overview": "1995 film directed by Bryan Singer",
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller",
+      "Drama",
+      "Action"
+    ],
+    "originalLanguages": [
+      "en",
+      "fr"
+    ]
+  },
+  {
+    "key": "movie:153",
+    "id": 153,
+    "type": "movie",
+    "title": "Lost in Translation",
+    "imdbId": "tt0335266",
+    "wikidataId": "Q107270",
+    "originalTitle": "Lost in Translation",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2003-08-29",
+    "year": 2003,
+    "runtime": 97,
+    "overview": "2003 film directed by Sofia Coppola",
+    "genres": [
+      "Comedy",
+      "Romance",
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en",
+      "ja",
+      "fr",
+      "de"
+    ]
+  },
+  {
+    "key": "movie:1949",
+    "id": 1949,
+    "type": "movie",
+    "title": "Zodiac",
+    "imdbId": "tt0443706",
+    "wikidataId": "Q218172",
+    "originalTitle": "Zodiac",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2007-03-02",
+    "year": 2007,
+    "runtime": 157,
+    "overview": "2007 film by David Fincher",
+    "genres": [
+      "Crime",
+      "Thriller",
+      "Mystery",
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:37799",
+    "id": 37799,
+    "type": "movie",
+    "title": "The Social Network",
+    "imdbId": "tt1285016",
+    "wikidataId": "Q185888",
+    "originalTitle": "The Social Network",
+    "originalLanguage": "en",
+    "aliases": [
+      "Social Network"
+    ],
+    "date": "2010-09-24",
+    "year": 2010,
+    "runtime": 121,
+    "overview": "2010 film by David Fincher",
+    "genres": [
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:666277",
+    "id": 666277,
+    "type": "movie",
+    "title": "Past Lives",
+    "imdbId": "tt13238346",
+    "wikidataId": "Q116025865",
+    "originalTitle": "Past Lives",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2023-01-21",
+    "year": 2023,
+    "runtime": 106,
+    "overview": "2023 film by Celine Song",
+    "genres": [
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en",
+      "ko"
+    ]
+  },
+  {
+    "key": "movie:782",
+    "id": 782,
+    "type": "movie",
+    "title": "Gattaca",
+    "imdbId": "tt0119177",
+    "wikidataId": "Q491800",
+    "originalTitle": "Gattaca",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "1997-09-07",
+    "year": 1997,
+    "runtime": 101,
+    "overview": "1997 science fiction film directed by Andrew Niccol",
+    "genres": [
+      "Sci-Fi",
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:9392",
+    "id": 9392,
+    "type": "movie",
+    "title": "The Descent",
+    "imdbId": "tt0435625",
+    "wikidataId": "Q1367317",
+    "originalTitle": "The Descent (El descenso)",
+    "originalLanguage": "en",
+    "aliases": [
+      "Descent"
+    ],
+    "date": "2005-01-01",
+    "year": 2005,
+    "runtime": 99,
+    "overview": "2005 film by Neil Marshall",
+    "genres": [
+      "Horror",
+      "Adventure"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:1272",
+    "id": 1272,
+    "type": "movie",
+    "title": "Sunshine",
+    "imdbId": "tt0448134",
+    "wikidataId": "Q478212",
+    "originalTitle": "Sunshine",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2007-04-06",
+    "year": 2007,
+    "runtime": 108,
+    "overview": "2007 film directed by Danny Boyle",
+    "genres": [
+      "Sci-Fi",
+      "Adventure",
+      "Thriller"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:17431",
+    "id": 17431,
+    "type": "movie",
+    "title": "Moon",
+    "imdbId": "tt1182345",
+    "wikidataId": "Q26751",
+    "originalTitle": "Moon",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2009-01-23",
+    "year": 2009,
+    "runtime": 96,
+    "overview": "2009 film directed by Duncan Jones",
+    "genres": [
+      "Sci-Fi",
+      "Drama",
+      "Adventure"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:17654",
+    "id": 17654,
+    "type": "movie",
+    "title": "District 9",
+    "imdbId": "tt1136608",
+    "wikidataId": "Q201819",
+    "originalTitle": "District 9",
+    "originalLanguage": "en",
+    "aliases": [
+      "District Nine"
+    ],
+    "date": "2009-08-13",
+    "year": 2009,
+    "runtime": 112,
+    "overview": "2009 film directed by Neill Blomkamp",
+    "genres": [
+      "Thriller",
+      "Sci-Fi",
+      "Action",
+      "Drama",
+      "Adventure",
+      "Horror"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:49049",
+    "id": 49049,
+    "type": "movie",
+    "title": "Dredd",
+    "imdbId": "tt1343727",
+    "wikidataId": "Q276772",
+    "originalTitle": "Dredd",
+    "originalLanguage": "en",
+    "aliases": [
+      "Dredd 3D"
+    ],
+    "date": "2012-09-07",
+    "year": 2012,
+    "runtime": 96,
+    "overview": "2012 film directed by Pete Travis",
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:64690",
+    "id": 64690,
+    "type": "movie",
+    "title": "Drive",
+    "imdbId": "tt0780504",
+    "wikidataId": "Q732960",
+    "originalTitle": "Drive",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2011-05-20",
+    "year": 2011,
+    "runtime": 100,
+    "overview": "2011 film directed by Nicolas Winding Refn",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:242582",
+    "id": 242582,
+    "type": "movie",
+    "title": "Nightcrawler",
+    "imdbId": "tt2872718",
+    "wikidataId": "Q15154975",
+    "originalTitle": "Nightcrawler",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2014-09-05",
+    "year": 2014,
+    "runtime": 117,
+    "overview": "2014 film by Dan Gilroy",
+    "genres": [
+      "Crime",
+      "Thriller",
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:273481",
+    "id": 273481,
+    "type": "movie",
+    "title": "Sicario",
+    "imdbId": "tt3397884",
+    "wikidataId": "Q17337292",
+    "originalTitle": "Sicario",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2015-09-18",
+    "year": 2015,
+    "runtime": 121,
+    "overview": "2015 film directed by Denis Villeneuve",
+    "genres": [
+      "Drama",
+      "Crime",
+      "Mystery",
+      "Thriller",
+      "Action"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:264660",
+    "id": 264660,
+    "type": "movie",
+    "title": "Ex Machina",
+    "imdbId": "tt0470752",
+    "wikidataId": "Q16635326",
+    "originalTitle": "Ex Machina",
+    "originalLanguage": "en",
+    "aliases": [
+      "EX_MACHINA"
+    ],
+    "date": "2014-12-16",
+    "year": 2014,
+    "runtime": 108,
+    "overview": "2014 film directed by Alex Garland",
+    "genres": [
+      "Sci-Fi",
+      "Thriller",
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:310131",
+    "id": 310131,
+    "type": "movie",
+    "title": "The Witch",
+    "imdbId": "tt4263482",
+    "wikidataId": "Q19057481",
+    "originalTitle": "The Witch",
+    "originalLanguage": "en",
+    "aliases": [
+      "VVitch",
+      "Witch",
+      "The VVitch"
+    ],
+    "year": 2015,
+    "runtime": 93,
+    "overview": "2015 film directed by Robert Eggers",
+    "genres": [
+      "Horror",
+      "Mystery"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:300668",
+    "id": 300668,
+    "type": "movie",
+    "title": "Annihilation",
+    "imdbId": "tt2798920",
+    "wikidataId": "Q25136228",
+    "originalTitle": "Annihilation",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2018-02-23",
+    "year": 2018,
+    "runtime": 115,
+    "overview": "2018 film directed by Alex Garland",
+    "genres": [
+      "Thriller",
+      "Sci-Fi",
+      "Drama",
+      "Horror",
+      "Action"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:395834",
+    "id": 395834,
+    "type": "movie",
+    "title": "Wind River",
+    "imdbId": "tt5362988",
+    "wikidataId": "Q25339940",
+    "originalTitle": "Wind River",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2017-01-21",
+    "year": 2017,
+    "runtime": 107,
+    "overview": "2017 film directed by Taylor Sheridan",
+    "genres": [
+      "Thriller",
+      "Crime",
+      "Mystery",
+      "Western"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:493922",
+    "id": 493922,
+    "type": "movie",
+    "title": "Hereditary",
+    "imdbId": "tt7784604",
+    "wikidataId": "Q47524071",
+    "originalTitle": "Hereditary",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2018-01-21",
+    "year": 2018,
+    "runtime": 127,
+    "overview": "2018 horror film by Ari Aster",
+    "genres": [
+      "Horror",
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:530385",
+    "id": 530385,
+    "type": "movie",
+    "title": "Midsommar",
+    "imdbId": "tt8772262",
+    "wikidataId": "Q55907451",
+    "originalTitle": "Midsommar",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2019-07-03",
+    "year": 2019,
+    "runtime": 147,
+    "overview": "2019 Swedish-American film directed by Ari Aster",
+    "genres": [
+      "Horror",
+      "Drama",
+      "Thriller"
+    ],
+    "originalLanguages": [
+      "en",
+      "sv"
+    ]
+  },
+  {
+    "key": "movie:502033",
+    "id": 502033,
+    "type": "movie",
+    "title": "Sound of Metal",
+    "imdbId": "tt5363618",
+    "wikidataId": "Q65158549",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2019-01-01",
+    "year": 2019,
+    "runtime": 120,
+    "overview": "2019 film directed by Darius Marder",
+    "genres": [
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en",
+      "fr"
+    ]
+  },
+  {
+    "key": "movie:965150",
+    "id": 965150,
+    "type": "movie",
+    "title": "Aftersun",
+    "imdbId": "tt19770238",
+    "wikidataId": "Q111668106",
+    "originalTitle": "Aftersun",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2022-05-21",
+    "year": 2022,
+    "runtime": 101,
+    "overview": "2022 film directed by Charlotte Wells",
+    "genres": [
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en",
+      "tr"
+    ]
+  },
+  {
+    "key": "movie:128",
+    "id": 128,
+    "type": "movie",
+    "title": "Princess Mononoke",
+    "imdbId": "tt0119698",
+    "wikidataId": "Q186572",
+    "originalTitle": "もののけ姫",
+    "originalLanguage": "ja",
+    "aliases": [
+      "Mononoke Hime",
+      "Mononoke-hime",
+      "Prinses Mononoke"
+    ],
+    "date": "1997-07-12",
+    "year": 1997,
+    "runtime": 128,
+    "overview": "1997 anime film directed by Hayao Miyazaki",
+    "genres": [
+      "Fantasy",
+      "Action",
+      "Drama",
+      "War"
+    ],
+    "originalLanguages": [
+      "ja"
+    ]
+  },
+  {
+    "key": "movie:10494",
+    "id": 10494,
+    "type": "movie",
+    "title": "Perfect Blue",
+    "imdbId": "tt0156887",
+    "wikidataId": "Q1205051",
+    "originalTitle": "パーフェクトブルー",
+    "originalLanguage": "ja",
+    "aliases": [
+      "PERFECT BLUE"
+    ],
+    "date": "1997-01-01",
+    "year": 1997,
+    "runtime": 81,
+    "overview": "1997 anime film directed by Satoshi Kon",
+    "genres": [
+      "Thriller",
+      "Mystery"
+    ],
+    "originalLanguages": [
+      "ja"
+    ]
+  },
+  {
+    "key": "movie:747",
+    "id": 747,
+    "type": "movie",
+    "title": "Shaun of the Dead",
+    "imdbId": "tt0365748",
+    "wikidataId": "Q858724",
+    "originalTitle": "Shaun of the Dead",
+    "originalLanguage": "en",
+    "aliases": [
+      "Shaun of the death"
+    ],
+    "date": "2004-01-01",
+    "year": 2004,
+    "runtime": 95,
+    "overview": "2004 film directed by Edgar Wright",
+    "genres": [
+      "Comedy",
+      "Romance",
+      "Horror"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:149",
+    "id": 149,
+    "type": "movie",
+    "title": "Akira",
+    "imdbId": "tt0094625",
+    "wikidataId": "Q1905968",
+    "originalTitle": "アキラ",
+    "originalLanguage": "ja",
+    "aliases": [],
+    "date": "1988-07-16",
+    "year": 1988,
+    "runtime": 124,
+    "overview": "1988 anime film directed by Katsuhiro Otomo",
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "originalLanguages": [
+      "ja"
+    ]
+  },
+  {
+    "key": "movie:10386",
+    "id": 10386,
+    "type": "movie",
+    "title": "The Iron Giant",
+    "imdbId": "tt0129167",
+    "wikidataId": "Q867283",
+    "originalTitle": "The Iron Giant",
+    "originalLanguage": "en",
+    "aliases": [
+      "De ijzeren reus",
+      "Iron Giant"
+    ],
+    "date": "1999-07-31",
+    "year": 1999,
+    "runtime": 86,
+    "overview": "1999 film directed by Brad Bird",
+    "genres": [
+      "Action",
+      "Sci-Fi",
+      "Comedy",
+      "Drama",
+      "Fantasy",
+      "Adventure"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:4638",
+    "id": 4638,
+    "type": "movie",
+    "title": "Hot Fuzz",
+    "imdbId": "tt0425112",
+    "wikidataId": "Q729788",
+    "originalTitle": "Hot Fuzz",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2007-02-13",
+    "year": 2007,
+    "runtime": 121,
+    "overview": "2007 film by Edgar Wright",
+    "genres": [
+      "Crime",
+      "Action",
+      "Comedy"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:10315",
+    "id": 10315,
+    "type": "movie",
+    "title": "Fantastic Mr. Fox",
+    "imdbId": "tt0432283",
+    "wikidataId": "Q465275",
+    "originalTitle": "Fantastic Mr. Fox",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2009-10-14",
+    "year": 2009,
+    "runtime": 87,
+    "overview": "2009 stop-motion animated film by Wes Anderson",
+    "genres": [
+      "Comedy",
+      "Action",
+      "Family"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:4977",
+    "id": 4977,
+    "type": "movie",
+    "title": "Paprika",
+    "imdbId": "tt0851578",
+    "wikidataId": "Q578595",
+    "originalTitle": "パプリカ",
+    "originalLanguage": "ja",
+    "aliases": [
+      "Paprika (film)"
+    ],
+    "date": "2006-09-02",
+    "year": 2006,
+    "runtime": 90,
+    "overview": "2006 anime film directed by Satoshi Kon",
+    "genres": [
+      "Sci-Fi",
+      "Thriller"
+    ],
+    "originalLanguages": [
+      "ja"
+    ]
+  },
+  {
+    "key": "movie:8321",
+    "id": 8321,
+    "type": "movie",
+    "title": "In Bruges",
+    "imdbId": "tt0780536",
+    "wikidataId": "Q244931",
+    "originalTitle": "In Bruges",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2008-01-17",
+    "year": 2008,
+    "runtime": 108,
+    "overview": "2008 film directed by Martin McDonagh",
+    "genres": [
+      "Drama",
+      "Comedy",
+      "Crime",
+      "Action"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:26963",
+    "id": 26963,
+    "type": "movie",
+    "title": "The Secret of Kells",
+    "imdbId": "tt0485601",
+    "wikidataId": "Q908816",
+    "originalTitle": "The Secret of Kells",
+    "originalLanguage": "en",
+    "aliases": [
+      "Brendan and the Secret of Kells",
+      "Secret of Kells"
+    ],
+    "date": "2009-01-30",
+    "year": 2009,
+    "runtime": 75,
+    "overview": "2009 animated fantasy film directed by Tomm Moore",
+    "genres": [
+      "Fantasy",
+      "Adventure",
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:120467",
+    "id": 120467,
+    "type": "movie",
+    "title": "The Grand Budapest Hotel",
+    "imdbId": "tt2278388",
+    "wikidataId": "Q3521099",
+    "originalTitle": "The Grand Budapest Hotel",
+    "originalLanguage": "en",
+    "aliases": [
+      "Grand Budapest Hotel"
+    ],
+    "date": "2014-02-06",
+    "year": 2014,
+    "runtime": 99,
+    "overview": "2014 film directed by Wes Anderson",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Adventure",
+      "Romance",
+      "Crime"
+    ],
+    "originalLanguages": [
+      "en",
+      "fr",
+      "de"
+    ]
+  },
+  {
+    "key": "movie:290250",
+    "id": 290250,
+    "type": "movie",
+    "title": "The Nice Guys",
+    "imdbId": "tt3799694",
+    "wikidataId": "Q18415459",
+    "originalTitle": "The Nice Guys",
+    "originalLanguage": "en",
+    "aliases": [
+      "Nice Guys"
+    ],
+    "date": "2016-05-15",
+    "year": 2016,
+    "runtime": 116,
+    "overview": "2016 film directed by Shane Black",
+    "genres": [
+      "Mystery",
+      "Comedy"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:371645",
+    "id": 371645,
+    "type": "movie",
+    "title": "Hunt for the Wilderpeople",
+    "imdbId": "tt4698684",
+    "wikidataId": "Q22236109",
+    "originalTitle": "Hunt for the Wilderpeople",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2016-01-22",
+    "year": 2016,
+    "runtime": 101,
+    "overview": "2016 film by Taika Waititi",
+    "genres": [
+      "Adventure",
+      "Comedy",
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:447332",
+    "id": 447332,
+    "type": "movie",
+    "title": "A Quiet Place",
+    "imdbId": "tt6644200",
+    "wikidataId": "Q39070473",
+    "originalTitle": "A Quiet Place",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2018-04-05",
+    "year": 2018,
+    "runtime": 90,
+    "overview": "2018 film directed by John Krasinski",
+    "genres": [
+      "Horror",
+      "Thriller",
+      "Sci-Fi"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:531428",
+    "id": 531428,
+    "type": "movie",
+    "title": "Portrait of a Lady on Fire",
+    "imdbId": "tt8613070",
+    "wikidataId": "Q63246568",
+    "originalTitle": "Portrait de la jeune fille en feu",
+    "originalLanguage": "fr",
+    "aliases": [],
+    "date": "2019-05-19",
+    "year": 2019,
+    "runtime": 121,
+    "overview": "2019 film directed by Céline Sciamma",
+    "genres": [
+      "History",
+      "Drama",
+      "Romance"
+    ],
+    "originalLanguages": [
+      "fr"
+    ]
+  },
+  {
+    "key": "movie:441130",
+    "id": 441130,
+    "type": "movie",
+    "title": "Wolfwalkers",
+    "imdbId": "tt5198068",
+    "wikidataId": "Q68681463",
+    "originalTitle": "Wolfwalkers",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2020-09-12",
+    "year": 2020,
+    "runtime": 103,
+    "overview": "2020 animated film directed by Tomm Moore and Ross Stewart",
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:674324",
+    "id": 674324,
+    "type": "movie",
+    "title": "The Banshees of Inisherin",
+    "imdbId": "tt11813216",
+    "wikidataId": "Q108314506",
+    "originalTitle": "The Banshees of Inisherin",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2022-09-05",
+    "year": 2022,
+    "runtime": 114,
+    "overview": "2022 film by Martin McDonagh",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:580175",
+    "id": 580175,
+    "type": "movie",
+    "title": "Another Round",
+    "imdbId": "tt10288566",
+    "wikidataId": "Q69303989",
+    "originalTitle": "Druk",
+    "originalLanguage": "da",
+    "aliases": [
+      "Drunk"
+    ],
+    "date": "2020-09-24",
+    "year": 2020,
+    "runtime": 117,
+    "overview": "2020 film directed by Thomas Vinterberg",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "originalLanguages": [
+      "da"
+    ]
+  },
+  {
+    "key": "movie:10331",
+    "id": 10331,
+    "type": "movie",
+    "title": "Night of the Living Dead",
+    "imdbId": "tt0063350",
+    "wikidataId": "Q623051",
+    "originalTitle": "Night of the Living Dead",
+    "originalLanguage": "en",
+    "aliases": [
+      "Night of The Living Dead"
+    ],
+    "date": "1968-01-01",
+    "year": 1968,
+    "runtime": 96,
+    "overview": "1968 American independent zombie horror film by George A. Romero",
+    "genres": [
+      "Horror",
+      "Sci-Fi",
+      "Mystery",
+      "Thriller",
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en"
+    ],
+    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Night_Of_The_Living_Dead_%281968%29_-_Poster.jpg/500px-Night_Of_The_Living_Dead_%281968%29_-_Poster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "key": "movie:19",
+    "id": 19,
+    "type": "movie",
+    "title": "Metropolis",
+    "imdbId": "tt0017136",
+    "wikidataId": "Q151599",
+    "originalTitle": "Metropolis",
+    "originalLanguage": "de",
+    "aliases": [],
+    "date": "1927-01-10",
+    "year": 1927,
+    "runtime": 153,
+    "overview": "1927 German science fiction film directed by Fritz Lang",
+    "genres": [
+      "Drama",
+      "Sci-Fi"
+    ],
+    "originalLanguages": [
+      "de"
+    ]
+  },
+  {
+    "key": "movie:99",
+    "id": 99,
+    "type": "movie",
+    "title": "All About My Mother",
+    "imdbId": "tt0185125",
+    "wikidataId": "Q329805",
+    "originalTitle": "Todo sobre mi madre",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "1999-04-08",
+    "year": 1999,
+    "runtime": 104,
+    "overview": "1999 film by Pedro Almodóvar",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en",
+      "es"
+    ]
+  },
+  {
+    "key": "movie:961",
+    "id": 961,
+    "type": "movie",
+    "title": "The General",
+    "imdbId": "tt0017925",
+    "wikidataId": "Q850159",
+    "originalTitle": "The General",
+    "originalLanguage": "en",
+    "aliases": [
+      "General",
+      "In handen van de vijand"
+    ],
+    "date": "1926-12-25",
+    "year": 1926,
+    "runtime": 75,
+    "overview": "1926 film directed by Clyde Bruckman and Buster Keaton",
+    "genres": [
+      "Comedy",
+      "Romance",
+      "War"
+    ],
+    "originalLanguages": [
+      "en"
+    ],
+    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/The_General_%281926%29_-_Movie_Poster_2.png/500px-The_General_%281926%29_-_Movie_Poster_2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "key": "movie:653",
+    "id": 653,
+    "type": "movie",
+    "title": "Nosferatu",
+    "imdbId": "tt0013442",
+    "wikidataId": "Q151895",
+    "originalTitle": "Nosferatu – Eine Symphonie des Grauens",
+    "aliases": [
+      "Nosferatu, eine Symphonie des Grauens"
+    ],
+    "date": "1922-02-17",
+    "year": 1922,
+    "runtime": 94,
+    "overview": "1922 film directed by F. W. Murnau",
+    "genres": [
+      "Horror",
+      "Drama"
+    ],
+    "originalLanguages": []
+  },
+  {
+    "key": "movie:1391",
+    "id": 1391,
+    "type": "movie",
+    "title": "Y tu mamá también",
+    "imdbId": "tt0245574",
+    "wikidataId": "Q128848",
+    "originalTitle": "Y tu mamá también",
+    "originalLanguage": "es",
+    "aliases": [
+      "And Your Mother Too",
+      "Y tu mama tambien"
+    ],
+    "date": "2001-06-08",
+    "year": 2001,
+    "runtime": 101,
+    "overview": "2001 film by Alfonso Cuarón",
+    "genres": [
+      "Drama",
+      "Comedy",
+      "Romance"
+    ],
+    "originalLanguages": [
+      "es"
+    ]
+  },
+  {
+    "key": "movie:147",
+    "id": 147,
+    "type": "movie",
+    "title": "The 400 Blows",
+    "imdbId": "tt0053198",
+    "wikidataId": "Q162331",
+    "originalTitle": "Les Quatre Cents Coups",
+    "originalLanguage": "fr",
+    "aliases": [
+      "400 Blows",
+      "Zonder liefde",
+      "På vei mot livet"
+    ],
+    "date": "1959-05-04",
+    "year": 1959,
+    "runtime": 99,
+    "overview": "1959 film by François Truffaut",
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "originalLanguages": [
+      "fr",
+      "en"
+    ]
+  },
+  {
+    "key": "movie:598",
+    "id": 598,
+    "type": "movie",
+    "title": "City of God",
+    "imdbId": "tt0317248",
+    "wikidataId": "Q220741",
+    "originalTitle": "Cidade de Deus",
+    "originalLanguage": "pt",
+    "aliases": [],
+    "date": "2002-05-18",
+    "year": 2002,
+    "runtime": 128,
+    "overview": "2002 film directed by Fernando Meirelles and Kátia Lund",
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "originalLanguages": [
+      "pt"
+    ]
+  },
+  {
+    "key": "movie:5156",
+    "id": 5156,
+    "type": "movie",
+    "title": "Bicycle Thieves",
+    "imdbId": "tt0040522",
+    "wikidataId": "Q172837",
+    "originalTitle": "Ladri di biciclette",
+    "originalLanguage": "it",
+    "aliases": [
+      "Fietsendieven",
+      "The Bicycle Thief"
+    ],
+    "date": "1948-01-01",
+    "year": 1948,
+    "runtime": 90,
+    "overview": "1948 film by Vittorio De Sica",
+    "genres": [
+      "Drama"
+    ],
+    "originalLanguages": [
+      "it"
+    ]
+  },
+  {
+    "key": "movie:1653",
+    "id": 1653,
+    "type": "movie",
+    "title": "The Motorcycle Diaries",
+    "imdbId": "tt0318462",
+    "wikidataId": "Q309246",
+    "originalTitle": "Diarios de motocicleta",
+    "originalLanguage": "es",
+    "aliases": [
+      "The motorcycle diaries",
+      "Motorcycle Diaries"
+    ],
+    "date": "2004-05-19",
+    "year": 2004,
+    "runtime": 120,
+    "overview": "2004 film by Walter Salles",
+    "genres": [
+      "Drama",
+      "Adventure"
+    ],
+    "originalLanguages": [
+      "es"
+    ]
+  },
+  {
+    "key": "movie:11216",
+    "id": 11216,
+    "type": "movie",
+    "title": "Cinema Paradiso",
+    "imdbId": "tt0095765",
+    "wikidataId": "Q464032",
+    "originalTitle": "Nuovo Cinema Paradiso",
+    "originalLanguage": "it",
+    "aliases": [
+      "Nuovo cinema Paradiso"
+    ],
+    "date": "1988-09-29",
+    "year": 1988,
+    "runtime": 155,
+    "overview": "1988 film by Giuseppe Tornatore",
+    "genres": [
+      "Drama"
+    ],
+    "originalLanguages": [
+      "it"
+    ]
+  },
+  {
+    "key": "movie:64",
+    "id": 64,
+    "type": "movie",
+    "title": "Talk to Her",
+    "imdbId": "tt0287467",
+    "wikidataId": "Q478780",
+    "originalTitle": "Hable con ella",
+    "originalLanguage": "es",
+    "aliases": [
+      "Praat met haar"
+    ],
+    "date": "2002-03-15",
+    "year": 2002,
+    "runtime": 112,
+    "overview": "2002 film by Pedro Almodóvar",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "originalLanguages": [
+      "es"
+    ]
+  },
+  {
+    "key": "movie:11423",
+    "id": 11423,
+    "type": "movie",
+    "title": "Memories of Murder",
+    "imdbId": "tt0353969",
+    "wikidataId": "Q488169",
+    "originalTitle": "살인의 추억",
+    "originalLanguage": "ko",
+    "aliases": [
+      "Sarinui chueok"
+    ],
+    "date": "2003-05-02",
+    "year": 2003,
+    "runtime": 132,
+    "overview": "2003 film directed by Bong Joon-ho",
+    "genres": [
+      "Crime",
+      "Thriller",
+      "Mystery",
+      "Drama",
+      "Comedy"
+    ],
+    "originalLanguages": [
+      "ko"
+    ]
+  },
+  {
+    "key": "movie:21159",
+    "id": 21159,
+    "type": "movie",
+    "title": "The Last Man on Earth",
+    "imdbId": "tt0058700",
+    "wikidataId": "Q1242772",
+    "originalTitle": "The Last Man on Earth",
+    "originalLanguage": "en",
+    "aliases": [
+      "Last Man on Earth"
+    ],
+    "date": "1964-01-01",
+    "year": 1964,
+    "runtime": 86,
+    "overview": "1964 film directed by Ubaldo Ragona and Sidney Salkow",
+    "genres": [
+      "Horror",
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:2013",
+    "id": 2013,
+    "type": "movie",
+    "title": "The Diving Bell and the Butterfly",
+    "imdbId": "tt0401383",
+    "wikidataId": "Q472600",
+    "originalTitle": "Le Scaphandre et le Papillon",
+    "originalLanguage": "fr",
+    "aliases": [
+      "Le scaphandre et le papillon",
+      "Diving Bell and the Butterfly",
+      "Diving bell and the butterfly"
+    ],
+    "date": "2007-01-01",
+    "year": 2007,
+    "runtime": 112,
+    "overview": "2007 film directed by Julian Schnabel",
+    "genres": [
+      "Drama"
+    ],
+    "originalLanguages": [
+      "fr"
+    ]
+  },
+  {
+    "key": "movie:265195",
+    "id": 265195,
+    "type": "movie",
+    "title": "Wild Tales",
+    "imdbId": "tt3011894",
+    "wikidataId": "Q16672466",
+    "originalTitle": "Relatos salvajes",
+    "originalLanguage": "es",
+    "aliases": [],
+    "date": "2014-01-01",
+    "year": 2014,
+    "runtime": 122,
+    "overview": "2014 anthology film by Damián Szifron",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Thriller"
+    ],
+    "originalLanguages": [
+      "es"
+    ]
+  },
+  {
+    "key": "movie:491584",
+    "id": 491584,
+    "type": "movie",
+    "title": "Burning",
+    "imdbId": "tt7282468",
+    "wikidataId": "Q27964354",
+    "originalTitle": "버닝",
+    "originalLanguage": "ko",
+    "aliases": [
+      "Beoning"
+    ],
+    "date": "2018-05-16",
+    "year": 2018,
+    "runtime": 148,
+    "overview": "2018 film by Lee Chang-dong",
+    "genres": [
+      "Thriller",
+      "Drama"
+    ],
+    "originalLanguages": [
+      "ko"
+    ]
+  },
+  {
+    "key": "movie:505192",
+    "id": 505192,
+    "type": "movie",
+    "title": "Shoplifters",
+    "imdbId": "tt8075192",
+    "wikidataId": "Q48765577",
+    "originalTitle": "万引き家族",
+    "originalLanguage": "ja",
+    "aliases": [
+      "Manbiki kazoku",
+      "Shoplifting Family",
+      "Manbiki Kazoku"
+    ],
+    "date": "2018-05-13",
+    "year": 2018,
+    "runtime": 121,
+    "overview": "2018 Japanese film",
+    "genres": [
+      "Drama"
+    ],
+    "originalLanguages": [
+      "ja"
+    ]
+  },
+  {
+    "key": "movie:705996",
+    "id": 705996,
+    "type": "movie",
+    "title": "Decision to Leave",
+    "imdbId": "tt12477480",
+    "wikidataId": "Q100889636",
+    "originalTitle": "헤어질 결심",
+    "originalLanguage": "ko",
+    "aliases": [
+      "Heojil kyolshim"
+    ],
+    "date": "2022-05-23",
+    "year": 2022,
+    "runtime": 138,
+    "overview": "2022 South Korean romantic mystery film directed by Park Chan-wook.",
+    "genres": [
+      "Mystery",
+      "Drama",
+      "Romance"
+    ],
+    "originalLanguages": [
+      "ko"
+    ]
+  },
+  {
+    "key": "movie:758866",
+    "id": 758866,
+    "type": "movie",
+    "title": "Drive My Car",
+    "imdbId": "tt14039582",
+    "wikidataId": "Q107107865",
+    "originalTitle": "ドライブ・マイ・カー",
+    "originalLanguage": "ja",
+    "aliases": [],
+    "date": "2021-08-20",
+    "year": 2021,
+    "runtime": 179,
+    "overview": "2021 film directed by Ryusuke Hamaguchi",
+    "genres": [
+      "Drama"
+    ],
+    "originalLanguages": [
+      "ja"
+    ]
+  },
+  {
+    "key": "movie:975",
+    "id": 975,
+    "type": "movie",
+    "title": "Paths of Glory",
+    "imdbId": "tt0050825",
+    "wikidataId": "Q747936",
+    "originalTitle": "Paths of Glory",
+    "originalLanguage": "en",
+    "aliases": [
+      "Het veld van eer"
+    ],
+    "date": "1957-10-25",
+    "year": 1957,
+    "runtime": 88,
+    "overview": "1957 film directed by Stanley Kubrick",
+    "genres": [
+      "War"
+    ],
+    "originalLanguages": [
+      "en",
+      "de"
+    ],
+    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Paths_of_Glory_%281957_poster%29.jpg/500px-Paths_of_Glory_%281957_poster%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "key": "movie:539",
+    "id": 539,
+    "type": "movie",
+    "title": "Psycho",
+    "imdbId": "tt0054215",
+    "wikidataId": "Q163038",
+    "originalTitle": "Psycho",
+    "originalLanguage": "en",
+    "aliases": [
+      "Psycho 1960",
+      "Alfred Hitchcock's Psycho"
+    ],
+    "date": "1960-01-01",
+    "year": 1960,
+    "runtime": 109,
+    "overview": "1960 US film by Alfred Hitchcock",
+    "genres": [
+      "Thriller",
+      "Horror",
+      "Mystery",
+      "Crime",
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en"
+    ],
+    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Psycho_%281960%29_theatrical_poster_%28retouched%29.jpg/500px-Psycho_%281960%29_theatrical_poster_%28retouched%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "key": "movie:429",
+    "id": 429,
+    "type": "movie",
+    "title": "The Good, the Bad and the Ugly",
+    "imdbId": "tt0060196",
+    "wikidataId": "Q41483",
+    "originalTitle": "Il buono, il brutto, il cattivo",
+    "originalLanguage": "it",
+    "aliases": [
+      "The Good, The Bad & The Ugly",
+      "The good the bad and the ugly",
+      "Il buono, il brutto, il cattivo.",
+      "Good, the Bad and the Ugly",
+      "The Magnificent Rogues",
+      "Magnificent Rogues",
+      "The Good, the Ugly, the Bad"
+    ],
+    "date": "1966-12-23",
+    "year": 1966,
+    "runtime": 174,
+    "overview": "1966 film directed by Sergio Leone",
+    "genres": [
+      "Western",
+      "War",
+      "Drama",
+      "Action"
+    ],
+    "originalLanguages": [
+      "it",
+      "en",
+      "es"
+    ]
+  },
+  {
+    "key": "movie:826",
+    "id": 826,
+    "type": "movie",
+    "title": "The Bridge on the River Kwai",
+    "imdbId": "tt0050212",
+    "wikidataId": "Q188718",
+    "originalTitle": "The Bridge on the River Kwai",
+    "originalLanguage": "en",
+    "aliases": [
+      "Bridge on the River Kwai"
+    ],
+    "date": "1957-01-01",
+    "year": 1957,
+    "runtime": 156,
+    "overview": "1957 film directed by David Lean",
+    "genres": [
+      "Drama",
+      "War"
+    ],
+    "originalLanguages": [
+      "en"
+    ],
+    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/The_Bridge_on_the_River_Kwai_%281958_US_poster_-_Style_A%29.jpg/500px-The_Bridge_on_the_River_Kwai_%281958_US_poster_-_Style_A%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "key": "movie:947",
+    "id": 947,
+    "type": "movie",
+    "title": "Lawrence of Arabia",
+    "imdbId": "tt0056172",
+    "wikidataId": "Q228186",
+    "originalTitle": "Lawrence of Arabia",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "1962-12-10",
+    "year": 1962,
+    "runtime": 216,
+    "overview": "1962 film directed by David Lean",
+    "genres": [
+      "War",
+      "Drama",
+      "Adventure"
+    ],
+    "originalLanguages": [
+      "en",
+      "ar",
+      "tr"
+    ]
+  },
+  {
+    "key": "movie:284",
+    "id": 284,
+    "type": "movie",
+    "title": "The Apartment",
+    "imdbId": "tt0053604",
+    "wikidataId": "Q270510",
+    "originalTitle": "The Apartment",
+    "originalLanguage": "en",
+    "aliases": [
+      "Apartment",
+      "Het apartement"
+    ],
+    "date": "1960-06-15",
+    "year": 1960,
+    "runtime": 125,
+    "overview": "1960 film directed by Billy Wilder",
+    "genres": [
+      "Comedy",
+      "Romance",
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en"
+    ],
+    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/The_Apartment_%281960_poster%29.jpg/500px-The_Apartment_%281960_poster%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "key": "movie:289",
+    "id": 289,
+    "type": "movie",
+    "title": "Casablanca",
+    "imdbId": "tt0034583",
+    "wikidataId": "Q132689",
+    "originalTitle": "Casablanca",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "1942-11-26",
+    "year": 1942,
+    "runtime": 102,
+    "overview": "1942 film directed by Michael Curtiz",
+    "genres": [
+      "Romance",
+      "War",
+      "Drama",
+      "Crime"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:592",
+    "id": 592,
+    "type": "movie",
+    "title": "The Conversation",
+    "imdbId": "tt0071360",
+    "wikidataId": "Q1009788",
+    "originalTitle": "The Conversation",
+    "originalLanguage": "en",
+    "aliases": [
+      "Conversation"
+    ],
+    "date": "1974-04-07",
+    "year": 1974,
+    "runtime": 109,
+    "overview": "1974 film directed by Francis Ford Coppola",
+    "genres": [
+      "Thriller",
+      "Drama",
+      "Mystery",
+      "Crime"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:1092",
+    "id": 1092,
+    "type": "movie",
+    "title": "The Third Man",
+    "imdbId": "tt0041959",
+    "wikidataId": "Q271830",
+    "originalTitle": "The Third Man",
+    "originalLanguage": "en",
+    "aliases": [
+      "De derde man",
+      "Third Man",
+      "The 3rd Man",
+      "3rd Man"
+    ],
+    "date": "1949-09-01",
+    "year": 1949,
+    "runtime": 104,
+    "overview": "1949 film directed by Carol Reed",
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Drama",
+      "Thriller",
+      "Adventure"
+    ],
+    "originalLanguages": [
+      "en",
+      "de",
+      "ru"
+    ],
+    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/The_Third_Man_%281949_American_theatrical_poster%29.jpg/500px-The_Third_Man_%281949_American_theatrical_poster%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "key": "movie:213",
+    "id": 213,
+    "type": "movie",
+    "title": "North by Northwest",
+    "imdbId": "tt0053125",
+    "wikidataId": "Q223139",
+    "originalTitle": "North by Northwest",
+    "originalLanguage": "en",
+    "aliases": [
+      "De man die verdwijnen moest"
+    ],
+    "date": "1959-07-01",
+    "year": 1959,
+    "runtime": 136,
+    "overview": "1959 film by Alfred Hitchcock",
+    "genres": [
+      "Crime",
+      "Thriller",
+      "Mystery",
+      "Action",
+      "Drama",
+      "Adventure"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:3085",
+    "id": 3085,
+    "type": "movie",
+    "title": "His Girl Friday",
+    "imdbId": "tt0032599",
+    "wikidataId": "Q1066714",
+    "originalTitle": "His Girl Friday",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "1940-01-11",
+    "year": 1940,
+    "runtime": 90,
+    "overview": "1940 film by Howard Hawks",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "originalLanguages": [
+      "en"
+    ],
+    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/His_Girl_Friday_%281940_poster%29.jpg/500px-His_Girl_Friday_%281940_poster%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "key": "movie:3082",
+    "id": 3082,
+    "type": "movie",
+    "title": "Modern Times",
+    "imdbId": "tt0027977",
+    "wikidataId": "Q45602",
+    "originalTitle": "Modern Times",
+    "originalLanguage": "en",
+    "aliases": [
+      "Moderne tijden",
+      "Modern Times (film)"
+    ],
+    "date": "1936-02-05",
+    "year": 1936,
+    "runtime": 99,
+    "overview": "1936 film directed by Charlie Chaplin",
+    "genres": [
+      "Comedy",
+      "Romance",
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en"
+    ],
+    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Modern_Times_poster.jpg/500px-Modern_Times_poster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "key": "movie:3112",
+    "id": 3112,
+    "type": "movie",
+    "title": "The Night of the Hunter",
+    "imdbId": "tt0048424",
+    "wikidataId": "Q1132629",
+    "originalTitle": "The Night of the Hunter",
+    "originalLanguage": "en",
+    "aliases": [
+      "Night of the Hunter"
+    ],
+    "date": "1955-01-01",
+    "year": 1955,
+    "runtime": 89,
+    "overview": "1955 film by Charles Laughton",
+    "genres": [
+      "Crime",
+      "Thriller",
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en"
+    ],
+    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/The_Night_of_the_Hunter_%281955_poster%29.jpg/500px-The_Night_of_the_Hunter_%281955_poster%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "key": "movie:426",
+    "id": 426,
+    "type": "movie",
+    "title": "Vertigo",
+    "imdbId": "tt0052357",
+    "wikidataId": "Q202548",
+    "originalTitle": "Vertigo",
+    "originalLanguage": "en",
+    "aliases": [
+      "Vertigho",
+      "De vrouw die tweemaal leefde"
+    ],
+    "date": "1958-01-01",
+    "year": 1958,
+    "runtime": 128,
+    "overview": "1958 film by Alfred Hitchcock",
+    "genres": [
+      "Mystery",
+      "Thriller",
+      "Drama",
+      "Romance"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:234",
+    "id": 234,
+    "type": "movie",
+    "title": "The Cabinet of Dr. Caligari",
+    "imdbId": "tt0010323",
+    "wikidataId": "Q153886",
+    "originalTitle": "Das Cabinet des Dr. Caligari",
+    "originalLanguage": "de",
+    "aliases": [
+      "Het kabinet van dr. Caligari",
+      "Das Kabinett des Dr. Caligari",
+      "Cabinet of Dr. Caligari"
+    ],
+    "date": "1920-02-27",
+    "year": 1920,
+    "runtime": 77,
+    "overview": "1920 film by Robert Wiene",
+    "genres": [
+      "Horror",
+      "Crime",
+      "Fantasy"
+    ],
+    "originalLanguages": [
+      "de"
+    ],
+    "poster": "https://upload.wikimedia.org/wikipedia/commons/7/74/CABINETOFDRCALIGARI-poster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+    "key": "movie:776",
+    "id": 776,
+    "type": "movie",
+    "title": "The Rules of the Game",
+    "imdbId": "tt0031885",
+    "wikidataId": "Q748599",
+    "originalTitle": "La Règle du jeu",
+    "originalLanguage": "fr",
+    "aliases": [
+      "Rules of the Game",
+      "La Regle du jeu"
+    ],
+    "date": "1939-07-07",
+    "year": 1939,
+    "runtime": 110,
+    "overview": "1939 film by Jean Renoir",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "originalLanguages": [
+      "fr"
+    ],
+    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Rules_of_the_Game_%281939%29_-_US_rerelease_poster.jpg/500px-Rules_of_the_Game_%281939%29_-_US_rerelease_poster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "key": "movie:4808",
+    "id": 4808,
+    "type": "movie",
+    "title": "Charade",
+    "imdbId": "tt0056923",
+    "wikidataId": "Q496266",
+    "originalTitle": "Charade",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "1963-12-05",
+    "year": 1963,
+    "runtime": 113,
+    "overview": "1963 film directed by Stanley Donen",
+    "genres": [
+      "Comedy",
+      "Romance",
+      "Crime",
+      "Thriller",
+      "Mystery"
+    ],
+    "originalLanguages": [
+      "en"
+    ],
+    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Charade_%281963_poster%29.jpg/500px-Charade_%281963_poster%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "key": "movie:10098",
+    "id": 10098,
+    "type": "movie",
+    "title": "The Kid",
+    "imdbId": "tt0012349",
+    "wikidataId": "Q374172",
+    "originalTitle": "The Kid",
+    "originalLanguage": "en",
+    "aliases": [
+      "Kid",
+      "Het jochie"
+    ],
+    "date": "1921-01-16",
+    "year": 1921,
+    "runtime": 68,
+    "overview": "1921 film directed by Charlie Chaplin",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en"
+    ],
+    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/The_Kid_%281921%29_poster.jpg/500px-The_Kid_%281921%29_poster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "key": "movie:2756",
+    "id": 2756,
+    "type": "movie",
+    "title": "The Abyss",
+    "imdbId": "tt0096754",
+    "wikidataId": "Q336517",
+    "originalTitle": "The Abyss",
+    "originalLanguage": "en",
+    "aliases": [
+      "Abyss"
+    ],
+    "date": "1989-08-09",
+    "year": 1989,
+    "runtime": 139,
+    "overview": "1989 film by James Cameron",
+    "genres": [
+      "Sci-Fi",
+      "Adventure",
+      "Drama",
+      "Mystery"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:1637",
+    "id": 1637,
+    "type": "movie",
+    "title": "Speed",
+    "imdbId": "tt0111257",
+    "wikidataId": "Q108006",
+    "originalTitle": "Speed",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "1994-06-10",
+    "year": 1994,
+    "runtime": 116,
+    "overview": "1994 film directed by Jan de Bont",
+    "genres": [
+      "Action",
+      "Thriller",
+      "Adventure",
+      "Crime"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:563",
+    "id": 563,
+    "type": "movie",
+    "title": "Starship Troopers",
+    "imdbId": "tt0120201",
+    "wikidataId": "Q478626",
+    "originalTitle": "Starship Troopers",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "1997-11-04",
+    "year": 1997,
+    "runtime": 129,
+    "overview": "1997 film directed by Paul Verhoeven",
+    "genres": [
+      "Action",
+      "Thriller",
+      "Sci-Fi"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:5548",
+    "id": 5548,
+    "type": "movie",
+    "title": "RoboCop",
+    "imdbId": "tt0093870",
+    "wikidataId": "Q372514",
+    "originalTitle": "RoboCop",
+    "originalLanguage": "en",
+    "aliases": [
+      "1987 Robocop"
+    ],
+    "date": "1987-07-17",
+    "year": 1987,
+    "runtime": 102,
+    "overview": "1987 film directed by Paul Verhoeven",
+    "genres": [
+      "Action",
+      "Sci-Fi",
+      "Thriller"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:1089",
+    "id": 1089,
+    "type": "movie",
+    "title": "Point Break",
+    "imdbId": "tt0102685",
+    "wikidataId": "Q1146552",
+    "originalTitle": "Point Break",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "1991-01-01",
+    "year": 1991,
+    "runtime": 122,
+    "overview": "1991 film by Kathryn Bigelow",
+    "genres": [
+      "Crime",
+      "Thriller",
+      "Action"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:954",
+    "id": 954,
+    "type": "movie",
+    "title": "Mission: Impossible",
+    "imdbId": "tt0117060",
+    "wikidataId": "Q1741232",
+    "originalTitle": "Mission: Impossible",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "1996-05-22",
+    "year": 1996,
+    "runtime": 110,
+    "overview": "1996 film directed by Brian De Palma",
+    "genres": [
+      "Crime",
+      "Action",
+      "Thriller"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:5503",
+    "id": 5503,
+    "type": "movie",
+    "title": "The Fugitive",
+    "imdbId": "tt0106977",
+    "wikidataId": "Q156309",
+    "originalTitle": "The Fugitive",
+    "originalLanguage": "en",
+    "aliases": [
+      "Fugitive"
+    ],
+    "date": "1993-08-06",
+    "year": 1993,
+    "runtime": 130,
+    "overview": "1993 film directed by Andrew Davis",
+    "genres": [
+      "Crime",
+      "Action",
+      "Thriller"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:14048",
+    "id": 14048,
+    "type": "movie",
+    "title": "Man on Wire",
+    "imdbId": "tt1155592",
+    "wikidataId": "Q1417721",
+    "originalTitle": "Man on Wire",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2008-01-22",
+    "year": 2008,
+    "runtime": 90,
+    "overview": "2008 documentary film directed by James Marsh",
+    "genres": [
+      "Documentary"
+    ],
+    "originalLanguages": [
+      "en",
+      "fr"
+    ]
+  },
+  {
+    "key": "movie:84334",
+    "id": 84334,
+    "type": "movie",
+    "title": "Searching for Sugar Man",
+    "imdbId": "tt2125608",
+    "wikidataId": "Q287708",
+    "originalTitle": "Searching for Sugar Man",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2012-01-19",
+    "year": 2012,
+    "runtime": 86,
+    "overview": "2012 film by Malik Bendjelloul",
+    "genres": [
+      "Documentary",
+      "Music"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:137113",
+    "id": 137113,
+    "type": "movie",
+    "title": "Edge of Tomorrow",
+    "imdbId": "tt1631867",
+    "wikidataId": "Q1187607",
+    "originalTitle": "Edge of Tomorrow",
+    "originalLanguage": "en",
+    "aliases": [
+      "All You Need Is Kill",
+      "Live. Die. Repeat.",
+      "Live Die Repeat: Edge of Tomorrow"
+    ],
+    "date": "2014-05-29",
+    "year": 2014,
+    "runtime": 113,
+    "overview": "2014 film directed by Doug Liman",
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:359724",
+    "id": 359724,
+    "type": "movie",
+    "title": "Ford v Ferrari",
+    "imdbId": "tt1950186",
+    "wikidataId": "Q55081822",
+    "originalTitle": "Ford v. Ferrari",
+    "originalLanguage": "en",
+    "aliases": [
+      "Le Mans '66",
+      "Ford vs Ferrari",
+      "Ford versus Ferrari",
+      "Le Mans 66",
+      "Le Mans 1966"
+    ],
+    "date": "2019-06-28",
+    "year": 2019,
+    "runtime": 152,
+    "overview": "2019 film by James Mangold",
+    "genres": [
+      "Drama",
+      "Action"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:515042",
+    "id": 515042,
+    "type": "movie",
+    "title": "Free Solo",
+    "imdbId": "tt7775622",
+    "wikidataId": "Q58814632",
+    "originalTitle": "Free Solo",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2018-08-31",
+    "year": 2018,
+    "runtime": 96,
+    "overview": "2018 film by Jimmy Chin and Elizabeth Chai Vasarhelyi",
+    "genres": [
+      "Documentary"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:123678",
+    "id": 123678,
+    "type": "movie",
+    "title": "The Act of Killing",
+    "imdbId": "tt2375605",
+    "wikidataId": "Q7712287",
+    "originalTitle": "The Act of Killing",
+    "aliases": [
+      "Act of Killing"
+    ],
+    "date": "2012-08-31",
+    "year": 2012,
+    "runtime": 159,
+    "overview": "2012 film directed by Joshua Oppenheimer",
+    "genres": [
+      "Documentary"
+    ],
+    "originalLanguages": []
+  },
+  {
+    "key": "movie:1061474",
+    "id": 1061474,
+    "type": "movie",
+    "title": "Superman",
+    "imdbId": "tt5950044",
+    "wikidataId": "Q116547790",
+    "originalTitle": "Superman",
+    "originalLanguage": "en",
+    "aliases": [
+      "Superman: Legacy"
+    ],
+    "date": "2025-07-09",
+    "year": 2025,
+    "runtime": 129,
+    "overview": "2025 film directed by James Gunn",
+    "genres": [
+      "Action"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:575265",
+    "id": 575265,
+    "type": "movie",
+    "title": "Mission: Impossible – The Final Reckoning",
+    "imdbId": "tt9603208",
+    "wikidataId": "Q61876374",
+    "originalTitle": "Mission: Impossible – The Final Reckoning",
+    "originalLanguage": "en",
+    "aliases": [
+      "Mission: Impossible 8",
+      "Mission: Impossible — The Final Reckoning",
+      "Mission: Impossible - The Final Reckoning"
+    ],
+    "date": "2025-05-06",
+    "year": 2025,
+    "runtime": 169,
+    "overview": "2025 film directed by Christopher McQuarrie",
+    "genres": [
+      "Action"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:426063",
+    "id": 426063,
+    "type": "movie",
+    "title": "Nosferatu",
+    "imdbId": "tt5040012",
+    "wikidataId": "Q116361132",
+    "originalTitle": "Nosferatu",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2024-12-02",
+    "year": 2024,
+    "runtime": 143,
+    "overview": "2024 film directed by Robert Eggers",
+    "genres": [
+      "Horror"
+    ],
+    "originalLanguages": [
+      "en",
+      "ru"
+    ]
+  },
+  {
+    "key": "movie:803796",
+    "id": 803796,
+    "type": "movie",
+    "title": "KPop Demon Hunters",
+    "imdbId": "tt14205554",
+    "wikidataId": "Q130268157",
+    "originalTitle": "KPop Demon Hunters",
+    "originalLanguage": "en",
+    "aliases": [
+      "K-Pop Demon Hunters",
+      "KPDH",
+      "KDH",
+      "케이팝 데몬 헌터스"
+    ],
+    "date": "2025-06-20",
+    "year": 2025,
+    "runtime": 95,
+    "overview": "2025 animated film directed by Maggie Kang and Chris Appelhans",
+    "genres": [
+      "Animation"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:687163",
+    "id": 687163,
+    "type": "movie",
+    "title": "Project Hail Mary",
+    "imdbId": "tt12042730",
+    "wikidataId": "Q107105860",
+    "originalTitle": "Project Hail Mary",
+    "originalLanguage": "en",
+    "aliases": [
+      "Project Hail Mary (Movie)"
+    ],
+    "date": "2026-03-18",
+    "year": 2026,
+    "runtime": 156,
+    "overview": "2026 film directed by Phil Lord and Christopher Miller",
+    "genres": [
+      "Sci-Fi"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:929590",
+    "id": 929590,
+    "type": "movie",
+    "title": "Civil War",
+    "imdbId": "tt17279496",
+    "wikidataId": "Q111538862",
+    "originalTitle": "Civil War",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2024-03-14",
+    "year": 2024,
+    "runtime": 109,
+    "overview": "2024 film directed by Alex Garland",
+    "genres": [
+      "Thriller"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:937287",
+    "id": 937287,
+    "type": "movie",
+    "title": "Challengers",
+    "imdbId": "tt16426418",
+    "wikidataId": "Q111458251",
+    "originalTitle": "Challengers",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2024-04-18",
+    "year": 2024,
+    "runtime": 131,
+    "overview": "2024 film by Luca Guadagnino",
+    "genres": [
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:974576",
+    "id": 974576,
+    "type": "movie",
+    "title": "Conclave",
+    "imdbId": "tt20215234",
+    "wikidataId": "Q116701124",
+    "originalTitle": "Conclave",
+    "originalLanguage": "en",
+    "aliases": [
+      "Conclaaf"
+    ],
+    "date": "2024-01-23",
+    "year": 2024,
+    "runtime": 121,
+    "overview": "2024 film by Edward Berger",
+    "genres": [
+      "Thriller"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:1022789",
+    "id": 1022789,
+    "type": "movie",
+    "title": "Inside Out 2",
+    "imdbId": "tt22022452",
+    "wikidataId": "Q113877606",
+    "originalTitle": "Inside Out 2",
+    "originalLanguage": "en",
+    "aliases": [
+      "IO2"
+    ],
+    "date": "2024-06-13",
+    "year": 2024,
+    "runtime": 96,
+    "overview": "2024 animated film directed by Kelsey Mann",
+    "genres": [
+      "Animation"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:549509",
+    "id": 549509,
+    "type": "movie",
+    "title": "The Brutalist",
+    "imdbId": "tt8999762",
+    "wikidataId": "Q101112656",
+    "originalTitle": "The Brutalist",
+    "originalLanguage": "en",
+    "aliases": [
+      "Brutalist"
+    ],
+    "date": "2024-09-01",
+    "year": 2024,
+    "runtime": 215,
+    "overview": "2024 film directed by Brady Corbet",
+    "genres": [
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:1078605",
+    "id": 1078605,
+    "type": "movie",
+    "title": "Weapons",
+    "imdbId": "tt26581740",
+    "wikidataId": "Q126487478",
+    "originalTitle": "Weapons",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2025-01-09",
+    "year": 2025,
+    "runtime": 128,
+    "overview": "2025 film directed by Zach Cregger",
+    "genres": [
+      "Horror"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:1054867",
+    "id": 1054867,
+    "type": "movie",
+    "title": "One Battle After Another",
+    "imdbId": "tt30144839",
+    "wikidataId": "Q117085614",
+    "originalTitle": "One Battle After Another",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2025-09-08",
+    "year": 2025,
+    "overview": "2025 film directed by Paul Thomas Anderson",
+    "genres": [
+      "Action"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:1062722",
+    "id": 1062722,
+    "type": "movie",
+    "title": "Frankenstein",
+    "imdbId": "tt1312221",
+    "wikidataId": "Q124393045",
+    "originalTitle": "Frankenstein",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2025-08-30",
+    "year": 2025,
+    "runtime": 149,
+    "overview": "2025 film directed by Guillermo del Toro",
+    "genres": [
+      "Horror"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:1226863",
+    "id": 1226863,
+    "type": "movie",
+    "title": "The Super Mario Galaxy Movie",
+    "imdbId": "tt28650488",
+    "wikidataId": "Q124806421",
+    "originalTitle": "The Super Mario Galaxy Movie",
+    "originalLanguage": "en",
+    "aliases": [
+      "The Super Mario Bros. Movie 2",
+      "The Super Mario Bros. Movie sequel",
+      "Super Mario Galaxy Movie"
+    ],
+    "date": "2026-04-01",
+    "year": 2026,
+    "runtime": 98,
+    "overview": "2026 animated film directed by Aaron Horvath and Michael Jelenic",
+    "genres": [
+      "Animation"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:1159831",
+    "id": 1159831,
+    "type": "movie",
+    "title": "The Bride!",
+    "imdbId": "tt30851137",
+    "wikidataId": "Q124735657",
+    "originalTitle": "The Bride",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2026-02-26",
+    "year": 2026,
+    "runtime": 126,
+    "overview": "2026 American film directed by Maggie Gyllenhaal",
+    "genres": [
+      "Horror"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:1155828",
+    "id": 1155828,
+    "type": "movie",
+    "title": "Sing Sing",
+    "imdbId": "tt28479262",
+    "wikidataId": "Q122335323",
+    "originalTitle": "Sing Sing",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2023-09-10",
+    "year": 2023,
+    "runtime": 105,
+    "overview": "2023 film directed by Greg Kwedar",
+    "genres": [
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:1184918",
+    "id": 1184918,
+    "type": "movie",
+    "title": "The Wild Robot",
+    "imdbId": "tt29623480",
+    "wikidataId": "Q124378349",
+    "originalTitle": "The Wild Robot",
+    "originalLanguage": "en",
+    "aliases": [
+      "De wilde robot"
+    ],
+    "date": "2024-09-26",
+    "year": 2024,
+    "runtime": 102,
+    "overview": "2024 animated film directed by Chris Sanders",
+    "genres": [
+      "Animation"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:1100988",
+    "id": 1100988,
+    "type": "movie",
+    "title": "28 Years Later",
+    "imdbId": "tt10548174",
+    "wikidataId": "Q125392328",
+    "originalTitle": "28 Years Later",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2025-06-20",
+    "year": 2025,
+    "runtime": 115,
+    "overview": "2025 film directed by Danny Boyle",
+    "genres": [
+      "Horror"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:1233413",
+    "id": 1233413,
+    "type": "movie",
+    "title": "Sinners",
+    "imdbId": "tt31193180",
+    "wikidataId": "Q125473145",
+    "originalTitle": "Sinners",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2025-04-16",
+    "year": 2025,
+    "runtime": 137,
+    "overview": "2025 film directed by Ryan Coogler",
+    "genres": [
+      "Horror"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:1241983",
+    "id": 1241983,
+    "type": "movie",
+    "title": "Train Dreams",
+    "imdbId": "tt29768334",
+    "wikidataId": "Q126086662",
+    "originalTitle": "Train Dreams",
+    "originalLanguage": "en",
+    "aliases": [],
+    "date": "2025-01-26",
+    "year": 2025,
+    "runtime": 102,
+    "overview": "2025 film directed by Clint Bentley",
+    "genres": [
+      "Drama"
+    ],
+    "originalLanguages": [
+      "en"
+    ]
+  },
+  {
+    "key": "movie:823219",
+    "id": 823219,
+    "type": "movie",
+    "title": "Flow",
+    "imdbId": "tt4772188",
+    "wikidataId": "Q125622088",
+    "originalTitle": "Straume",
+    "aliases": [],
+    "date": "2024-05-22",
+    "year": 2024,
+    "runtime": 80,
+    "overview": "2024 film by Gints Zilbalodis",
+    "genres": [
+      "Animation"
+    ],
+    "originalLanguages": []
+  },
+  {
+    "key": "movie:1220564",
+    "id": 1220564,
+    "type": "movie",
+    "title": "The Secret Agent",
+    "imdbId": "tt27847051",
+    "wikidataId": "Q132531438",
+    "originalTitle": "O Agente Secreto",
+    "originalLanguage": "pt",
+    "aliases": [],
+    "date": "2025-05-18",
+    "year": 2025,
+    "runtime": 160,
+    "overview": "2025 film directed by Kleber Mendonça Filho",
+    "genres": [
+      "Thriller"
+    ],
+    "originalLanguages": [
+      "pt",
+      "de"
     ]
   }
 ]

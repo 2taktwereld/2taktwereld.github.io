@@ -23,7 +23,7 @@ export function LegalModal({section:initialSection,close}:{section:LegalSection;
         <p>TIM MOVIES is an independent personal project. It is not affiliated with, sponsored by, or endorsed by IMDb, TMDB, JustWatch, VidNest, or Emboser. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
         <p>Film and television names, metadata, ratings, artwork, trailers, and availability may be incomplete, inaccurate, region-dependent, or changed by their sources. Check the original provider for current information.</p>
         <p>TIM MOVIES does not claim ownership of or a license to third-party movies, television programs, artwork, or video streams. Where an external playback provider is enabled, playback is delivered by that provider, not hosted by TIM MOVIES.</p>
-        <p>External hosting does not remove or transfer any legal responsibility that may apply to the operator, provider, or user. The streaming integrations are currently disabled because their distribution rights and terms have not been independently verified.</p>
+        <p>External playback through VidNest or Emboser is unavailable on GitHub Pages. It requires a local server with the provider explicitly enabled after verification of distribution rights and applicable terms. Local media and official trailers remain available where supported.</p>
         <p>This notice is informational and is not legal advice.</p>
       </article>}
       {section==='privacy'&&<article className="legal-content">

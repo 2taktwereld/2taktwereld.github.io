@@ -8,12 +8,12 @@ import { imageUrl, percent, runtime } from './lib';
 export function IconButton({label,className='',children,...props}:ButtonHTMLAttributes<HTMLButtonElement> & {label:string}) {
   return <button type="button" className={'icon-button '+className} title={label} aria-label={label} {...props}>{children}</button>;
 }
-export function Art({path,size='w780',alt='',className='',eager=false,person=false}:{path?:string|null;size?:string;alt?:string;className?:string;eager?:boolean;person?:boolean}) {
+export function Art({path,size='w780',alt='',className='',eager=false,person=false,fallback}:{path?:string|null;size?:string;alt?:string;className?:string;eager?:boolean;person?:boolean;fallback?:ReactNode}) {
   const [failed,setFailed]=useState(false);
   useEffect(()=>setFailed(false),[path]);
   return <div className={'art '+className}>{path&&!failed
     ? <img src={imageUrl(path,size)} alt={alt} loading={eager?'eager':'lazy'} decoding="async" onError={()=>setFailed(true)}/>
-    : person?<UserRound aria-hidden="true"/>:<Film aria-hidden="true"/>}</div>;
+    : fallback??(person?<UserRound aria-hidden="true"/>:<Film aria-hidden="true"/>)}</div>;
 }
 export function Rating({value,votes}:{value?:number|null;votes?:number|null}) {
   if(!value) return null;
@@ -26,17 +26,19 @@ export function Facts({media,genre=true}:{media:Media;genre?:boolean}) {
 export function Brand({onClick}:{onClick:()=>void}) {
   return <button type="button" className="brand" onClick={onClick} aria-label="2taktwereld Store home"><span className="brand-mark" aria-hidden="true"><img src="/2takt.svg" alt=""/></span><span>2taktwereld Store</span></button>;
 }
-export function Card({media,actions,poster=false,rank,eager=false}:{media:Media;actions:Actions;poster?:boolean;rank?:number;eager?:boolean}) {
+export function Card({media,actions,poster=false,rank,eager=false,resume=false}:{media:Media;actions:Actions;poster?:boolean;rank?:number;eager?:boolean;resume?:boolean}) {
   const entry=actions.lookup(media);
+  const t=useLocale();
   const saved=entry?.watchLater===true;
   const progress=entry?.status==='watching'?percent(entry):0;
   return <article className={'movie-card '+(poster?'poster-card ':'')+(rank?'ranked-card':'')}>
     <div className="card-visual">
       {rank&&<span className="rank-number" aria-hidden="true">{rank}</span>}
-      <button className="card-open" aria-label={'More info about '+media.title} onClick={()=>actions.open(media)}>
-        <Art path={poster?media.poster||media.backdrop:media.backdrop||media.poster} size={poster?'w342':'w500'} eager={eager}/>
+      <button className="card-open" aria-label={(resume?t('Resume playback')+' · ':'More info about ')+media.title} onClick={()=>resume?actions.watch(media):actions.open(media)}>
+        <Art path={poster?media.poster||media.backdrop:media.backdrop||media.poster} size={poster?'w342':'w500'} eager={eager} fallback={<div className="card-art-fallback" aria-hidden="true"><Film size={16}/><strong>{media.title}</strong><span>{[media.year,media.genres[0]].filter(Boolean).join(' · ')}</span></div>}/>
       </button>
       <div className="card-shade" aria-hidden="true"/>
+      {resume&&<span className="resume-mark" aria-hidden="true"><Play size={16} fill="currentColor"/></span>}
       {progress>0&&<div className="card-progress" aria-label={progress+'% watched'}><span style={{width:progress+'%'}}/></div>}
       <div className="card-hover">
         <div className="card-actions">
@@ -80,7 +82,7 @@ export function Shelf({shelf,actions,seeAll,first=false,empty}:{shelf:ShelfData;
       <div className="shelf-tools">{seeAll&&shelf.items.length>0&&<button className="see-all" onClick={seeAll}>{t('View all')} <ChevronRight size={15}/></button>}
         {(edges.left||edges.right)&&<div className="shelf-scroll-buttons"><IconButton label={'Scroll '+shelf.title+' left'} disabled={!edges.left} onClick={()=>scroll(-1)}><ChevronLeft size={19}/></IconButton><IconButton label={'Scroll '+shelf.title+' right'} disabled={!edges.right} onClick={()=>scroll(1)}><ChevronRight size={19}/></IconButton></div>}</div>
     </div>
-    {shelf.items.length?<div className="rail" ref={ref} onScroll={measure}>{shelf.items.map((media,index)=><Card key={media.key} media={media} actions={actions} rank={shelf.ranked?index+1:undefined} eager={first&&index<5}/>)}</div>
+    {shelf.items.length?<div className="rail" ref={ref} onScroll={measure}>{shelf.items.map((media,index)=><Card key={media.key} media={media} actions={actions} resume={shelf.id==='continue'} rank={shelf.ranked?index+1:undefined} eager={first&&index<5}/>)}</div>
     :<div className="empty-inline"><Clapperboard size={21}/>{empty?t(empty):null}</div>}
   </section>;
 }

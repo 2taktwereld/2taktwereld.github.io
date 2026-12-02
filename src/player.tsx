@@ -162,7 +162,7 @@ function Emboser({id,title,episode}:{id:number;title:string;episode?:EpisodeKey}
     referrerPolicy="no-referrer" allowFullScreen/>;
 }
 
-export function WatchModal({media,entry,profile,playbackProviders,runtime,onProgress,close}:{media:Media;entry?:Entry;profile:Profile;playbackProviders:{vidnest:boolean;emboser:boolean};runtime?:'local'|'static';onProgress:(value:Patch)=>void;close:()=>void}) {
+export function WatchModal({media,entry,profile,playbackProviders,onProgress,close}:{media:Media;entry?:Entry;profile:Profile;playbackProviders:{vidnest:boolean;emboser:boolean};onProgress:(value:Patch)=>void;close:()=>void}) {
   const t=useLocale();
   const [local,setLocal]=useState<LocalMedia|null>(null);
   const [subtitleLanguage,setSubtitleLanguage]=useState(profile.subtitleLanguage==='auto'?'und':profile.subtitleLanguage);
@@ -275,9 +275,7 @@ export function WatchModal({media,entry,profile,playbackProviders,runtime,onProg
             })()}
           </div>}
           {canAdvance&&saved?.finished&&<button type="button" className="button secondary" onClick={advanceEpisode}>{t('Next episode')}</button>}
-          {runtime==='static'&&<p className="notice" role="status">{t('VidNest and Emboser are available through the configured local TIM MOVIES server.')}</p>}
-          {runtime==='local'&&!externalEnabled&&<p className="notice" role="status">{t('External players are disabled in this server configuration.')}</p>}
-          {runtime==='local'&&externalEnabled&&!catalogLoading&&!tmdbId&&<p className="notice" role="status">{t('This title has no verified TMDB ID for external playback.')}</p>}
+          {externalEnabled&&!catalogLoading&&!tmdbId&&<p className="notice" role="status">{t('This title has no verified TMDB ID for external playback.')}</p>}
           {series&&episodeData.error&&<p className="notice">{episodeData.error} <button type="button" className="text-button" onClick={()=>setSeasonRevision(x=>x+1)}>Try again</button></p>}
           {embed?<div className="watch-fallback embed-player">
             <p className="muted small">External playback from {embed.provider==='vidnest'

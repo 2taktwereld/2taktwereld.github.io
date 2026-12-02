@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import { Bookmark, ChevronDown, Clapperboard, Film, LockKeyhole, Menu, Search, UserRound } from 'lucide-react';
+import { Bookmark, ChevronDown, Clapperboard, Film, LockKeyhole, Menu, Search, Shuffle, Tv, UserRound } from 'lucide-react';
 import {MotionConfig} from 'framer-motion';
 import type {Actions,Availability,Entry,HomeData,Media,Patch,Personal,Person,Profile} from './types';
 import {api, defaultProfile, distinct, patch, useAccessLock, useResource} from './lib';
@@ -17,7 +17,7 @@ import type {StaticAccess} from './static-lock';
 import './styles.css';
 
 type Screen = {kind:'title'|'watch';media:Media}|{kind:'person';person:Person}|{kind:'settings'}|{kind:'legal';section:LegalSection};
-const filters=['q','type','genre','sort','shelf','year','rating','runtime','originalLanguage'] as const;
+const filters=['q','type','genre','sort','shelf','year','decade','rating','runtime','originalLanguage'] as const;
 const pages = [['home','Home'],['movies','Movies'],['tv','TV Shows'],['new','New & Popular']] as const;
 const defaultGenres=['Action','Adventure','Animation','Comedy','Crime','Documentary','Drama','Family','Fantasy','History','Horror','Music','Mystery','Romance','Sci-Fi','Thriller','War','Western'];
 const initialPersonal:Personal={profile:defaultProfile,library:[]};
@@ -105,6 +105,10 @@ function App({websiteLanguage,changeLanguage,staticAccess}:{staticAccess?:Static
   const toBrowse=(options:Record<string,string>)=>go('browse?'+new URLSearchParams(options));
   const watching=personal.library.filter(item=>item.status==='watching').sort((a,b)=>(b.lastWatched||0)-(a.lastWatched||0)).map(x=>x.media);
   const watchLater=personal.library.filter(item=>item.watchLater).sort((a,b)=>b.updatedAt-a.updatedAt).map(x=>x.media);
+  const discoverable=distinct(home.data?.shelves.flatMap(shelf=>shelf.items)||[]).filter(media=>{
+    const entry=actions.lookup(media);
+    return !entry?.lastWatched&&entry?.status!=='watching'&&entry?.status!=='finished'&&entry?.liked!==-1;
+  });
   const selectShelf=(id:string)=>{
     if(id.startsWith('language-'))toBrowse({originalLanguage:id.slice(9),...(id==='language-ja'?{genre:'Animation',type:'movie'}:{})});
     else if(id==='tv')go('tv');
@@ -114,7 +118,7 @@ function App({websiteLanguage,changeLanguage,staticAccess}:{staticAccess?:Static
     } else if(id==='picks'||id==='because')toBrowse({shelf:id});
     else toBrowse({type:'movie',shelf:id,...(id==='rated'?{sort:'rating'}:id==='recent'?{sort:'newest'}:{})});
   };
-  const browseTitle=token==='movies'?'Movies':token==='tv'?'TV Shows':token==='new'?'New & Popular':args.get('genre')||({popular:'Popular Movies',trending:'Trending Now',top10:'Top 10 Movies',recent:'Recently Released',upcoming:'Upcoming Movies',rated:'Highest Rated on IMDb',picks:'Top Picks for You',because:'Because You Watched'} as Record<string,string>)[args.get('shelf')||'']||'Search & Discover';
+  const browseTitle=token==='movies'||args.has('decade')?'Movies':token==='tv'?'TV Shows':token==='new'?'New & Popular':args.get('genre')||({popular:'Popular Movies',trending:'Trending Now',top10:'Top 10 Movies',recent:'Recently Released',upcoming:'Upcoming Movies',rated:'Highest Rated on IMDb',picks:'Top Picks for You',because:'Because You Watched'} as Record<string,string>)[args.get('shelf')||'']||'Search & Discover';
   const initialFilters=Object.fromEntries(filters.flatMap(key=>args.has(key)?[[key,args.get(key)]]:[]));
   const watchMedia=active?.kind==='watch'?active.media:null;
   return <>
@@ -142,6 +146,16 @@ function App({websiteLanguage,changeLanguage,staticAccess}:{staticAccess?:Static
       {token==='home'&&<main className="home">
         {home.data?<><Hero data={home.data} actions={actions} name={personal.profile.name}/>
           <div className="home-shelves">
+            <nav className="discovery-strip" aria-label={t('Quick discovery')}>
+              <div className="discovery-links">
+                <button className="discovery-link" onClick={()=>go('movies')}><Film size={16}/>{t('Movies')}</button>
+                <button className="discovery-link" onClick={()=>go('tv')}><Tv size={16}/>{t('TV Shows')}</button>
+                <button className="discovery-link" onClick={()=>toBrowse({type:'movie',decade:'1990'})}>1990s</button>
+                <button className="discovery-link" onClick={()=>toBrowse({type:'movie',decade:'2000'})}>2000s</button>
+                <button className="discovery-link" onClick={()=>toBrowse({type:'movie',decade:'2010'})}>2010s</button>
+              </div>
+              {discoverable.length>0&&<button className="discovery-link surprise-link" onClick={()=>actions.open(discoverable[Math.floor(Math.random()*discoverable.length)])}><Shuffle size={17}/>{t('Surprise Me')}</button>}
+            </nav>
             <Shelf shelf={{id:'continue',title:'Continue Watching',items:watching}} actions={actions}
               seeAll={()=>go('list?tab=watching')} empty="Start watching to pick up where you left off." first/>
             <Shelf shelf={{id:'my-list',title:'My List',items:watchLater}} actions={actions} seeAll={()=>go('list')}
@@ -162,7 +176,7 @@ function App({websiteLanguage,changeLanguage,staticAccess}:{staticAccess?:Static
     </footer>
     {active?.kind==='title'&&<MovieDetails key={'detail-'+active.media.key} media={active.media} profile={personal.profile} actions={actions} openPerson={openPerson} close={close}/>}
     {active?.kind==='person'&&<ActorPage key={'person-'+active.person.key} person={active.person} actions={actions} close={close}/>}
-    {watchMedia&&<WatchModal key={'watch-'+watchMedia.key} media={watchMedia} entry={actions.lookup(watchMedia)} profile={personal.profile} playbackProviders={availability.playbackProviders} runtime={status?.runtime} onProgress={value=>change(watchMedia,value)} close={close}/>}
+    {watchMedia&&<WatchModal key={'watch-'+watchMedia.key} media={watchMedia} entry={actions.lookup(watchMedia)} profile={personal.profile} playbackProviders={availability.playbackProviders} onProgress={value=>change(watchMedia,value)} close={close}/>}
     {active?.kind==='settings'&&<Settings data={personal} status={availability} close={close} save={applyProfile} restore={restore} history={()=>go('list?tab=history')}/>}
     {active?.kind==='legal'&&<LegalModal section={active.section} close={close}/>}
     <div className="toast-area" aria-live="polite">{savingMessage?<div className="toast"><Clapperboard size={18}/>{savingMessage}<button className="text-button" onClick={()=>setSavingMessage('')}>Dismiss</button></div>:announce?<div className="toast"><Bookmark size={18}/>{announce}</div>:null}</div>
