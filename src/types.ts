@@ -28,6 +28,7 @@ export type Patch = Partial<Omit<Entry,'media'|'watched'|'lastWatched'|'updatedA
 export type Actions = {
   open:(m:Media)=>void; watch:(m:Media)=>void; change:(m:Media,p:Patch)=>void;
   lookup:(m:Media)=>Entry|undefined;
+  artworkEnabled?:boolean;
 };
 export type SearchData = {items:Media[];people:Person[];next:boolean;live:boolean};
 export type Availability = {runtime?:'local'|'static';accessLock?:boolean;tmdb:boolean;imdb:boolean;genres:string[];sources?:Record<string,string|null>;playbackProviders:{vidnest:boolean;emboser:boolean}};

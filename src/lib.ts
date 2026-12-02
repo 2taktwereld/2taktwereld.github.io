@@ -16,7 +16,8 @@ export const defaultProfile:Profile={name:'Guest',avatar:'',genres:[],actors:[],
 const tmdbKeyStorage='tim-movies-tmdb-api-key';
 export const getTmdbApiKey=()=>window.localStorage.getItem(tmdbKeyStorage)||'';
 export const saveTmdbApiKey=(value:string)=>value.trim()?window.localStorage.setItem(tmdbKeyStorage,value.trim()):window.localStorage.removeItem(tmdbKeyStorage);
-const usesTmdbApi= (path:string)=>path.startsWith('/status')||path==='/home'||path.startsWith('/search?')||path.startsWith('/title/')||path.startsWith('/person/')||path.startsWith('/tv/');
+export const playerName=(player?:Entry['provider'])=>player==='vidnest'?'VidNest':player==='emboser'?'Emboser':player==='local'?'Local video':undefined;
+const usesTmdbApi= (path:string)=>path.startsWith('/status')||path==='/home'||path.startsWith('/search?')||path.startsWith('/title/')||path.startsWith('/artwork/')||path.startsWith('/person/')||path.startsWith('/tv/');
 
 let runtimeCheck:Promise<boolean>|undefined;
 let lockDeadline=0;

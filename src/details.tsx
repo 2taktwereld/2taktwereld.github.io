@@ -3,7 +3,7 @@ import { Bookmark, Check, ExternalLink, Film, Heart, Play, ThumbsDown, ThumbsUp,
 import type { Actions, Actor, Details, Media, Person, Profile, Status } from './types';
 import {languageName,useLocale} from './locale';
 import {verifiedTracks} from './track-inventory';
-import { imageUrl, percent, runtime, statusLabels, useResource } from './lib';
+import { percent, runtime, statusLabels, useResource } from './lib';
 import { Art, Card, Empty, Facts, IconButton, Loading, Overlay, PersonCard, Shelf } from './ui';
 import { Providers, Trailer } from './player';
 
@@ -19,8 +19,9 @@ export function MovieDetails({media,actions,profile,openPerson,close}:{media:Med
   const [draft,setDraft]=useState<number|null>(null);
   const progress=draft??percent(entry);
   return <Overlay title={film.title} onClose={close} wide>
-    <div className="detail-hero" style={{backgroundImage:film.backdrop?'linear-gradient(0deg,#18181c 1%,transparent 80%),linear-gradient(90deg,#18181c 0%,#18181c90 34%,transparent 85%),url('+imageUrl(film.backdrop,'w1280')+')':undefined}}>
-      <Art className="detail-poster" path={film.poster} eager size="w342"/>
+    <div className="detail-hero">
+      <Art className="detail-backdrop" path={film.backdrop||media.backdrop} alternate={film.poster||media.poster} eager size="w1280" alternateSize="w780" landscape fallback={<span/>}/>
+      <Art className="detail-poster" path={film.poster||media.poster} alternate={film.backdrop||media.backdrop} artworkKey={actions.artworkEnabled&&film.id?film.type+':'+film.id:undefined} eager size="w342" alternateSize="w300"/>
       <div>
         <p className="eyebrow"><Film size={15}/>{film.type==='tv'?'TV SERIES':'MOVIE'}</p>
         <h2>{film.title}</h2>

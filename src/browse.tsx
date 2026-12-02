@@ -2,7 +2,7 @@ import {useEffect,useState} from 'react';
 import { Bookmark, Check, ChevronLeft, ChevronRight, Film, Info, Play, Search, SlidersHorizontal, X } from 'lucide-react';
 import {AnimatePresence,motion,useReducedMotion} from 'framer-motion';
 import type { Actions, HomeData, Media, Person, SearchData } from './types';
-import {api, distinct, imageUrl, useDebounced} from './lib';
+import {api, distinct, useDebounced} from './lib';
 import {Art, Card, Empty, Facts, IconButton, Loading, PersonCard} from './ui';
 
 export function Hero({data,actions,name}:{data:HomeData;actions:Actions;name:string}) {
@@ -18,7 +18,7 @@ export function Hero({data,actions,name}:{data:HomeData;actions:Actions;name:str
   return <section className={'hero '+(current.id===693134?'hero-dune':'')} aria-label="Featured titles">
     <AnimatePresence initial={false}>
       <motion.div key={current.key} className="hero-background" initial={{opacity:reduced?1:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:reduced?0:.48}}>
-        <img src={imageUrl(current.backdrop,'original')} alt="" fetchPriority="high"/>
+        <Art path={current.backdrop} alternate={current.poster} size="w1280" alternateSize="w780" eager landscape fallback={<span/>}/>
       </motion.div>
     </AnimatePresence>
     <div className="hero-fade"/>
@@ -109,7 +109,7 @@ export function Browse({initial,title,genres,actions,openPerson,queryFocus}:{ini
           autoComplete="off" onFocus={()=>{setFocused(true);setSuggestions(true);}} onBlur={event=>{if(!event.currentTarget.form?.contains(event.relatedTarget))setFocused(false);}}
           onKeyDown={event=>{if(event.key==='Escape'){setSuggestions(false);setFocused(false);}}} onChange={e=>update('q',e.target.value)}/>
         {activeSuggestions&&<div className="autocomplete" aria-label="Suggestions">
-          {results.items.slice(0,5).map(m=><button type="button" key={m.key} onFocus={()=>setFocused(true)} onClick={()=>{setSuggestions(false);actions.open(m);}}><Art path={m.poster||m.backdrop} size="w92"/><span>{m.title}<small>{m.year|| (m.type==='tv'?'TV show':'Movie')}</small></span></button>)}
+          {results.items.slice(0,5).map(m=><button type="button" key={m.key} onFocus={()=>setFocused(true)} onClick={()=>{setSuggestions(false);actions.open(m);}}><Art path={m.poster} alternate={m.backdrop} size="w92" alternateSize="w300"/><span>{m.title}<small>{m.year|| (m.type==='tv'?'TV show':'Movie')}</small></span></button>)}
           {results.people.slice(0,2).map(p=><button type="button" key={p.key} onFocus={()=>setFocused(true)} onClick={()=>{setSuggestions(false);openPerson(p);}}><Art path={p.photo} size="w92" person/><span>{p.name}<small>Person</small></span></button>)}
         </div>}
       </form>

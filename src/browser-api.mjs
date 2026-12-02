@@ -2,6 +2,7 @@
 import {
     home,
     details,
+    artwork,
     seasonDetails,
     person,
     search,
@@ -44,6 +45,9 @@ export async function browserApi(path,options){
                 emboser:true
             }
         };
+
+    if(p.startsWith('/artwork/'))
+        return artwork(decodeURIComponent(p.slice(9)));
 
     if(p==='/home')
         return home();

@@ -3,17 +3,48 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { Bookmark, Check, ChevronLeft, ChevronRight, Clapperboard, Film, Info, Play, Star, ThumbsDown, ThumbsUp, UserRound, X } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import type { Actions, Media, Person, ShelfData } from './types';
-import { imageUrl, percent, runtime } from './lib';
+import { api, imageUrl, percent, playerName, runtime } from './lib';
 
 export function IconButton({label,className='',children,...props}:ButtonHTMLAttributes<HTMLButtonElement> & {label:string}) {
   return <button type="button" className={'icon-button '+className} title={label} aria-label={label} {...props}>{children}</button>;
 }
-export function Art({path,size='w780',alt='',className='',eager=false,person=false,fallback}:{path?:string|null;size?:string;alt?:string;className?:string;eager?:boolean;person?:boolean;fallback?:ReactNode}) {
-  const [failed,setFailed]=useState(false);
-  useEffect(()=>setFailed(false),[path]);
-  return <div className={'art '+className}>{path&&!failed
-    ? <img src={imageUrl(path,size)} alt={alt} loading={eager?'eager':'lazy'} decoding="async" onError={()=>setFailed(true)}/>
-    : fallback??(person?<UserRound aria-hidden="true"/>:<Film aria-hidden="true"/>)}</div>;
+type TitleArt={poster?:string|null;backdrop?:string|null};
+type ArtRequest={expires:number;result:Promise<TitleArt>};
+const artworkRequests=new Map<string,ArtRequest>();
+function lookupArt(key:string){
+  const prior=artworkRequests.get(key);
+  if(prior&&prior.expires>Date.now())return prior.result;
+  const result=api<TitleArt>('/artwork/'+key).catch(()=>({}));
+  if(artworkRequests.size>=200)artworkRequests.delete(artworkRequests.keys().next().value!);
+  artworkRequests.set(key,{expires:Date.now()+5*60*1000,result});
+  return result;
+}
+
+export function Art({path,alternate,size='w780',alternateSize=size,alt='',className='',eager=false,person=false,fallback,artworkKey,landscape=false}:{
+  path?:string|null;alternate?:string|null;size?:string;alternateSize?:string;alt?:string;className?:string;eager?:boolean;
+  person?:boolean;fallback?:ReactNode;artworkKey?:string;landscape?:boolean;
+}) {
+  const host=useRef<HTMLDivElement>(null);
+  const [failed,setFailed]=useState<string[]>([]);
+  const [remote,setRemote]=useState<{key:string;art:TitleArt}>();
+  const art=remote&&remote.key===artworkKey?remote.art:undefined;
+  const primary=landscape?art?.backdrop:art?.poster;
+  const secondary=landscape?art?.poster:art?.backdrop;
+  const src=[imageUrl(path,size),imageUrl(alternate,alternateSize),imageUrl(primary,size),imageUrl(secondary,alternateSize)].find(url=>url&&!failed.includes(url));
+  useEffect(()=>{
+    if(src||!artworkKey)return;
+    let active=true;
+    const load=()=>void lookupArt(artworkKey).then(art=>{if(active)setRemote({key:artworkKey,art});});
+    if(eager||typeof IntersectionObserver==='undefined'){load();return()=>{active=false;};}
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();load();}
+    },{rootMargin:'150px'});
+    if(host.current)observer.observe(host.current);
+    return()=>{active=false;observer.disconnect();};
+  },[src,artworkKey,eager]);
+  return <div ref={host} className={'art '+className}>{src
+    ?<img key={src} src={src} alt={alt} loading={eager?'eager':'lazy'} fetchPriority={eager?'high':undefined} decoding="async" onError={()=>setFailed(previous=>[...previous,src])}/>
+    :fallback??(person?<UserRound aria-hidden="true"/>:<Film aria-hidden="true"/>)}</div>;
 }
 export function Rating({value,votes}:{value?:number|null;votes?:number|null}) {
   if(!value) return null;
@@ -31,11 +62,13 @@ export function Card({media,actions,poster=false,rank,eager=false,resume=false}:
   const t=useLocale();
   const saved=entry?.watchLater===true;
   const progress=entry?.status==='watching'?percent(entry):0;
+  const lastPlayer=resume?playerName(entry?.provider||entry?.source):undefined;
+  const artworkKey=actions.artworkEnabled&&media.id?media.type+':'+media.id:undefined;
   return <article className={'movie-card '+(poster?'poster-card ':'')+(rank?'ranked-card':'')}>
     <div className="card-visual">
       {rank&&<span className="rank-number" aria-hidden="true">{rank}</span>}
       <button className="card-open" aria-label={(resume?t('Resume playback')+' · ':'More info about ')+media.title} onClick={()=>resume?actions.watch(media):actions.open(media)}>
-        <Art path={poster?media.poster||media.backdrop:media.backdrop||media.poster} size={poster?'w342':'w500'} eager={eager} fallback={<div className="card-art-fallback" aria-hidden="true"><Film size={16}/><strong>{media.title}</strong><span>{[media.year,media.genres[0]].filter(Boolean).join(' · ')}</span></div>}/>
+        <Art path={poster?media.poster:media.backdrop} alternate={poster?media.backdrop:media.poster} size={poster?'w342':'w780'} alternateSize={poster?'w300':'w342'} artworkKey={artworkKey} landscape={!poster} eager={eager} fallback={<div className="card-art-fallback" aria-hidden="true"><Film size={16}/><strong>{media.title}</strong><span>{[media.year,media.genres[0]].filter(Boolean).join(' · ')}</span></div>}/>
       </button>
       <div className="card-shade" aria-hidden="true"/>
       {resume&&<span className="resume-mark" aria-hidden="true"><Play size={16} fill="currentColor"/></span>}
@@ -52,6 +85,7 @@ export function Card({media,actions,poster=false,rank,eager=false,resume=false}:
       </div>
     </div>
     <button className="card-name" onClick={()=>actions.open(media)} title={media.title}>{media.title}</button>
+    {lastPlayer&&<span className="card-player">{t(lastPlayer)}</span>}
     <div className="card-meta"><span>{entry?.status==='watching'&&entry.lastEpisode?'S'+entry.lastEpisode.season+' E'+entry.lastEpisode.episode:media.year||(media.type==='tv'?'TV show':'Movie')}</span><Rating value={media.rating}/>{!media.rating&&media.externalRating!=null&&<span>{media.externalRating.toFixed(1)} {media.ratingSource}</span>}</div>
   </article>;
 }

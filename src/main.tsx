@@ -4,10 +4,11 @@ import { Bookmark, ChevronDown, Clapperboard, Film, LockKeyhole, Menu, Search, S
 import {MotionConfig} from 'framer-motion';
 import type {Actions,Availability,Entry,HomeData,Media,Patch,Personal,Person,Profile} from './types';
 import {api, defaultProfile, distinct, patch, useAccessLock, useResource} from './lib';
-import {Brand, Empty, IconButton, Shelf} from './ui';
+import {Brand, Empty, IconButton, Loading, Overlay, Shelf} from './ui';
 import {Browse,Hero} from './browse';
 import {ActorPage,MovieDetails} from './details';
 import {Library,Settings} from './library';
+import {useProfileAutosave} from './profile-autosave';
 import {WatchModal} from './player';
 import {LegalModal,legalSections} from './legal';
 import type {LegalSection} from './legal';
@@ -97,11 +98,22 @@ function App({websiteLanguage,changeLanguage,staticAccess}:{staticAccess?:Static
   };
   const actions:Actions={
     open:media=>open({kind:'title',media}),watch:media=>open({kind:'watch',media}),
-    change,lookup:media=>idFor(media,personal.library)
+    change,lookup:media=>idFor(media,personal.library),artworkEnabled:availability.tmdb
   };
   const openPerson=(person:Person)=>open({kind:'person',person});
-  const applyProfile=(profile:Profile)=>{setPersonal(old=>({...old,profile}));setRevision(v=>v+1);};
-  const restore=(value:Personal)=>{setPersonal(value);setRevision(v=>v+1);};
+  const refreshCatalog=()=>setRevision(value=>value+1);
+  const autosave=useProfileAutosave(ready,(profile,changes)=>{
+    const next={...stateRef.current,profile};
+    stateRef.current=next;
+    setPersonal(next);
+    if(['genres','actors','language','region','originalLanguages'].some(key=>key in changes))refreshCatalog();
+  });
+  const restore=(value:Personal)=>{
+    autosave.discard();
+    stateRef.current=value;
+    setPersonal(value);
+    refreshCatalog();
+  };
   const toBrowse=(options:Record<string,string>)=>go('browse?'+new URLSearchParams(options));
   const watching=personal.library.filter(item=>item.status==='watching').sort((a,b)=>(b.lastWatched||0)-(a.lastWatched||0)).map(x=>x.media);
   const watchLater=personal.library.filter(item=>item.watchLater).sort((a,b)=>b.updatedAt-a.updatedAt).map(x=>x.media);
@@ -177,7 +189,7 @@ function App({websiteLanguage,changeLanguage,staticAccess}:{staticAccess?:Static
     {active?.kind==='title'&&<MovieDetails key={'detail-'+active.media.key} media={active.media} profile={personal.profile} actions={actions} openPerson={openPerson} close={close}/>}
     {active?.kind==='person'&&<ActorPage key={'person-'+active.person.key} person={active.person} actions={actions} close={close}/>}
     {watchMedia&&<WatchModal key={'watch-'+watchMedia.key} media={watchMedia} entry={actions.lookup(watchMedia)} profile={personal.profile} playbackProviders={availability.playbackProviders} onProgress={value=>change(watchMedia,value)} close={close}/>}
-    {active?.kind==='settings'&&<Settings data={personal} status={availability} close={close} save={applyProfile} restore={restore} history={()=>go('list?tab=history')}/>}
+    {active?.kind==='settings'&&(ready?<Settings data={personal} status={availability} close={close} autosave={autosave} refreshCatalog={refreshCatalog} restore={restore} history={()=>go('list?tab=history')}/>:<Overlay title={t('Profile and settings')} onClose={close}>{savingMessage?<Empty title="Profile unavailable"><button type="button" className="button secondary" onClick={()=>setLibraryRetry(x=>x+1)}>Try Again</button></Empty>:<Loading label="Loading your profile"/>}</Overlay>)}
     {active?.kind==='legal'&&<LegalModal section={active.section} close={close}/>}
     <div className="toast-area" aria-live="polite">{savingMessage?<div className="toast"><Clapperboard size={18}/>{savingMessage}<button className="text-button" onClick={()=>setSavingMessage('')}>Dismiss</button></div>:announce?<div className="toast"><Bookmark size={18}/>{announce}</div>:null}</div>
   </>;

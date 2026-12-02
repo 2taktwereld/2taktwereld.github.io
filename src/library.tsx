@@ -1,10 +1,11 @@
-import {useEffect,useState} from 'react';
-import { Bookmark, Check, Clapperboard, Download, Heart, History, Settings2, ThumbsUp, Trash2, Upload, UserRound } from 'lucide-react';
+import {useState} from 'react';
+import { Bookmark, Check, Clapperboard, Download, Heart, History, Search, Settings2, ThumbsUp, Trash2, Upload, UserRound } from 'lucide-react';
 import type {Actions, Availability, Personal, Profile} from './types';
-import {api,clearLocalMedia,clock,getTmdbApiKey,patch,saveTmdbApiKey} from './lib';
+import {api,clearLocalMedia,clock,getTmdbApiKey,saveTmdbApiKey} from './lib';
 import {languageOptions,useLocale} from './locale';
 import {forgetTrackInventory} from './track-inventory';
 import {Card,Empty,Overlay} from './ui';
+import type {ProfileAutosave} from './profile-autosave';
 
 const filters=[
   {id:'later',label:'Watch Later',icon:Bookmark},{id:'watching',label:'Currently Watching',icon:Clapperboard},
@@ -14,24 +15,30 @@ const filters=[
 export function Library({data,actions,onBrowse,initial='later'}:{data:Personal;actions:Actions;onBrowse:()=>void;initial?:string}) {
   const t=useLocale();
   const [tab,setTab]=useState(initial);
+  const [query,setQuery]=useState('');
+  const [type,setType]=useState('');
   const selected=filters.find(x=>x.id===tab)||filters[0];
   const items=data.library.filter(x=>tab==='later'?x.watchLater:tab==='favorites'?x.favorite:tab==='history'?x.lastWatched:tab==='liked'?x.liked===1:x.status===tab);
-  items.sort((a,b)=>tab==='history'||tab==='watching'?(b.lastWatched||0)-(a.lastWatched||0):b.updatedAt-a.updatedAt);
+  const queryText=query.trim().toLocaleLowerCase();
+  const visible=items.filter(({media})=>(!type||media.type===type)&&(!queryText||[media.title,media.originalTitle].some(title=>title?.toLocaleLowerCase().includes(queryText))));
+  visible.sort((a,b)=>tab==='history'||tab==='watching'?(b.lastWatched||0)-(a.lastWatched||0):b.updatedAt-a.updatedAt);
   return <main className="page library-page">
     <div className="page-heading"><p className="eyebrow"><Bookmark size={16}/> PERSONAL LIBRARY</p><h1>{t('My List')}</h1></div>
     <div className="tabs library-tabs" aria-label="Library views">{filters.map(item=><button key={item.id} className={tab===item.id?'active':''} aria-pressed={tab===item.id} onClick={()=>setTab(item.id)}><item.icon size={16}/>{t(item.label)}</button>)}</div>
-    {items.length?<><div className="poster-grid">{items.map(entry=><div key={entry.media.key}><Card media={entry.media} actions={actions} poster/>
+    <div className="library-controls"><div className="search-form"><Search size={19} aria-hidden="true"/><input type="search" aria-label={t('Search your library')} placeholder={t('Search your library')} value={query} onChange={event=>setQuery(event.target.value)}/></div>
+      <select aria-label={t('Type')} value={type} onChange={event=>setType(event.target.value)}><option value="">{t('Movies and TV')}</option><option value="movie">{t('Movies')}</option><option value="tv">{t('TV Shows')}</option></select></div>
+    {visible.length?<><div className="poster-grid">{visible.map(entry=><div key={entry.media.key}><Card media={entry.media} actions={actions} poster resume={tab==='watching'}/>
       {tab==='history'&&entry.lastWatched&&<div className="history-label">{new Date(entry.lastWatched).toLocaleDateString()}<button className="text-button" onClick={()=>actions.change(entry.media,{clearHistory:true})}>Remove</button></div>}
       {tab==='history'&&entry.historySessions&&<details className="history-label">
         <summary>Viewing sessions</summary><ul>{Object.entries(entry.historySessions).sort(([,a],[,b])=>b.endedAt-a.endedAt).map(([id,session])=>
           <li key={id}>{new Date(session.endedAt).toLocaleString()} · {session.episode?'S'+session.episode.season+' E'+session.episode.episode+' · ':''}{clock(session.seconds)}</li>)}</ul>
       </details>}
-    </div>)}</div></>:<Empty title={selected.label+' is empty'}><p>Manage your library from any title’s details.</p><button type="button" className="button secondary" onClick={onBrowse}>Browse Titles</button></Empty>}
+    </div>)}</div></>:items.length?<Empty title={t('No matching titles')}><button type="button" className="button secondary" onClick={()=>{setType('');setQuery('');}}>{t('Clear filters')}</button></Empty>:<Empty title={selected.label+' is empty'}><p>Manage your library from any title’s details.</p><button type="button" className="button secondary" onClick={onBrowse}>Browse Titles</button></Empty>}
   </main>;
 }
-export function Settings({data,status,close,save,restore,history}:{data:Personal;status:Availability;close:()=>void;save:(profile:Profile)=>void;restore:(data:Personal)=>void;history:()=>void}) {
+export function Settings({data,status,close,autosave,refreshCatalog,restore,history}:{data:Personal;status:Availability;close:()=>void;autosave:ProfileAutosave;refreshCatalog:()=>void;restore:(data:Personal)=>void;history:()=>void}) {
   const t=useLocale();
-  const [profile,setProfile]=useState(data.profile);
+  const [profile,setProfile]=useState(()=>({...data.profile,...autosave.draft}));
   const [actors,setActors]=useState(profile.actors.join(', '));
   const [tmdbApiKey,setTmdbApiKey]=useState(getTmdbApiKey);
   const [saving,setSaving]=useState(false);
@@ -39,12 +46,28 @@ export function Settings({data,status,close,save,restore,history}:{data:Personal
   const [backup,setBackup]=useState<File|null>(null);
   const [checking,setChecking]=useState(false);
   const [checkedSources,setCheckedSources]=useState<Availability['sources']>();
-  useEffect(()=>{setProfile(data.profile);setActors(data.profile.actors.join(', '));},[data.profile]);
-  const update=<K extends keyof Profile,>(field:K,value:Profile[K])=>setProfile(p=>({...p,[field]:value}));
+  const update=<K extends keyof Profile,>(field:K,value:Profile[K])=>{
+    setProfile(previous=>({...previous,[field]:value}));
+    if(field!=='region'||/^[A-Z]{2}$/.test(String(value)))autosave.stage({[field]:value});
+  };
+  const replace=(value:Personal)=>{
+    setProfile(value.profile);
+    setActors(value.profile.actors.join(', '));
+    restore(value);
+  };
+  const invalidKey=Boolean(tmdbApiKey.trim()&&!/^[a-f0-9]{32}$/i.test(tmdbApiKey.trim()));
+  const saveKey=(value:string)=>{
+    setTmdbApiKey(value);
+    if(value.trim()&&!/^[a-f0-9]{32}$/i.test(value.trim()))return;
+    try{
+      if(value.trim()!==getTmdbApiKey()){saveTmdbApiKey(value);refreshCatalog();}
+    }catch{setNotice('The browser could not save the TMDB API key.');}
+  };
   const totalTime=data.library.reduce((sum,item)=>sum+item.watched,0);
   const totalMovies=data.library.filter(item=>item.status==='finished'&&item.media.type==='movie').length;
   const download=async()=>{
     try {
+      if(!await autosave.flush())throw Error(t('Could not save your profile.'));
       const latest=await api<Personal>('/library');
       const blob=new Blob([JSON.stringify({version:2,exportedAt:Date.now(),profile:latest.profile,library:latest.library},null,2)],{type:'application/json'});
       const url=URL.createObjectURL(blob);
@@ -58,24 +81,26 @@ export function Settings({data,status,close,save,restore,history}:{data:Personal
     try {
       if(backup.size>10_000_000)throw Error('Choose a profile file smaller than 10 MB.');
       const input=JSON.parse(await backup.text());
+      await autosave.flush();
       const result=await api<Personal & {summary:{imported:number;total:number;watching:number}}>('/library/import',{
         method:'POST',body:JSON.stringify({...input,mode})
       });
-      restore(result);setBackup(null);
+      replace(result);setBackup(null);
       setNotice('Imported '+result.summary.imported+' titles. '+result.summary.total+' in your library, '+result.summary.watching+' currently watching.');
     } catch(e){setNotice(e instanceof SyntaxError?'Choose a valid JSON profile.':(e as Error).message);}
     finally{setSaving(false);}
   };
-  return <Overlay title={t('Profile and settings')} onClose={close}>
+  return <Overlay title={t('Profile and settings')} onClose={()=>{void autosave.flush();close();}}>
     <div className="settings-modal">
       <div className="overlay-heading"><p className="eyebrow"><Settings2 size={15}/> PREFERENCES</p><h2>{t('Profile & Settings')}</h2></div>
-      <div className="stats"><div><strong>{totalMovies}</strong><span>Movies finished</span></div><div><strong>{clock(totalTime)}</strong><span>Local watch time</span></div><button className="button subtle" onClick={history}><History size={18}/>Watch History</button></div>
-      <form className="settings-form" onSubmit={async event=>{
-        event.preventDefault();setSaving(true);setNotice('');
-        try{const result=await api<Profile>('/profile',patch({...profile,actors:actors.split(',').map(x=>x.trim()).filter(Boolean)}));saveTmdbApiKey(tmdbApiKey);save(result);setNotice('Profile saved.');}
-        catch(e){setNotice((e as Error).message);}
-        finally{setSaving(false);}
-      }}>
+      <div className="stats"><div><strong>{totalMovies}</strong><span>Movies finished</span></div><div><strong>{clock(totalTime)}</strong><span>Local watch time</span></div><button className="button subtle" onClick={()=>{void autosave.flush();history();}}><History size={18}/>Watch History</button></div>
+      <div className="profile-save-status" role="status">
+        {autosave.status==='saved'&&<Check size={16} aria-hidden="true"/>}
+        <span>{t(autosave.status==='saving'?'Saving changes…':autosave.status==='error'?'Could not save your profile.':'All changes saved')}</span>
+        {autosave.status==='error'&&<button type="button" className="text-button" onClick={()=>void autosave.flush()}>{t('Try again')}</button>}
+      </div>
+      <form className="settings-form" onSubmit={event=>{event.preventDefault();void autosave.flush();}}>
+       <fieldset className="profile-fields" disabled={saving}>
         <div className="profile-photo">
           <div className="avatar large">{profile.avatar?<img src={profile.avatar} alt=""/>:<UserRound size={26}/>}</div>
           <label className="button secondary file-button"><Upload size={16}/>{t('Choose Photo')}<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>{
@@ -92,8 +117,8 @@ export function Settings({data,status,close,save,restore,history}:{data:Personal
           <label>{t('Streaming region')}<input value={profile.region} maxLength={2} minLength={2} pattern="[A-Z]{2}" required placeholder="NL" onChange={e=>update('region',e.target.value.toUpperCase())}/><span className="muted small">Two-letter country code, such as NL or US.</span></label>
         </div>
         <fieldset><legend>{t('Favorite genres')}</legend><div className="chips">{status.genres.map(genre=><button type="button" className={profile.genres.includes(genre)?'selected':''} aria-pressed={profile.genres.includes(genre)} key={genre} onClick={()=>update('genres',profile.genres.includes(genre)?profile.genres.filter(g=>g!==genre):[...profile.genres,genre])}>{genre}</button>)}</div></fieldset>
-        <label>{t('Favorite actors')}<input value={actors} onChange={e=>setActors(e.target.value)} placeholder="Enter names separated by commas"/></label>
-        <label>{t('Optional TMDB API key')}<input type="password" autoComplete="new-password" value={tmdbApiKey} onChange={e=>setTmdbApiKey(e.target.value)} placeholder="Enter your TMDB v3 API key"/><span className="muted small">Add a personal key for enhanced artwork, trailers, and live discovery. See the <a className="inline-link" href="https://developer.themoviedb.org/docs/getting-started" target="_blank" rel="noreferrer">official getting-started guide</a> to request your own v3 API key. The key is stored in this browser and excluded from backups.</span></label>
+        <label>{t('Favorite actors')}<input value={actors} onChange={event=>{const value=event.target.value;setActors(value);autosave.stage({actors:value.split(',').map(name=>name.trim()).filter(Boolean)});}} placeholder="Enter names separated by commas"/></label>
+        <label>{t('Optional TMDB API key')}<input type="password" autoComplete="new-password" value={tmdbApiKey} aria-invalid={invalidKey} onChange={e=>saveKey(e.target.value)} placeholder="Enter your TMDB v3 API key"/><span className="muted small">Add a personal key for enhanced artwork, trailers, and live discovery. See the <a className="inline-link" href="https://developer.themoviedb.org/docs/getting-started" target="_blank" rel="noreferrer">official getting-started guide</a> to request your own v3 API key. The key is stored in this browser and excluded from backups.</span>{invalidKey&&<span className="muted small">{t('Enter a 32-character TMDB v3 API key.')}</span>}</label>
         <label className="check-field"><input type="checkbox" checked={profile.autoplay} onChange={e=>update('autoplay',e.target.checked)}/>Autoplay linked videos when opened</label>
         <fieldset className="language-settings"><legend>{t('Language & Accessibility')}</legend>
           <div className="settings-pair">
@@ -115,7 +140,7 @@ export function Settings({data,status,close,save,restore,history}:{data:Personal
           <label className="check-field"><input type="checkbox" checked={profile.rememberTracks} onChange={e=>update('rememberTracks',e.target.checked)}/>{t('Remember track choices')}</label>
           <label>{t('Preferred original languages')}</label><div className="chips">{languageOptions.map(([code,name])=><button key={code} type="button" className={profile.originalLanguages.includes(code)?'selected':''} aria-pressed={profile.originalLanguages.includes(code)} onClick={()=>update('originalLanguages',profile.originalLanguages.includes(code)?profile.originalLanguages.filter(x=>x!==code):[...profile.originalLanguages,code])}>{name}</button>)}</div>
         </fieldset>
-        <button className="button primary" disabled={saving} type="submit">{saving?'Saving…':t('Save Settings')}</button>
+       </fieldset>
       </form>
       <section className="settings-section"><h3>{t('Profile transfer')}</h3><p className="muted">Transfer your library, preferences and playback progress with a profile file.</p>
         <div className="watch-options"><button className="button secondary" onClick={()=>void download()}><Download size={18}/>{t('Export Profile')}</button>
@@ -131,8 +156,9 @@ export function Settings({data,status,close,save,restore,history}:{data:Personal
           if(!window.confirm('Delete all saved profile, library, watch history, TMDB key, and linked video and subtitle files? This cannot be undone.'))return;
           setSaving(true);setNotice('');
           try{
+            await autosave.flush();
             const empty=await api<Personal>('/library/reset',{method:'POST'});
-            restore(empty);
+            replace(empty);
             const failed:string[]=[];
             try{saveTmdbApiKey('');setTmdbApiKey('');}catch{failed.push('the TMDB API key');}
             try{await clearLocalMedia();forgetTrackInventory();}catch{failed.push('linked video and subtitle files');}

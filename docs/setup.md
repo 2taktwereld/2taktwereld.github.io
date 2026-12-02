@@ -14,11 +14,15 @@ The static build shows the same password screen, submits automatically, and relo
 
 ## Discovery and optional data sources
 
-Search movies, series, and people without an API credential. The bundled selection now includes additional films from the 1920s through 2026 using [Wikidata structured data](https://www.wikidata.org/wiki/Wikidata:Licensing). Selected archive posters use public-domain artwork hosted by Wikimedia Commons. Titles with no verified artwork show a text card. Use the homepage decade shortcuts or the Decade filter to browse film eras, and Surprise Me to open a title outside your viewing history. Continue Watching artwork opens the player directly. Wikidata supplies film facts, aliases, original languages, and available credits. TVmaze supplies series metadata, ratings, cast, artwork, and episode lists. The local installation can additionally import the official IMDb non-commercial datasets with `npm run imdb:import`. Keep the downloaded data and private credentials in the local data directory or environment file.
+Search movies, series, and people without an API credential. The bundled selection now includes additional films from the 1920s through 2026 using [Wikidata structured data](https://www.wikidata.org/wiki/Wikidata:Licensing). Selected archive posters use public-domain artwork hosted by Wikimedia Commons. Cards try the other artwork format if a poster or backdrop fails. With TMDB configured, missing art is looked up as cards approach the viewport. Titles with no verified artwork show a text card. Use the homepage decade shortcuts or the Decade filter to browse film eras, and Surprise Me to open a title outside your viewing history. Continue Watching artwork opens the player directly. Wikidata supplies film facts, aliases, original languages, and available credits. TVmaze supplies series metadata, ratings, cast, artwork, and episode lists. The local installation can additionally import the official IMDb non-commercial datasets with `npm run imdb:import`. Keep the downloaded data and private credentials in the local data directory or environment file.
 
 For enhanced artwork, trailers, discovery, and regional availability, optionally add a personal TMDB v3 API key in **Profile & Settings**. The Express environment can also use `TMDB_API_KEY` from the local `.env`. The Pages build never contains a deployment credential. Use **Check connections** to see which sources are reachable. [TMDB setup](https://developer.themoviedb.org/docs/getting-started)
 
 Original-language filters use source metadata. Verified audio and subtitle filters search tracks detected on this device in linked local files. Translated descriptions and titles do not determine playback languages.
+
+## Your profile and playback
+
+Profile and preference changes save automatically. Pending changes are retried when the app reopens after a refresh. The save indicator shows when changes are ready to export. Search My List by title or narrow it to movies or series. Continue Watching uses the last available player saved for that title or show and displays the saved player on its cards. A linked file remains available in the source picker.
 
 ## Transfer a profile
 

@@ -1,7 +1,7 @@
 import express from 'express';
 import {resolve} from 'node:path';
 import {installAccessLock} from './access-lock.mjs';
-import {home,details,seasonDetails,person,search,hasTmdbApiKey,withTmdbApiKey,genres,sources,checkSources} from './catalog.mjs';
+import {home,details,artwork,seasonDetails,person,search,hasTmdbApiKey,withTmdbApiKey,genres,sources,checkSources} from './catalog.mjs';
 import {mazeSeason} from '../shared/open-catalog.mjs';
 import {imdb,state,saveProfile,updateItem,importState,resetPersonalData} from './storage.mjs';
 
@@ -41,6 +41,7 @@ app.get('/api/status',async(req,res)=>res.json({
 }));
 app.get('/api/home',async(_req,res)=>res.json(await home()));
 app.get('/api/search',async(req,res)=>res.json(await search(req.query)));
+app.get('/api/artwork/:key',async(req,res)=>res.json(await artwork(req.params.key)));
 app.get('/api/title/:key',async(req,res)=>{
   if(!mediaKey.test(req.params.key)) return res.status(400).json({error:'Invalid title.'});
   const result=await details(req.params.key);
