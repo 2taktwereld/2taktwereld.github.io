@@ -36,6 +36,7 @@ function App({websiteLanguage,changeLanguage,staticAccess}:{staticAccess?:Static
   useEffect(()=>{if(ready&&personal.profile.websiteLanguage!==websiteLanguage)changeLanguage(personal.profile.websiteLanguage);},[ready,personal.profile.websiteLanguage,websiteLanguage,changeLanguage]);
   const [savingMessage,setSavingMessage]=useState('');
   const [announce,setAnnounce]=useState('');
+  const [removedTitle,setRemovedTitle]=useState<Media|null>(null);
   const [revision,setRevision]=useState(0);
   const [scrolled,setScrolled]=useState(window.scrollY>20);
   const [mobile,setMobile]=useState(false);
@@ -90,7 +91,11 @@ function App({websiteLanguage,changeLanguage,staticAccess}:{staticAccess?:Static
         stateRef.current=next;
         setPersonal(next);
         setSavingMessage('');
-        if(changes.status==='none'&&old?.status==='watching')setAnnounce(t('Removed from Continue Watching'));
+        if(changes.status==='none'&&old?.status==='watching'&&updated.status==='none')setRemovedTitle(updated.media);
+        else if(changes.restoreWatching){
+          setRemovedTitle(value=>value?.key===existingKey?null:value);
+          if(updated.status==='watching')setAnnounce(t('Restored to Continue Watching'));
+        }
         else if(changes.watchLater!==undefined)setAnnounce(changes.watchLater?'Added to Watch Later':'Removed from Watch Later');
         else if(changes.favorite!==undefined)setAnnounce(changes.favorite?'Added to Favorites':'Removed from Favorites');
         if ((updated.status!==old?.status)||changes.liked!==undefined||changes.favorite!==undefined||changes.clearHistory) setRevision(v=>v+1);
@@ -112,6 +117,7 @@ function App({websiteLanguage,changeLanguage,staticAccess}:{staticAccess?:Static
   });
   const restore=(value:Personal)=>{
     autosave.discard();
+    setRemovedTitle(null);
     stateRef.current=value;
     setPersonal(value);
     refreshCatalog();
@@ -193,7 +199,7 @@ function App({websiteLanguage,changeLanguage,staticAccess}:{staticAccess?:Static
     {watchMedia&&<WatchModal key={'watch-'+watchMedia.key} media={watchMedia} entry={actions.lookup(watchMedia)} profile={personal.profile} playbackProviders={availability.playbackProviders} onProgress={value=>change(watchMedia,value)} close={close}/>}
     {active?.kind==='settings'&&(ready?<Settings data={personal} status={availability} close={close} autosave={autosave} refreshCatalog={refreshCatalog} restore={restore} history={()=>go('list?tab=history')}/>:<Overlay title={t('Profile and settings')} onClose={close}>{savingMessage?<Empty title="Profile unavailable"><button type="button" className="button secondary" onClick={()=>setLibraryRetry(x=>x+1)}>Try Again</button></Empty>:<Loading label="Loading your profile"/>}</Overlay>)}
     {active?.kind==='legal'&&<LegalModal section={active.section} close={close}/>}
-    <div className="toast-area" aria-live="polite">{savingMessage?<div className="toast"><Clapperboard size={18}/>{savingMessage}<button className="text-button" onClick={()=>setSavingMessage('')}>Dismiss</button></div>:announce?<div className="toast"><Bookmark size={18}/>{announce}</div>:null}</div>
+    <div className="toast-area" aria-live="polite">{removedTitle&&<div className="toast removal-toast"><Bookmark size={18}/><span>{t('Removed from Continue Watching')} · {removedTitle.title}</span><button type="button" className="text-button" onClick={()=>change(removedTitle,{restoreWatching:true})}>{t('Undo')}</button><button type="button" className="text-button" onClick={()=>setRemovedTitle(null)}>{t('Dismiss')}</button></div>}{savingMessage?<div className="toast"><Clapperboard size={18}/>{savingMessage}<button className="text-button" onClick={()=>setSavingMessage('')}>Dismiss</button></div>:announce?<div className="toast"><Bookmark size={18}/>{announce}</div>:null}</div>
   </>;
 }
 function LocalizedApp({staticAccess}:{staticAccess?:StaticAccess}){

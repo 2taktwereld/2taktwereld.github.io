@@ -199,9 +199,10 @@ h1,h2,h3,h4,p{margin:0}
 .tabs button:hover{color:white}
 .tabs button.active{color:#fff;border-bottom-color:var(--red)}
 .tabs button:focus-visible{outline-offset:-3px}
-.library-controls{display:flex;align-items:stretch;gap:10px;margin:4px 0 18px;max-width:660px}
-.library-controls .search-form{min-height:42px}
-.library-controls select{max-width:42%;padding:0 10px;background:#202025;border:1px solid #3a3a40;border-radius:6px;color:var(--text);font-size:.86rem}
+.library-controls{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:4px 0 18px;max-width:850px}
+.library-controls .search-form{min-width:min(100%,220px);min-height:42px}
+.library-pick{min-height:42px}
+.library-controls select{max-width:100%;min-height:42px;padding:0 10px;background:#202025;border:1px solid #3a3a40;border-radius:6px;color:var(--text);font-size:.86rem}
 .card-player{display:inline-block;margin-bottom:3px;color:#edbbc0;font-size:.73rem;font-weight:650}
 .library-tabs{margin-bottom:22px}
 .history-label{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:4px;font-size:.75rem;color:#aaa}
@@ -297,6 +298,7 @@ h1,h2,h3,h4,p{margin:0}
 .check-field input{accent-color:var(--red)}
 .settings-section{border-top:1px solid #ffffff20;padding-top:18px;margin-top:21px}
 .settings-section .notice p{margin-bottom:6px}
+.removal-toast span{min-width:0;overflow-wrap:anywhere}
 .toast-area{position:fixed;bottom:20px;right:var(--gutter);z-index:30;display:grid;gap:8px;max-width:calc(100vw - 40px)}
 .toast{background:#25252b;border:1px solid #ffffff30;border-radius:6px;padding:12px 14px;box-shadow:0 8px 25px #0007;display:flex;align-items:center;gap:8px;font-size:.89rem}
 .toast svg{color:#ff686f}

@@ -24,7 +24,7 @@ export type Entry = {media:Media;status:Status;watchLater:boolean;favorite:boole
 export type TrackPreferences={audio:string;subtitle:string;subtitles:boolean;updatedAt?:number};
 export type Profile = {name:string;avatar:string;genres:string[];actors:string[];language:string;region:string;autoplay:boolean;subtitles:boolean;websiteLanguage:'en'|'nl';audioLanguage:string;subtitleLanguage:string;audioMode:'auto'|'original'|'dubbed';rememberTracks:boolean;subtitleSize:'small'|'medium'|'large';subtitleBackground:'transparent'|'dark'|'solid';originalLanguages:string[];updatedAt:number};
 export type Personal = {profile:Profile;library:Entry[]};
-export type Patch = Partial<Omit<Entry,'media'|'watched'|'lastWatched'|'updatedAt'|'movieProgress'|'episodes'|'lastEpisode'|'historySessions'|'legacyWatched'>> & {embedProgress?:EmbedProgress;watchedDelta?:number;watchSession?:string;history?:boolean;clearHistory?:boolean};
+export type Patch = Partial<Omit<Entry,'media'|'watched'|'lastWatched'|'updatedAt'|'movieProgress'|'episodes'|'lastEpisode'|'historySessions'|'legacyWatched'>> & {embedProgress?:EmbedProgress;watchedDelta?:number;watchSession?:string;history?:boolean;clearHistory?:boolean;restoreWatching?:boolean};
 export type Actions = {
   open:(m:Media)=>void; watch:(m:Media)=>void; change:(m:Media,p:Patch)=>void;
   lookup:(m:Media)=>Entry|undefined;

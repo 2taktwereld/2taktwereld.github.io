@@ -1,7 +1,7 @@
 import {useState} from 'react';
-import { Bookmark, Check, Clapperboard, Download, Heart, History, Search, Settings2, ThumbsUp, Trash2, Upload, UserRound } from 'lucide-react';
+import { Bookmark, Check, Clapperboard, Download, Heart, History, Search, Settings2, Shuffle, ThumbsUp, Trash2, Upload, UserRound } from 'lucide-react';
 import type {Actions, Availability, Personal, Profile} from './types';
-import {api,clearLocalMedia,clock,getTmdbApiKey,saveTmdbApiKey} from './lib';
+import {api,clearLocalMedia,clock,getTmdbApiKey,percent,saveTmdbApiKey} from './lib';
 import {languageOptions,useLocale} from './locale';
 import {forgetTrackInventory} from './track-inventory';
 import {Card,Empty,Overlay} from './ui';
@@ -17,16 +17,25 @@ export function Library({data,actions,onBrowse,initial='later'}:{data:Personal;a
   const [tab,setTab]=useState(initial);
   const [query,setQuery]=useState('');
   const [type,setType]=useState('');
+  const [sort,setSort]=useState('recent');
   const selected=filters.find(x=>x.id===tab)||filters[0];
   const items=data.library.filter(x=>tab==='later'?x.watchLater:tab==='favorites'?x.favorite:tab==='history'?x.lastWatched:tab==='liked'?x.liked===1:x.status===tab);
   const queryText=query.trim().toLocaleLowerCase();
   const visible=items.filter(({media})=>(!type||media.type===type)&&(!queryText||[media.title,media.originalTitle].some(title=>title?.toLocaleLowerCase().includes(queryText))));
-  visible.sort((a,b)=>tab==='history'||tab==='watching'?(b.lastWatched||0)-(a.lastWatched||0):b.updatedAt-a.updatedAt);
+  const byTitle=(a:typeof visible[number],b:typeof visible[number])=>a.media.title.localeCompare(b.media.title,undefined,{numeric:true,sensitivity:'base'});
+  visible.sort((a,b)=>{
+    if(sort==='title')return byTitle(a,b);
+    if(sort==='year')return (b.media.year||0)-(a.media.year||0)||byTitle(a,b);
+    if(sort==='progress')return percent(b)-percent(a)||byTitle(a,b);
+    return tab==='history'||tab==='watching'?(b.lastWatched||0)-(a.lastWatched||0):b.updatedAt-a.updatedAt;
+  });
   return <main className="page library-page">
     <div className="page-heading"><p className="eyebrow"><Bookmark size={16}/> PERSONAL LIBRARY</p><h1>{t('My List')}</h1></div>
     <div className="tabs library-tabs" aria-label="Library views">{filters.map(item=><button key={item.id} className={tab===item.id?'active':''} aria-pressed={tab===item.id} onClick={()=>setTab(item.id)}><item.icon size={16}/>{t(item.label)}</button>)}</div>
     <div className="library-controls"><div className="search-form"><Search size={19} aria-hidden="true"/><input type="search" aria-label={t('Search your library')} placeholder={t('Search your library')} value={query} onChange={event=>setQuery(event.target.value)}/></div>
-      <select aria-label={t('Type')} value={type} onChange={event=>setType(event.target.value)}><option value="">{t('Movies and TV')}</option><option value="movie">{t('Movies')}</option><option value="tv">{t('TV Shows')}</option></select></div>
+      <select aria-label={t('Type')} value={type} onChange={event=>setType(event.target.value)}><option value="">{t('Movies and TV')}</option><option value="movie">{t('Movies')}</option><option value="tv">{t('TV Shows')}</option></select>
+      <select aria-label={t('Sort by')} value={sort} onChange={event=>setSort(event.target.value)}><option value="recent">{t('Recent activity')}</option><option value="title">{t('Title A–Z')}</option><option value="year">{t('Release year')}</option><option value="progress">{t('Most watched')}</option></select>
+      {tab==='later'&&visible.length>1&&<button type="button" className="button secondary library-pick" onClick={()=>actions.open(visible[Math.floor(Math.random()*visible.length)].media)}><Shuffle size={17}/>{t('Pick from My List')}</button>}</div>
     {visible.length?<><div className="poster-grid">{visible.map(entry=><div key={entry.media.key}><Card media={entry.media} actions={actions} poster resume={tab==='watching'}/>
       {tab==='history'&&entry.lastWatched&&<div className="history-label">{new Date(entry.lastWatched).toLocaleDateString()}<button className="text-button" onClick={()=>actions.change(entry.media,{clearHistory:true})}>Remove</button></div>}
       {tab==='history'&&entry.historySessions&&<details className="history-label">

@@ -90,7 +90,9 @@ export function createPersonal(db) {
     if (input.media) next.media=safeMedia(input.media,key);
     if (!next.media) throw new Error('Movie data is required.');
     const hidesFromWatching=next.status==='watching'&&input.status==='none';
-    if (statuses.includes(input.status)) next.status=input.status;
+    const restoresWatching=!restore&&stored&&next.status==='none'&&input.restoreWatching===true;
+    if (restoresWatching) next.status='watching';
+    else if (statuses.includes(input.status)) next.status=input.status;
     if (typeof input.watchLater==='boolean') next.watchLater=input.watchLater;
     if (input.status==='later') {
       if(restore) next.status='later';
@@ -109,7 +111,7 @@ export function createPersonal(db) {
       next.providerUpdatedAt=restore?limitNumber(input.providerUpdatedAt,Date.now()):Date.now();
     }
     if (restore) next.progressUpdatedAt=limitNumber(input.progressUpdatedAt??input.lastWatched,Date.now());
-    else if (typeof input.position==='number'||input.embedProgress||input.status==='watching'||input.status==='finished'||hidesFromWatching) next.progressUpdatedAt=Date.now();
+    else if (typeof input.position==='number'||input.embedProgress||input.status==='watching'||input.status==='finished'||hidesFromWatching||restoresWatching) next.progressUpdatedAt=Date.now();
     if (typeof input.manual==='boolean') next.manual=input.manual;
     if (['local','vidnest','emboser'].includes(input.source)) next.source=input.source;
     if (restore) {
