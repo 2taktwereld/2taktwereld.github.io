@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
+import {version} from '../package.json';
 import { Bookmark, ChevronDown, Clapperboard, Film, LockKeyhole, Menu, Search, Shuffle, Tv, UserRound } from 'lucide-react';
 import {MotionConfig} from 'framer-motion';
 import type {Actions,Availability,Entry,HomeData,Media,Patch,Personal,Person,Profile} from './types';
@@ -89,7 +90,8 @@ function App({websiteLanguage,changeLanguage,staticAccess}:{staticAccess?:Static
         stateRef.current=next;
         setPersonal(next);
         setSavingMessage('');
-        if(changes.watchLater!==undefined)setAnnounce(changes.watchLater?'Added to Watch Later':'Removed from Watch Later');
+        if(changes.status==='none'&&old?.status==='watching')setAnnounce(t('Removed from Continue Watching'));
+        else if(changes.watchLater!==undefined)setAnnounce(changes.watchLater?'Added to Watch Later':'Removed from Watch Later');
         else if(changes.favorite!==undefined)setAnnounce(changes.favorite?'Added to Favorites':'Removed from Favorites');
         if ((updated.status!==old?.status)||changes.liked!==undefined||changes.favorite!==undefined||changes.clearHistory) setRevision(v=>v+1);
       }catch(e){setSavingMessage((e as Error).message);}
@@ -181,7 +183,7 @@ function App({websiteLanguage,changeLanguage,staticAccess}:{staticAccess?:Static
       {browsing&&<Browse key={hash} initial={{...(token==='movies'?{type:'movie'}:token==='tv'?{type:'tv'}:token==='new'?{shelf:'recent',sort:'newest'}:{}),...initialFilters}} title={t(browseTitle)} genres={availability.genres} actions={actions} openPerson={openPerson} queryFocus={token==='search'}/>}
     </div>
     <footer className="footer">
-      <div className="footer-brand"><Brand onClick={()=>go('home')}/><span>Private cinema & film library</span></div>
+      <div className="footer-brand"><Brand onClick={()=>go('home')}/><span>Private cinema & film library</span><small className="footer-version">{t('Version')} {version}</small></div>
       <div className="credits"><a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer"><img src="/tmdb.svg" alt="TMDB"/></a>
       <div><p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p><p>Information courtesy of <a href="https://www.imdb.com" target="_blank" rel="noreferrer">IMDb</a> (https://www.imdb.com). Used with permission.</p><p>Streaming availability provided by JustWatch.</p><p>Additional title facts from <a href="https://www.wikidata.org/" target="_blank" rel="noreferrer">Wikidata</a>. Series data from <a href="https://www.tvmaze.com/api" target="_blank" rel="noreferrer">TVmaze</a>.</p><p>Ratings, metadata, trailers, and availability may be incomplete or change; check the provider for current information.</p><p>The optional local password lock uses a session cookie. 2taktwereld Store stores your TMDB key and linked media in this browser; your profile and library are stored in this browser on GitHub Pages, or by the app server in local mode.</p></div></div>
       <nav className="legal-links" aria-label="Legal and about">{legalSections.map(page=><button type="button" key={page.id} onClick={()=>open({kind:'legal',section:page.id})}>{page.label}</button>)}</nav>

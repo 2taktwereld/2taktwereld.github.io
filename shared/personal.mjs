@@ -89,6 +89,7 @@ export function createPersonal(db) {
     const next=stored ? normalizeEntry(stored) : {media:null,status:'none',watchLater:false,favorite:false,liked:0,position:0,duration:0,watched:0,lastWatched:null,updatedAt:0};
     if (input.media) next.media=safeMedia(input.media,key);
     if (!next.media) throw new Error('Movie data is required.');
+    const hidesFromWatching=next.status==='watching'&&input.status==='none';
     if (statuses.includes(input.status)) next.status=input.status;
     if (typeof input.watchLater==='boolean') next.watchLater=input.watchLater;
     if (input.status==='later') {
@@ -108,7 +109,7 @@ export function createPersonal(db) {
       next.providerUpdatedAt=restore?limitNumber(input.providerUpdatedAt,Date.now()):Date.now();
     }
     if (restore) next.progressUpdatedAt=limitNumber(input.progressUpdatedAt??input.lastWatched,Date.now());
-    else if (typeof input.position==='number'||input.embedProgress||input.status==='watching'||input.status==='finished') next.progressUpdatedAt=Date.now();
+    else if (typeof input.position==='number'||input.embedProgress||input.status==='watching'||input.status==='finished'||hidesFromWatching) next.progressUpdatedAt=Date.now();
     if (typeof input.manual==='boolean') next.manual=input.manual;
     if (['local','vidnest','emboser'].includes(input.source)) next.source=input.source;
     if (restore) {

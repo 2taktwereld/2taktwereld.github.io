@@ -205,7 +205,7 @@ export function WatchModal({media,entry,profile,playbackProviders,onProgress,clo
   const rawId=data?.id??media.id;
   const tmdbId=typeof rawId==='number'&&Number.isSafeInteger(rawId)&&rawId>0?rawId:null;
   const series=media.type==='tv';
-  const lastPlayer=entry?.status==='watching'?(entry.provider||entry.source):undefined;
+  const lastPlayer=entry&&(entry.status==='watching'||entry.status==='none'&&entry.position>0)?entry.provider||entry.source:undefined;
   const remembered=lastPlayer==='local'?(local?'local':null):lastPlayer&&playbackProviders[lastPlayer]?lastPlayer:null;
   const defaultExternal=(!series||lastPlayer)&&playbackProviders.vidnest?'vidnest':lastPlayer&&playbackProviders.emboser?'emboser':null;
   const activeSource=choice===undefined?remembered||(local?'local':defaultExternal):choice;

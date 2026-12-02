@@ -62,6 +62,7 @@ export function Card({media,actions,poster=false,rank,eager=false,resume=false}:
   const t=useLocale();
   const saved=entry?.watchLater===true;
   const progress=entry?.status==='watching'?percent(entry):0;
+  const removeLabel=t('Remove from Continue Watching');
   const lastPlayer=resume?playerName(entry?.provider||entry?.source):undefined;
   const artworkKey=actions.artworkEnabled&&media.id?media.type+':'+media.id:undefined;
   return <article className={'movie-card '+(poster?'poster-card ':'')+(rank?'ranked-card':'')}>
@@ -72,6 +73,8 @@ export function Card({media,actions,poster=false,rank,eager=false,resume=false}:
       </button>
       <div className="card-shade" aria-hidden="true"/>
       {resume&&<span className="resume-mark" aria-hidden="true"><Play size={16} fill="currentColor"/></span>}
+      {resume&&entry?.status==='watching'&&<IconButton className="remove-watching" label={removeLabel} aria-label={removeLabel+' · '+media.title}
+        onClick={()=>actions.change(media,{status:'none'})}><X size={17} aria-hidden="true"/></IconButton>}
       {progress>0&&<div className="card-progress" aria-label={progress+'% watched'}><span style={{width:progress+'%'}}/></div>}
       <div className="card-hover">
         <div className="card-actions">

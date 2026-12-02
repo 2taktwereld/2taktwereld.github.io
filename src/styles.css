@@ -145,6 +145,7 @@ h1,h2,h3,h4,p{margin:0}
 .empty-inline{display:flex;align-items:center;gap:10px;padding:16px;color:var(--muted);background:#151518;border-radius:6px;border:1px solid #ffffff0c;font-size:.92rem}
 .footer{border-top:1px solid #ffffff13;display:flex;align-items:flex-start;gap:18px;justify-content:space-between;padding:32px var(--gutter) 45px;color:var(--muted)}
 .footer-brand{display:grid;gap:11px;font-size:.78rem}
+.footer-version{color:var(--muted);font-size:.76rem}
 .footer .brand{font-size:1.55rem;width:fit-content}
 .footer .brand-mark,.footer .brand-mark img{width:26px;height:26px}
 .credits{display:flex;gap:15px;align-items:flex-start;font-size:.75rem;line-height:1.55}
@@ -421,6 +422,8 @@ h1,h2,h3,h4,p{margin:0}
 .card-art-fallback span{font-size:.67rem;color:#c1b2be}
 .poster-card .card-art-fallback{padding-bottom:18%}
 .resume-mark{position:absolute;inset:auto auto 10px 9px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff87;background:#141115c9;color:white;pointer-events:none;transition:opacity .2s}
+.icon-button.remove-watching{position:absolute;z-index:3;top:6px;right:6px;width:36px;height:36px;border:1px solid #ffffff50;border-radius:50%;background:#100e12e0;color:#fff}
+.icon-button.remove-watching:hover{background:#46212a}
 .movie-card:hover .resume-mark,.movie-card:focus-within .resume-mark{opacity:0}
 .results-heading{display:flex;align-items:baseline;gap:10px}
 .results-heading span{color:var(--muted);font-size:.81rem}
