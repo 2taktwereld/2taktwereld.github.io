@@ -1,10 +1,11 @@
 import {useEffect,useRef,useState} from 'react';
-import { Captions, Check, ExternalLink, Film, FolderOpen, Maximize, Pause, Play, RotateCcw, RotateCw, Subtitles, Unlink, Volume2, VolumeX } from 'lucide-react';
-import type { Details, Entry, EpisodeKey, Media, Patch, Profile, SeasonDetails } from './types';
+import { Captions, Check, Copy, ExternalLink, Film, FolderOpen, Maximize, Pause, Play, RefreshCw, RotateCcw, RotateCw, Subtitles, Unlink, Volume2, VolumeX } from 'lucide-react';
+import type { Details, Entry, EpisodeKey, Media, Patch, Profile, SeasonDetails, Playback } from './types';
 import { clock, getLocal, imageUrl, keyOf, putLocal, removeLocal, subtitleFile, useResource } from './lib';
 import type { LocalMedia } from './lib';
 import { Art, IconButton, Loading, Overlay } from './ui';
 import {VidNest} from './vidnest';
+import type {VidNestControls} from './vidnest';
 import {languageOptions,useLocale} from './locale';
 import {forgetTrackInventory} from './track-inventory';
 import {TrackMenu,useLocalTracks} from './tracks';
@@ -43,6 +44,7 @@ function Video({file,media,entry,profile,onProgress,autoplay}:{file:LocalMedia;m
   const activity=useRef({elapsed:0,lastTick:0,lastSave:0,started:false,finished:false});
   const watchSession=useRef(crypto.randomUUID());
   const entryRef=useRef(entry);
+  const reloadAt=useRef<{time:number;playing:boolean}|null>(null);
   const tick=(v=video.current)=>{
     const now=performance.now();
     const a=activity.current;
@@ -86,6 +88,15 @@ function Video({file,media,entry,profile,onProgress,autoplay}:{file:LocalMedia;m
     const v=video.current;
     if(v&&Number.isFinite(v.duration)){v.currentTime=Math.min(v.duration,Math.max(0,value));setTime(v.currentTime);}
   };
+  const refresh=()=>{
+    const v=video.current;
+    if(!v)return;
+    if(v.readyState>=1)reloadAt.current={time:v.currentTime,playing:!v.paused&&!v.ended};
+    flush(false,v);
+    activity.current={elapsed:0,lastTick:0,lastSave:0,started:false,finished:false};
+    setPlaying(false);setError('');
+    v.load();
+  };
   const fullscreen=async()=>{
     try {if(document.fullscreenElement) await document.exitFullscreen();else await container.current?.requestFullscreen();}
     catch {setError('Fullscreen is unavailable in this browser.');}
@@ -105,6 +116,13 @@ function Video({file,media,entry,profile,onProgress,autoplay}:{file:LocalMedia;m
         const v=video.current;
         if(!v)return;
         setDuration(Number.isFinite(v.duration)?v.duration:0);
+        const reload=reloadAt.current;
+        reloadAt.current=null;
+        if(reload){
+          seek(reload.time);
+          if(reload.playing)void v.play().catch(()=>{});
+          return;
+        }
         const start=entryRef.current;
         const local=start?.localProgress;
         const legacy=start?.source&&start.source!=='local'?undefined:start;
@@ -141,6 +159,7 @@ function Video({file,media,entry,profile,onProgress,autoplay}:{file:LocalMedia;m
         <div className="video-right">
           <IconButton label={t('Audio & Subtitles')} aria-expanded={trackMenu} onClick={()=>setTrackMenu(x=>!x)}><Captions size={21}/></IconButton>
           <select aria-label="Playback speed" value={rate} onChange={e=>{const value=Number(e.target.value);setRate(value);if(video.current)video.current.playbackRate=value;}}>{[.5,.75,1,1.25,1.5,1.75,2].map(n=><option value={n} key={n}>{n}×</option>)}</select>
+          <IconButton label={t('Refresh player')} onClick={refresh}><RefreshCw size={17}/></IconButton>
           <IconButton label="Fullscreen" onClick={()=>void fullscreen()}><Maximize size={19}/></IconButton>
         </div>
       </div>
@@ -167,7 +186,11 @@ export function WatchModal({media,entry,profile,playbackProviders,onProgress,clo
   const [local,setLocal]=useState<LocalMedia|null>(null);
   const [subtitleLanguage,setSubtitleLanguage]=useState(profile.subtitleLanguage==='auto'?'und':profile.subtitleLanguage);
   const [selection,setSelection]=useState<EpisodeKey|null>(null);
-  const [embed,setEmbed]=useState<{provider:EmbedProvider;id:number;position:number;episode?:EpisodeKey}|null>(null);
+  const [choice,chooseProvider]=useState<EmbedProvider|null>();
+  const [embedRevision,setEmbedRevision]=useState(0);
+  const [copyStatus,setCopyStatus]=useState('');
+  const vidNestControls=useRef<VidNestControls>(null);
+  const recentProgress=useRef<Record<string,Playback>>({});
   const [seasonRevision,setSeasonRevision]=useState(0);
   const [loading,setLoading]=useState(true);
   const [busy,setBusy]=useState(false);
@@ -196,28 +219,48 @@ export function WatchModal({media,entry,profile,playbackProviders,onProgress,clo
   const canAdvance=series&&Boolean(upcomingEpisode||season!==undefined&&seasons.some(row=>row.number>season));
   const advanceEpisode=()=>{
     if(season===undefined)return;
+    vidNestControls.current?.save();
     if(upcomingEpisode)setSelection({season,episode:upcomingEpisode.number});
     else {
       const upcoming=seasons.find(row=>row.number>season);
       if(!upcoming)return;
       setSelection({season:upcoming.number,episode:0});
     }
-    setEmbed(null);
   };
   const saved=series?entry?.episodes?.[season+':'+episode?.number]:entry?.movieProgress;
   const externalEnabled=playbackProviders.vidnest||playbackProviders.emboser;
   const canEmbed=tmdbId!==null&&(!series||(season!==undefined&&Boolean(episode)));
-  const resume=saved&&!saved.finished&&saved.position>0;
-  const openEmbed=(provider:EmbedProvider)=>{
-    if(provider==='vidnest'&&!playbackProviders.vidnest||provider==='emboser'&&!playbackProviders.emboser)return;
-    if(tmdbId===null)return;
-    const chosen=series&&season!==undefined&&episode?{season,episode:episode.number}:undefined;
-    if(series&&!chosen)return;
-    if(chosen)setSelection(chosen);
-    onProgress({provider});
-    setEmbed({provider,id:tmdbId,position:resume&&saved?saved.position:0,episode:chosen});
+  const activeProvider=choice===undefined&&!series&&playbackProviders.vidnest?'vidnest':choice;
+  const provider=activeProvider&&playbackProviders[activeProvider]?activeProvider:null;
+  const embedEpisode=series&&season!==undefined&&episode?{season,episode:episode.number}:undefined;
+  const episodeKey=embedEpisode?embedEpisode.season+':'+embedEpisode.episode:'movie';
+  const currentProgress=recentProgress.current[episodeKey]||saved;
+  const startAt=currentProgress&&!currentProgress.finished?currentProgress.position:0;
+  const embedTitle=embedEpisode?media.title+' · S'+embedEpisode.season+' E'+embedEpisode.episode:media.title;
+  const playerKey=[provider,tmdbId,episodeKey,embedRevision].join(':');
+  const commitProgress=(patch:Patch)=>{
+    const value=patch.embedProgress;
+    if(value)recentProgress.current[value.episode?value.episode.season+':'+value.episode.episode:'movie']=value;
+    onProgress(patch);
   };
-  const embedTitle=embed?.episode?media.title+' · S'+embed.episode.season+' E'+embed.episode.episode:media.title;
+  const openEmbed=(next:EmbedProvider)=>{
+    if(!canEmbed||!playbackProviders[next]||next===provider)return;
+    vidNestControls.current?.save();
+    if(embedEpisode)setSelection(embedEpisode);
+    setCopyStatus('');
+    chooseProvider(next);
+    onProgress({provider:next});
+  };
+  const refreshEmbed=()=>{
+    vidNestControls.current?.save();
+    setCopyStatus('');
+    setEmbedRevision(value=>value+1);
+  };
+  const copyPosition=async()=>{
+    if(!saved)return;
+    try{await navigator.clipboard.writeText(clock(saved.position));setCopyStatus('Saved time copied.');}
+    catch{setCopyStatus('Could not copy the time.');}
+  };
   const lastMedia=useRef(media.key);
   useEffect(()=>{
     let active=true;
@@ -232,7 +275,8 @@ export function WatchModal({media,entry,profile,playbackProviders,onProgress,clo
     setBusy(true);setMessage('');
     const next={video:file,name:file.name};
     forgetTrackInventory(data||media);
-    setLocal(next);setEmbed(null);setAutoplay(true);setPlayerRevision(x=>x+1);
+    vidNestControls.current?.save();
+    setLocal(next);setAutoplay(true);setPlayerRevision(x=>x+1);
     try{await putLocal(id,next);setMessage('Video linked to this title on this device.');}
     catch{setMessage('The browser could not save the file. You can play it during this visit.');}
     finally{setBusy(false);}
@@ -255,10 +299,10 @@ export function WatchModal({media,entry,profile,playbackProviders,onProgress,clo
         entry={entry} profile={profile} onProgress={onProgress} autoplay={autoplay}/>
         :<>
           {series&&seasons.length>0&&<div className="episode-picker">
-            <label>{t('Season')}<select value={season??''} onChange={e=>{setEmbed(null);setSelection({season:Number(e.target.value),episode:0});}}>
+            <label>{t('Season')}<select value={season??''} onChange={e=>{vidNestControls.current?.save();setCopyStatus('');setSelection({season:Number(e.target.value),episode:0});}}>
               {seasons.map(s=><option key={s.number} value={s.number}>{s.name}</option>)}
             </select></label>
-            <label>{t('Episode')}<select value={episode?.number??''} disabled={!episodes.length} onChange={e=>{setEmbed(null);setSelection({season:season!,episode:Number(e.target.value)});}}>
+            <label>{t('Episode')}<select value={episode?.number??''} disabled={!episodes.length} onChange={e=>{vidNestControls.current?.save();setCopyStatus('');setSelection({season:season!,episode:Number(e.target.value)});}}>
               {!episodes.length&&<option value="">{episodeData.loading?'Loading episodes…':'No episodes available'}</option>}
               {episodes.map(e=><option key={e.number} value={e.number}>E{e.number} · {e.name}{episodeStatus(entry?.episodes?.[season+':'+e.number])}</option>)}
             </select></label>
@@ -277,30 +321,33 @@ export function WatchModal({media,entry,profile,playbackProviders,onProgress,clo
           {canAdvance&&saved?.finished&&<button type="button" className="button secondary" onClick={advanceEpisode}>{t('Next episode')}</button>}
           {externalEnabled&&!catalogLoading&&!tmdbId&&<p className="notice" role="status">{t('This title has no verified TMDB ID for external playback.')}</p>}
           {series&&episodeData.error&&<p className="notice">{episodeData.error} <button type="button" className="text-button" onClick={()=>setSeasonRevision(x=>x+1)}>Try again</button></p>}
-          {embed?<div className="watch-fallback embed-player">
-            <p className="muted small">External playback from {embed.provider==='vidnest'
-              ?<a href="https://vidnest.fun" target="_blank" rel="noreferrer">VidNest</a>
-              :<a href="https://emboser.com" target="_blank" rel="noreferrer">Emboser</a>}. TIM MOVIES does not host this video.</p>
-            {embed.provider==='vidnest'
-              ?<VidNest id={embed.id} title={embedTitle} episode={embed.episode} position={embed.position} onProgress={onProgress}/>
-              :<Emboser id={embed.id} title={embedTitle} episode={embed.episode}/>}
-            <div className="embed-footer">
-              <button type="button" className="text-button" onClick={()=>setEmbed(null)}>Close {embed.provider==='vidnest'?'VidNest':'Emboser'} player</button>
-              {embed.provider==='vidnest'
-                ?saved&&<span className="muted small">{saved.finished?'Watched':'Progress saved · '+clock(saved.position)}</span>
-                :<span className="muted small">Use the player’s controls for audio and subtitles.</span>}
+          {canEmbed&&externalEnabled&&<div className="watch-fallback embed-choices" role="group" aria-label={t('Playback source')}>
+            {(['vidnest','emboser'] as const).filter(source=>playbackProviders[source]).map(source=><button type="button" key={source}
+              className={'button '+(provider===source?'primary':'secondary')} aria-pressed={provider===source} onClick={()=>openEmbed(source)}>
+              {provider===source?<Check size={18}/>:<Play size={18}/>} {source==='vidnest'?'VidNest':'Emboser'}
+            </button>)}
+          </div>}
+          {provider&&canEmbed&&tmdbId!==null?<div className="watch-fallback embed-player">
+            <div className="embed-toolbar">
+              <div className="embed-tools">
+                <button type="button" className="button secondary" onClick={refreshEmbed}><RefreshCw size={17}/>{t('Refresh player')}</button>
+                <button type="button" className="button subtle" onClick={()=>{vidNestControls.current?.save();chooseProvider(null);}}>{t('Close player')}</button>
+              </div>
+              {saved&&<div className="embed-tools saved-position"><span>{saved.finished?t('Watched'):t('Progress saved')+' · '+clock(saved.position)}</span>
+                {!saved.finished&&<IconButton label={t('Copy saved time')} onClick={()=>void copyPosition()}><Copy size={16}/></IconButton>}</div>}
             </div>
-            {embed.provider==='vidnest'
-              ?<p className="muted small">Use VidNest’s controls for audio and subtitles.</p>
-              :<ManualPosition key={embedTitle} initial={saved?.position||0} duration={saved?.duration||((series?episode?.runtime:media.runtime)||0)*60}
-                onSave={(position,duration)=>onProgress({provider:'emboser',manual:true,embedProgress:{position,duration,finished:position>=duration,episode:embed.episode}})}/>}
-          </div>:canEmbed&&externalEnabled?<div className="watch-fallback embed-choices" role="group" aria-label="External playback providers">
-            {playbackProviders.vidnest&&<button type="button" className={"button "+(entry?.provider==="emboser"&&playbackProviders.emboser?"secondary":"primary")} onClick={()=>openEmbed('vidnest')}>
-              <Play size={19} fill="currentColor"/>{resume&&saved?'Resume on VidNest · '+clock(saved.position):'Play on VidNest (external)'}
-            </button>}
-            {playbackProviders.emboser&&<button type="button" className={"button "+(entry?.provider==="emboser"||!playbackProviders.vidnest?"primary":"secondary")} onClick={()=>openEmbed('emboser')}><Play size={19}/>Play on Emboser (external)</button>}
-          </div>:canEmbed?<p className="muted small">External playback is disabled pending independent verification of provider rights and terms. You can link your own local video file or watch the official trailer.</p>:catalogLoading?<Loading label="Checking available sources"/>:!data?.trailer&&!seasons.length&&<p className="muted">Link a personal video file to play this title.</p>}
-          {!embed&&series&&season!==undefined&&episode&&!(canEmbed&&(playbackProviders.vidnest||playbackProviders.emboser))&&
+            {provider==='vidnest'
+              ?<VidNest key={playerKey} controls={vidNestControls} id={tmdbId} title={embedTitle} episode={embedEpisode} position={startAt} onProgress={commitProgress}/>
+              :<Emboser key={playerKey} id={tmdbId} title={embedTitle} episode={embedEpisode}/>}
+            {copyStatus&&<p className="muted small" role="status">{t(copyStatus)}</p>}
+            <p className="muted small">{t('Use the player’s controls for audio and subtitles.')}</p>
+            {provider==='emboser'&&<>
+              <p className="muted small">{t('Save the player’s time here, then seek to it manually when you return.')}</p>
+              <ManualPosition key={episodeKey} initial={currentProgress?.position||0} duration={currentProgress?.duration||((series?episode?.runtime:data?.runtime||media.runtime)||0)*60}
+                onSave={(position,duration)=>commitProgress({provider:'emboser',manual:true,embedProgress:{position,duration,finished:position>=duration,episode:embedEpisode}})}/>
+            </>}
+          </div>:canEmbed?(!externalEnabled&&<p className="muted small">Link a personal video file or watch the official trailer.</p>):catalogLoading?<Loading label="Checking available sources"/>:!data?.trailer&&!seasons.length&&<p className="muted">Link a personal video file to play this title.</p>}
+          {series&&season!==undefined&&episode&&!(canEmbed&&externalEnabled)&&
             <ManualPosition key={season+':'+episode.number} initial={saved?.position||0} duration={saved?.duration||(episode.runtime||0)*60}
               onSave={(position,duration)=>onProgress({manual:true,embedProgress:{position,duration,finished:position>=duration,episode:{season,episode:episode.number}}})}/>}
         </>}
@@ -329,13 +376,29 @@ function episodeStatus(progress?:{finished:boolean;duration:number;position:numb
   return '';
 }
 
+function parseTime(value:string){
+  const parts=value.trim().split(':');
+  if(parts.length>3||!parts.every((part,index)=>index===parts.length-1?/^\d+(?:\.\d+)?$/.test(part):/^\d+$/.test(part)))return NaN;
+  if(parts.length>1&&parts.slice(1).some(part=>Number(part)>=60))return NaN;
+  return parts.reduce((seconds,part)=>seconds*60+Number(part),0);
+}
+
 function ManualPosition({initial,duration,onSave}:{initial:number;duration:number;onSave:(position:number,duration:number)=>void}){
   const t=useLocale();
-  const [time,setTime]=useState(initial||'');
-  const [length,setLength]=useState(duration||'');
-  return <form className="manual-position" onSubmit={event=>{event.preventDefault();onSave(Number(time),Number(length));}}>
-    <label>{t('Position in seconds')}<input type="number" min="0" max={Number(length)||undefined} step="any" required value={time} onChange={e=>setTime(e.target.value)}/></label>
-    <label>{t('Duration in seconds')}<input type="number" min="1" step="any" required value={length} onChange={e=>setLength(e.target.value)}/></label>
+  const [time,setTime]=useState(initial?String(initial):'');
+  const [length,setLength]=useState<string>();
+  const [invalid,setInvalid]=useState(false);
+  return <form className="manual-position" onSubmit={event=>{
+    event.preventDefault();
+    const position=parseTime(time);
+    const total=parseTime(length??String(duration));
+    const valid=Number.isFinite(position)&&Number.isFinite(total)&&total>0&&total<=5e7&&position<=total;
+    setInvalid(!valid);
+    if(valid)onSave(position,total);
+  }}>
+    <label>{t('Playback time')}<input type="text" placeholder="42:15" required value={time} onChange={e=>{setTime(e.target.value);setInvalid(false);}}/></label>
+    <label>{t('Total duration')}<input type="text" placeholder="1:45:00" required={!duration} value={length??String(duration||'')} onChange={e=>{setLength(e.target.value);setInvalid(false);}}/></label>
     <button type="submit" className="button secondary">{t('Save position')}</button>
+    {invalid&&<p className="muted small" role="alert">{t('Enter seconds or a timestamp such as 42:15. Playback time must be within the duration.')}</p>}
   </form>;
 }
