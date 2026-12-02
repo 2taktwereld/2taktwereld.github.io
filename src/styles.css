@@ -258,13 +258,16 @@ h1,h2,h3,h4,p{margin:0}
 .provider-list a:hover{background:#393940}
 .provider-list .art{width:26px;height:26px;border-radius:4px}
 .trailer{display:grid;gap:8px;margin:5px 0 12px}
-.trailer iframe,.trailer-cover{width:100%;aspect-ratio:16/9;border:1px solid #ffffff1c;border-radius:6px;background:#0c0c10}
+.trailer iframe,.trailer-cover{width:100%;aspect-ratio:16/9;border:1px solid #ffffff1c;background:#0c0c10}
+.trailer-cover{border-radius:6px}
 .trailer-cover{display:flex;align-items:center;justify-content:center;gap:10px;max-height:300px;color:#eee;background:radial-gradient(ellipse at center,#3c1c23,#101014 70%);font-weight:750}
 .trailer-cover svg{color:var(--red-light)}
 .trailer-cover:hover{background:radial-gradient(ellipse at center,#5a222d,#101014 72%)}
 .watch-modal,.settings-modal{padding:27px}
 .watch-fallback{margin-top:17px}
-.embed-player iframe{display:block;width:100%;aspect-ratio:16/9;border:1px solid #ffffff1c;border-radius:6px;background:#0c0c10}
+.embed-player iframe{display:block;width:100%;aspect-ratio:16/9;border:1px solid #ffffff1c;background:#0c0c10}
+.trailer iframe,.embed-player iframe{border-radius:0}
+.trailer iframe:fullscreen,.embed-player iframe:fullscreen{border:0;aspect-ratio:auto;background:#000}
 
 .watch-trailer summary{width:fit-content;cursor:pointer;font-weight:750}
 .watch-modal>.muted{margin-top:10px}
