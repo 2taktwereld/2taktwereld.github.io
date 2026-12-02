@@ -57,7 +57,7 @@ export function createCatalog({editorial,db,imdb,state,requestCredentials}) {
       const identity=row.imdbId?row.type+':'+row.imdbId:row.key;
       const prev=result.get(identity);
       result.set(identity,prev?{...row,...prev,key:prev.key.startsWith('imdb:')&&/^(tvmaze|wikidata):/.test(row.key)?row.key:prev.key,originalLanguage:prev.originalLanguage||row.originalLanguage,
-        poster:prev.poster||row.poster,backdrop:prev.backdrop||row.backdrop,titleLogo:prev.titleLogo||row.titleLogo,overview:prev.overview||row.overview,
+        poster:prev.poster||row.poster,backdrop:prev.backdrop||row.backdrop,overview:prev.overview||row.overview,
         originalLanguages:prev.originalLanguages?.length?prev.originalLanguages:row.originalLanguages,externalRating:prev.externalRating||row.externalRating,ratingSource:prev.ratingSource||row.ratingSource,tvmazeId:prev.tvmazeId||row.tvmazeId,wikidataId:prev.wikidataId||row.wikidataId,id:prev.id||row.id}:row);
     }
     return [...result.values()];
@@ -66,7 +66,7 @@ export function createCatalog({editorial,db,imdb,state,requestCredentials}) {
   function merge(media,imdbId) {
     const local=imdbId ? titleRow?.get(imdbId) : null;
     const seed=imdbId ? byEditorialImdb.get(imdbId) : null;
-    return {...media,titleLogo:media.titleLogo||seed?.titleLogo,originalLanguage:media.originalLanguage||seed?.originalLanguage,originalLanguages:media.originalLanguages?.length?media.originalLanguages:seed?.originalLanguages,imdbId:imdbId || null,year:local?.year || seed?.year || media.year || null,
+    return {...media,originalLanguage:media.originalLanguage||seed?.originalLanguage,originalLanguages:media.originalLanguages?.length?media.originalLanguages:seed?.originalLanguages,imdbId:imdbId || null,year:local?.year || seed?.year || media.year || null,
       runtime:[local?.runtime,seed?.runtime,media.runtime].find(n=>Number.isFinite(n)&&n>0&&(media.type!=='tv'||n<=300)) || null,
       genres:rowGenres(local).length ? rowGenres(local) : media.genres?.length ? media.genres : seed?.genres || [],
       rating:local?.rating ?? seed?.rating ?? null,votes:local?.votes ?? seed?.votes ?? null};
@@ -85,19 +85,11 @@ export function createCatalog({editorial,db,imdb,state,requestCredentials}) {
       overview:raw.overview,popularity:raw.popularity,genres:(raw.genres?.map(g=>g.name) || raw.genre_ids?.map(id=>genres[id]) || []).filter(Boolean).map(genreLabels)},imdbId);
   }
   async function artwork(key){
-    const imdbKey=/^imdb:tt\d{6,12}$/.test(key);
-    const seed=imdbKey?byEditorialImdb.get(key.slice(5)):byEditorial.get(key);
-    const fallback={posters:seed?.poster?[seed.poster]:[],backdrops:seed?.backdrop?[seed.backdrop]:[],titleLogo:seed?.titleLogo};
-    if(!hasTmdbApiKey())return fallback;
-    const language=state().profile.language;
-    if(imdbKey)key=seed?.id?seed.type+':'+seed.id:await findTmdb(key.slice(5),language);
-    if(!/^(movie|tv):[1-9]\d{0,10}$/.test(key))return fallback;
+    if(!/^(movie|tv):[1-9]\d{0,10}$/.test(key)||!hasTmdbApiKey())return {};
     const [type,id]=key.split(':');
-    const imageLanguages=[...new Set([language.slice(0,2),'en','null'])].join(',');
-    const data=await tmdb('/'+type+'/'+id,{append_to_response:'images',include_image_language:imageLanguages},language);
-    if(data?.id!==Number(id)||data.adult)return fallback;
-    const paths=(first,images,known)=>[...new Set([first,...(images||[]).map(image=>image.file_path).slice(0,3),...known].filter(Boolean))];
-    return {posters:paths(data.poster_path,data.images?.posters,fallback.posters),backdrops:paths(data.backdrop_path,data.images?.backdrops,fallback.backdrops),titleLogo:fallback.titleLogo};
+    const data=await tmdb('/'+type+'/'+id,{},state().profile.language);
+    if(data?.id!==Number(id)||data.adult)return {};
+    return {poster:data.poster_path||null,backdrop:data.backdrop_path||null};
   }
   const curated=()=>editorial.map(x=>merge(x,x.imdbId));
   const byType=(items,type)=>items.filter(x=>x.type===type);
