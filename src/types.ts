@@ -2,7 +2,7 @@ export type Media = {
   key: string; id?: number | null; imdbId?: string | null; type: 'movie' | 'tv';
   title: string; originalLanguage?:string; originalLanguages?:string[]; wikidataId?:string|null; tvmazeId?:number|null; externalRating?:number|null; ratingSource?:string; externalUrl?:string; originalTitle?: string; year?: number | null; runtime?: number | null;
   date?: string | null; genres: string[]; rating?: number | null; votes?: number | null;
-  poster?: string | null; backdrop?: string | null; overview?: string; popularity?: number;
+  poster?: string | null; backdrop?: string | null; titleLogo?:string|null; overview?: string; popularity?: number;
 };
 export type Person = {key:string; id?:number; name:string; photo?:string|null; role?:string};
 export type Actor = Person & {bio?:string;birthday?:string;birthYear?:number;known:Media[];popular:Media[];filmography:Media[]};

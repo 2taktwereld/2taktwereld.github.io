@@ -64,11 +64,11 @@ export function createPersonal(db) {
 
   function safeMedia(media,key) {
     if (!object(media) || media.key!==key || !string(media.title).trim()) throw new Error('Invalid movie data.');
-    const image = value => typeof value==='string' && (/^(?:\/[\w-]+\.(?:jpg|png|webp)|https:\/\/(?:static\.tvmaze\.com|upload\.wikimedia\.org|commons\.wikimedia\.org)\/[^\s]+)$/i.test(value)) ? value : null;
+    const image = value => typeof value==='string' && (/^(?:\/[\w-]+\.(?:jpg|png|webp)|https:\/\/(?:static\.tvmaze\.com|(?:upload|thumb|commons)\.wikimedia\.org)\/[^\s]+)$/i.test(value)) ? value : null;
     return {key,originalLanguage:string(media.originalLanguage,12),originalLanguages:list(media.originalLanguages,20),tvmazeId:limitNumber(media.tvmazeId,1e9)||null,wikidataId:/^Q\d+$/.test(media.wikidataId)?media.wikidataId:null,imdbId:/^tt\d+$/.test(media.imdbId) ? media.imdbId : null,
       id:limitNumber(media.id,10_000_000_000)||null,type:media.type==='tv'?'tv':'movie',title:string(media.title),
       originalTitle:string(media.originalTitle),date:/^\d{4}-\d{2}-\d{2}$/.test(media.date)?media.date:null,overview:string(media.overview,3500),
-      poster:image(media.poster),backdrop:image(media.backdrop),genres:list(media.genres,20),
+      poster:image(media.poster),backdrop:image(media.backdrop),titleLogo:image(media.titleLogo),genres:list(media.genres,20),
       year:limitNumber(media.year,3000)||null,runtime:limitNumber(media.runtime,50000)||null,rating:limitNumber(media.rating,10)||null,
       votes:limitNumber(media.votes,1e9)||null,externalRating:typeof media.externalRating==='number'?limitNumber(media.externalRating,10):null,ratingSource:string(media.ratingSource,40),popularity:limitNumber(media.popularity,1e9)};
   }
