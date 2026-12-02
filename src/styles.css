@@ -138,8 +138,12 @@ h1,h2,h3,h4,p{margin:0}
 .round.icon-button:hover:not(:disabled){background:#55545c}
 .round.icon-button.light:hover:not(:disabled){background:#d6d6d6}
 .card-genres{font-size:.67rem;line-height:1.2;color:#ddd;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card-progress{position:absolute;bottom:0;left:0;right:0;height:4px;background:#ffffff38;z-index:2;pointer-events:none}
-.card-progress>span{height:100%;background:var(--red);display:block}
+.viewing-progress{width:100%;height:7px;overflow:hidden;border-radius:4px;background:#ffffff38}
+.viewing-progress>span{display:block;height:100%;background:var(--red)}
+.card-progress{position:absolute;bottom:0;left:0;right:0;height:4px;border-radius:0;z-index:2;pointer-events:none}
+.detail-progress,.saved-playback-progress{display:grid;gap:6px;max-width:310px;margin:9px 0}
+.episode-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;max-width:370px}
+.episode-summary>div{display:grid;gap:6px}
 .ranked-card .card-open{left:31%;width:69%}
 .rank-number{position:absolute;left:3px;top:50%;transform:translateY(-53%);font-family:"Barlow Condensed",sans-serif;font-size:clamp(3rem,6vw,7.6rem);line-height:1;font-weight:800;color:#151518;-webkit-text-stroke:1.5px #f1eeee;letter-spacing:-.09em;z-index:1;pointer-events:none}
 .empty-inline{display:flex;align-items:center;gap:10px;padding:16px;color:var(--muted);background:#151518;border-radius:6px;border:1px solid #ffffff0c;font-size:.92rem}
@@ -438,3 +442,17 @@ h1,h2,h3,h4,p{margin:0}
   .card-art-fallback strong{-webkit-line-clamp:2}
   .shelf:not(:last-child){margin-bottom:26px}
 }
+
+.santa-hat{display:none}
+.december-theme .brand-mark{position:relative}
+.december-theme .santa-hat{position:absolute;display:block;z-index:1;width:29px;height:20px;top:-9px;left:-3px;transform:rotate(-17deg);filter:drop-shadow(0 1px 2px #0009);pointer-events:none}
+.santa-hat>span{position:absolute;left:1px;bottom:3px;width:25px;height:16px;background:linear-gradient(130deg,#ff4a56,#ac0a24);clip-path:polygon(5% 97%,21% 42%,44% 15%,71% 5%,96% 33%,77% 41%,64% 38%,91% 100%)}
+.santa-hat::before,.santa-hat::after{content:"";position:absolute;z-index:1;background:#fff2ec}
+.santa-hat::before{left:0;bottom:1px;width:26px;height:5px;border-radius:5px}
+.santa-hat::after{right:1px;top:3px;width:7px;height:7px;border-radius:50%}
+.december-theme .viewing-progress>span{background:repeating-linear-gradient(130deg,#d71736 0 7px,#fff0eb 7px 11px,#d71736 11px 16px)}
+.snowfall{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:6;color:#e4f2ff}
+.snowfall>span{position:absolute;top:-20px;opacity:.34;animation:snowfall linear infinite}
+.snowfall>span:nth-child(3n){opacity:.22}
+@keyframes snowfall{to{transform:translate(56px,calc(100vh + 36px)) rotate(235deg)}}
+@media(prefers-reduced-motion:reduce){.snowfall{display:none}}

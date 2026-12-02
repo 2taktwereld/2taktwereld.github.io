@@ -55,7 +55,12 @@ export function Facts({media,genre=true}:{media:Media;genre?:boolean}) {
     {media.runtime&&<span>{runtime(media.runtime)}</span>}{genre&&media.genres.slice(0,2).map(label=><span key={label}>{label}</span>)}</div>;
 }
 export function Brand({onClick}:{onClick:()=>void}) {
-  return <button type="button" className="brand" onClick={onClick} aria-label="2taktwereld Store home"><span className="brand-mark" aria-hidden="true"><img src="/2takt.svg" alt=""/></span><span>2taktwereld Store</span></button>;
+  return <button type="button" className="brand" onClick={onClick} aria-label="2taktwereld Store home"><span className="brand-mark" aria-hidden="true"><img src="/2takt.svg" alt=""/><span className="santa-hat"><span/></span></span><span>2taktwereld Store</span></button>;
+}
+export function ViewingProgress({value,label,className=''}:{value:number;label:string;className?:string}) {
+  return <div className={('viewing-progress '+className).trim()} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={value}>
+    <span style={{width:value+'%'}}/>
+  </div>;
 }
 export function Card({media,actions,poster=false,rank,eager=false,resume=false}:{media:Media;actions:Actions;poster?:boolean;rank?:number;eager?:boolean;resume?:boolean}) {
   const entry=actions.lookup(media);
@@ -73,7 +78,7 @@ export function Card({media,actions,poster=false,rank,eager=false,resume=false}:
       </button>
       <div className="card-shade" aria-hidden="true"/>
       {resume&&<span className="resume-mark" aria-hidden="true"><Play size={16} fill="currentColor"/></span>}
-      {progress>0&&<div className="card-progress" aria-label={progress+'% watched'}><span style={{width:progress+'%'}}/></div>}
+      {progress>0&&<ViewingProgress className="card-progress" label={t('Viewing progress')} value={progress}/>}
       <div className="card-hover">
         <div className="card-actions">
           <IconButton label={'Watch '+media.title} className="round light" onClick={()=>actions.watch(media)}><Play size={15} fill="currentColor"/></IconButton>

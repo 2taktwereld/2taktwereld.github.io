@@ -11,6 +11,7 @@ import {ActorPage,MovieDetails} from './details';
 import {Library,Settings} from './library';
 import {useProfileAutosave} from './profile-autosave';
 import {WatchModal} from './player';
+import {Snowfall,useDecemberTheme} from './december';
 import {LegalModal,legalSections} from './legal';
 import type {LegalSection} from './legal';
 import {WebsiteLanguage,useLocale} from './locale';
@@ -28,6 +29,7 @@ const idFor=(media:Media,library:Entry[])=>library.find(x=>x.media.type===media.
 function App({websiteLanguage,changeLanguage,staticAccess}:{staticAccess?:StaticAccess;websiteLanguage:Profile['websiteLanguage'];changeLanguage:(value:Profile['websiteLanguage'])=>void}){
   const t=useLocale();
   useAccessLock();
+  const december=useDecemberTheme();
   const [hash,setHash]=useState(currentHash);
   const token=hash.split('?')[0];
   const args=new URLSearchParams(hash.split('?')[1]);
@@ -141,7 +143,8 @@ function App({websiteLanguage,changeLanguage,staticAccess}:{staticAccess?:Static
   const browseTitle=token==='movies'||args.has('decade')?'Movies':token==='tv'?'TV Shows':token==='new'?'New & Popular':args.get('genre')||({popular:'Popular Movies',trending:'Trending Now',top10:'Top 10 Movies',recent:'Recently Released',upcoming:'Upcoming Movies',rated:'Highest Rated on IMDb',picks:'Top Picks for You',because:'Because You Watched'} as Record<string,string>)[args.get('shelf')||'']||'Search & Discover';
   const initialFilters=Object.fromEntries(filters.flatMap(key=>args.has(key)?[[key,args.get(key)]]:[]));
   const watchMedia=active?.kind==='watch'?active.media:null;
-  return <>
+  return <div className={december?'december-theme':undefined}>
+    {december&&!watchMedia&&<Snowfall/>}
     <a className="skip" href="#main-content" onClick={e=>{e.preventDefault();document.querySelector<HTMLElement>('#main-content')?.focus();}}>Skip to content</a>
     <header className={'topbar '+(scrolled||token!=='home'?'solid':'')}>
       <Brand onClick={()=>go('home')}/>
@@ -200,7 +203,7 @@ function App({websiteLanguage,changeLanguage,staticAccess}:{staticAccess?:Static
     {active?.kind==='settings'&&(ready?<Settings data={personal} status={availability} close={close} autosave={autosave} refreshCatalog={refreshCatalog} restore={restore} history={()=>go('list?tab=history')}/>:<Overlay title={t('Profile and settings')} onClose={close}>{savingMessage?<Empty title="Profile unavailable"><button type="button" className="button secondary" onClick={()=>setLibraryRetry(x=>x+1)}>Try Again</button></Empty>:<Loading label="Loading your profile"/>}</Overlay>)}
     {active?.kind==='legal'&&<LegalModal section={active.section} close={close}/>}
     <div className="toast-area" aria-live="polite">{removedTitle&&<div className="toast removal-toast"><Bookmark size={18}/><span>{t('Removed from Continue Watching')} · {removedTitle.title}</span><button type="button" className="text-button" onClick={()=>change(removedTitle,{restoreWatching:true})}>{t('Undo')}</button><button type="button" className="text-button" onClick={()=>setRemovedTitle(null)}>{t('Dismiss')}</button></div>}{savingMessage?<div className="toast"><Clapperboard size={18}/>{savingMessage}<button className="text-button" onClick={()=>setSavingMessage('')}>Dismiss</button></div>:announce?<div className="toast"><Bookmark size={18}/>{announce}</div>:null}</div>
-  </>;
+  </div>;
 }
 function LocalizedApp({staticAccess}:{staticAccess?:StaticAccess}){
   const [language,setLanguage]=useState<Profile['websiteLanguage']>('en');

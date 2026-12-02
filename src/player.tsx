@@ -1,9 +1,9 @@
 import {useEffect,useRef,useState} from 'react';
 import { Captions, Check, Copy, ExternalLink, Film, FolderOpen, Maximize, Pause, Play, RefreshCw, RotateCcw, RotateCw, Subtitles, Unlink, Volume2, VolumeX } from 'lucide-react';
 import type { Details, Entry, EpisodeKey, Media, Patch, Profile, SeasonDetails, Playback } from './types';
-import { clock, getLocal, imageUrl, keyOf, putLocal, removeLocal, subtitleFile, useResource } from './lib';
+import { clock, getLocal, imageUrl, keyOf, percent, putLocal, removeLocal, subtitleFile, useResource } from './lib';
 import type { LocalMedia } from './lib';
-import { Art, IconButton, Loading, Overlay } from './ui';
+import { Art, IconButton, Loading, Overlay, ViewingProgress } from './ui';
 import {VidNest} from './vidnest';
 import type {VidNestControls} from './vidnest';
 import {languageOptions,useLocale} from './locale';
@@ -328,9 +328,13 @@ export function WatchModal({media,entry,profile,playbackProviders,onProgress,clo
               const seasonTotal=seasons.find(s=>s.number===season)?.episodeCount||episodes.length;
               const showTotal=seasons.filter(s=>s.number>0).reduce((sum,s)=>sum+s.episodeCount,0);
               const regularFinished=keys.filter(([key,p])=>!key.startsWith('0:')&&p.finished).length;
-              return <span>{t('Season')} · {seasonFinished}/{seasonTotal||'–'} · {t('TV Shows')} · {showTotal?regularFinished+'/'+showTotal:totalFinished}</span>;
+              return <>
+                <div><span>{t('Season')} · {seasonFinished}/{seasonTotal||'–'}</span>{seasonTotal>0&&<ViewingProgress label={t('Season progress')} value={percent({position:seasonFinished,duration:seasonTotal})}/>}</div>
+                <div><span>{t('TV Shows')} · {showTotal?regularFinished+'/'+showTotal:totalFinished}</span>{showTotal>0&&<ViewingProgress label={t('Show progress')} value={percent({position:regularFinished,duration:showTotal})}/>}</div>
+              </>;
             })()}
           </div>}
+          {saved&&saved.duration>0&&<div className="saved-playback-progress"><span className="muted small">{percent(saved)}% {t('Watched')}</span><ViewingProgress label={t(series?'Episode progress':'Viewing progress')} value={percent(saved)}/></div>}
           {canAdvance&&saved?.finished&&<button type="button" className="button secondary" onClick={advanceEpisode}>{t('Next episode')}</button>}
           {externalEnabled&&!catalogLoading&&!tmdbId&&<p className="notice" role="status">{t('This title has no verified TMDB ID for external playback.')}</p>}
           {series&&episodeData.error&&<p className="notice">{episodeData.error} <button type="button" className="text-button" onClick={()=>setSeasonRevision(x=>x+1)}>Try again</button></p>}

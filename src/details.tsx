@@ -4,7 +4,7 @@ import type { Actions, Actor, Details, Media, Person, Profile, Status } from './
 import {languageName,useLocale} from './locale';
 import {verifiedTracks} from './track-inventory';
 import { percent, runtime, statusLabels, useResource } from './lib';
-import { Art, Card, Empty, Facts, IconButton, Loading, Overlay, PersonCard, Shelf } from './ui';
+import { Art, Card, Empty, Facts, IconButton, Loading, Overlay, PersonCard, Shelf, ViewingProgress } from './ui';
 import { Providers, Trailer } from './player';
 
 export function MovieDetails({media,actions,profile,openPerson,close}:{media:Media;actions:Actions;profile:Profile;openPerson:(p:Person)=>void;close:()=>void}) {
@@ -17,7 +17,9 @@ export function MovieDetails({media,actions,profile,openPerson,close}:{media:Med
   const tracks=verifiedTracks(film);
   const save=entry?.watchLater===true;
   const [draft,setDraft]=useState<number|null>(null);
-  const progress=draft??percent(entry);
+  const savedProgress=percent(entry);
+  const progress=draft??savedProgress;
+  const lastEpisode=film.type==='tv'?entry?.lastEpisode:undefined;
   return <Overlay title={film.title} onClose={close} wide>
     <div className="detail-hero">
       <Art className="detail-backdrop" path={film.backdrop||media.backdrop} alternate={film.poster||media.poster} eager size="w1280" alternateSize="w780" landscape fallback={<span/>}/>
@@ -26,7 +28,8 @@ export function MovieDetails({media,actions,profile,openPerson,close}:{media:Med
         <p className="eyebrow"><Film size={15}/>{film.type==='tv'?'TV SERIES':'MOVIE'}</p>
         <h2>{film.title}</h2>
         <Facts media={film}/>
-        {entry?.duration?<p className="small detail-progress">{percent(entry)}% {t('Watched')}</p>:null}
+        {entry?.duration?<div className="detail-progress"><span className="small">{lastEpisode&&'S'+lastEpisode.season+' E'+lastEpisode.episode+' · '}{savedProgress}% {t('Watched')}</span>
+          <ViewingProgress label={t(lastEpisode?'Episode progress':'Viewing progress')} value={savedProgress}/></div>:null}
         <div className="detail-actions">
           <button className="button primary" onClick={()=>actions.watch(film)}><Play size={18} fill="currentColor"/>{t(entry?.status==='watching'?'Resume':'Watch Now')}</button>
           <IconButton label={save?'Remove from Watch Later':'Add to Watch Later'} className="detail-icon" aria-pressed={save} onClick={()=>actions.change(film,{watchLater:!save})}>{save?<Check size={20}/>:<Bookmark size={19}/>}</IconButton>
@@ -59,7 +62,7 @@ export function MovieDetails({media,actions,profile,openPerson,close}:{media:Med
         </div>
         <div className="track-panel">
           <label>Viewing status<select value={entry?.status||'none'} onChange={event=>actions.change(film,{status:event.target.value as Status})}>{Object.entries(statusLabels).map(([value,label])=><option value={value} key={value}>{label}</option>)}</select></label>
-          <label>Viewing progress <span>{progress}%</span><input type="range" min="0" max="100" value={progress} aria-label="Manual viewing progress" onChange={event=>setDraft(Number(event.target.value))}/></label>
+          <label>{t('Viewing progress')} <span>{progress}%</span><input type="range" min="0" max="100" value={progress} aria-label="Manual viewing progress" onChange={event=>setDraft(Number(event.target.value))}/></label>
           <button className="button secondary" disabled={draft===null} onClick={()=>{
             const duration=entry?.duration||(film.runtime?film.runtime*60:100);
             actions.change(film,{duration,manual:true,position:duration*progress/100,status:progress===100?'finished':progress>0?'watching':entry?.status==='finished'?'none':entry?.status||'none',history:progress>0});

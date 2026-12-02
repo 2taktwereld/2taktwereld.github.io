@@ -8,7 +8,7 @@ export const clock=(seconds:number)=>{
   const hours=Math.floor(s/3600);
   return (hours?hours+':':'')+String(Math.floor(s%3600/60)).padStart(hours?2:1,'0')+':'+String(s%60).padStart(2,'0');
 };
-export const percent=(entry?:Entry)=>entry?.duration ? Math.min(100,Math.round(entry.position/entry.duration*100)) : 0;
+export const percent=(entry?:Pick<Entry,'position'|'duration'>)=>entry?.duration ? Math.max(0,Math.min(100,Math.round(entry.position/entry.duration*100))) : 0;
 export const keyOf=(media:Media)=>media.imdbId || media.key;
 export const distinct=(media:Media[])=>[...new Map(media.map(x=>[keyOf(x),x])).values()];
 export const statusLabels={none:'No status',watching:'Currently Watching',finished:'Finished Watching'};

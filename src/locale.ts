@@ -39,6 +39,7 @@ const nl:Record<string,string>={
   'Website language':'Taal van de website','Metadata language':'Taal van de catalogus','Preferred audio language':'Gewenste audiotaal',
   'Preferred subtitle language':'Gewenste ondertiteltaal','Enable subtitles by default':'Ondertitels standaard inschakelen',
   'Remember track choices':'Onthoud audiotaal en ondertitels','Audio preference':'Audiovoorkeur','Original audio':'Originele audio','Dubbed audio':'Nasynchronisatie',
+  'Viewing progress':'Kijkvoortgang','Episode progress':'Afleveringsvoortgang','Season progress':'Seizoensvoortgang','Show progress':'Serievoortgang',
   'Watched':'Bekeken','WATCH':'KIJKEN','DISCOVER':'ONTDEK','PREFERENCES':'VOORKEUREN','PERSONAL LIBRARY':'PERSOONLIJKE BIBLIOTHEEK',
   'All genres':'Alle genres','Movies and TV':'Films en series','Any year':'Elk jaar','Any rating':'Elke score','Any length':'Elke speelduur',
   'Alphabetical':'Alfabetisch','Popularity':'Populariteit','Newest releases':'Nieuwste titels','Relevance':'Relevantie','Shortest runtime':'Kortste speelduur',
