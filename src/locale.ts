@@ -43,6 +43,8 @@ const nl:Record<string,string>={
   'Verified audio on this device':'Geverifieerde audio op dit apparaat','Verified subtitles on this device':'Geverifieerde ondertitels op dit apparaat',
   'Link local video':'Lokaal videobestand koppelen','Replace video':'Video vervangen','Add subtitles':'Ondertitels toevoegen',
   'Check connections':'Verbindingen controleren','Available':'Beschikbaar','Currently unavailable':'Momenteel niet beschikbaar','Ready to check':'Klaar om te controleren',
+  'Add a TMDB API key in Profile & Settings to see more movies and TV shows.':'Voeg een TMDB API-sleutel toe in Profiel en instellingen om meer films en series te zien.',
+  'Add a TMDB API key to see more movies and TV shows, plus more artwork and trailers.':'Voeg een TMDB API-sleutel toe om meer films en series, afbeeldingen en trailers te zien.',
   'Optional key not configured':'Optionele sleutel niet ingesteld','Optional TMDB API key':'Optionele TMDB API-sleutel',
   'Choose Photo':'Foto kiezen','Favorite genres':'Favoriete genres','Favorite actors':'Favoriete acteurs','Streaming region':'Streamingregio',
   'Preferred original languages':'Gewenste oorspronkelijke talen','Loading episodes…':'Afleveringen laden…',
