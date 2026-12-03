@@ -71,11 +71,6 @@ app.patch('/api/profile',(req,res)=>{
 app.patch('/api/library/:key',(req,res)=>{
   try{
     const updated=updateItem(req.params.key,req.body);
-    const input=req.body;
-    if(input.watchSession&&Object.hasOwn(updated.historySessions||{},input.watchSession)&&Number.isFinite(input.watchedDelta)&&input.watchedDelta>0&&
-      (input.source==='local'||input.provider==='vidnest'&&input.embedProgress)){
-      res.locals.recordPlaybackActivity?.();
-    }
     res.json(updated);
   }catch(error){res.status(400).json({error:error.message});}
 });

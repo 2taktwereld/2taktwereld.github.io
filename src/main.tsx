@@ -87,7 +87,6 @@ function App({websiteLanguage,changeLanguage,staticAccess}:{staticAccess?:Static
       const existingMedia={...old?.media,...media,key:existingKey,imdbId:media.imdbId||old?.media.imdbId,id:media.id||old?.media.id,tvmazeId:media.tvmazeId||old?.media.tvmazeId,wikidataId:media.wikidataId||old?.media.wikidataId};
       try{
         const updated=await api<Entry>('/library/'+existingKey,patch({media:existingMedia,...changes}));
-        if(changes.source==='local'&&(changes.watchedDelta??0)>0)staticAccess?.renew();
         const library=[updated,...stateRef.current.library.filter(x=>x.media.key!==updated.media.key)];
         const next={...stateRef.current,library};
         stateRef.current=next;
@@ -199,7 +198,7 @@ function App({websiteLanguage,changeLanguage,staticAccess}:{staticAccess?:Static
     </footer>
     {active?.kind==='title'&&<MovieDetails key={'detail-'+active.media.key} media={active.media} profile={personal.profile} actions={actions} openPerson={openPerson} close={close}/>}
     {active?.kind==='person'&&<ActorPage key={'person-'+active.person.key} person={active.person} actions={actions} close={close}/>}
-    {watchMedia&&<WatchModal key={'watch-'+watchMedia.key} media={watchMedia} entry={actions.lookup(watchMedia)} profile={personal.profile} playbackProviders={availability.playbackProviders} onProgress={value=>change(watchMedia,value)} close={close}/>}
+    {watchMedia&&<WatchModal key={'watch-'+watchMedia.key} media={watchMedia} entry={actions.lookup(watchMedia)} profile={personal.profile} playbackProviders={availability.playbackProviders} setViewing={staticAccess?.setViewing} serverLock={Boolean(status?.accessLock)} onProgress={value=>change(watchMedia,value)} close={close}/>}
     {active?.kind==='settings'&&(ready?<Settings data={personal} status={availability} close={close} autosave={autosave} refreshCatalog={refreshCatalog} restore={restore} history={()=>go('list?tab=history')}/>:<Overlay title={t('Profile and settings')} onClose={close}>{savingMessage?<Empty title="Profile unavailable"><button type="button" className="button secondary" onClick={()=>setLibraryRetry(x=>x+1)}>Try Again</button></Empty>:<Loading label="Loading your profile"/>}</Overlay>)}
     {active?.kind==='legal'&&<LegalModal section={active.section} close={close}/>}
     <div className="toast-area" aria-live="polite">{removedTitle&&<div className="toast removal-toast"><Bookmark size={18}/><span>{t('Removed from Continue Watching')} · {removedTitle.title}</span><button type="button" className="text-button" onClick={()=>change(removedTitle,{restoreWatching:true})}>{t('Undo')}</button><button type="button" className="text-button" onClick={()=>setRemovedTitle(null)}>{t('Dismiss')}</button></div>}{savingMessage?<div className="toast"><Clapperboard size={18}/>{savingMessage}<button className="text-button" onClick={()=>setSavingMessage('')}>Dismiss</button></div>:announce?<div className="toast"><Bookmark size={18}/>{announce}</div>:null}</div>

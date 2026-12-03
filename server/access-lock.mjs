@@ -86,13 +86,7 @@ export function installAccessLock(app,passcode){
     const token=tokenOf(req);
     const expires=token?sessions.get(token):0;
     if(expires>Date.now()){
-      const setDeadline=deadline=>res.set('X-2takt-Lock-Until',String(deadline));
-      setDeadline(expires);
-      res.locals.recordPlaybackActivity=()=>{
-        const deadline=Date.now()+sessionLifetime;
-        sessions.set(token,deadline);
-        setDeadline(deadline);
-      };
+      res.set('X-2takt-Lock-Until',String(expires));
       return next();
     }
     if(token){
@@ -104,6 +98,13 @@ export function installAccessLock(app,passcode){
     }
     if(req.path.startsWith('/api/'))return res.set('X-2takt-Locked','1').status(401).json({error:'2taktwereld Store is locked.'});
     return res.sendStatus(401);
+  });
+  app.post('/api/lock/playback',(req,res)=>{
+    const origin=req.get('origin');
+    if(origin&&origin!==req.protocol+'://'+req.get('host'))return res.sendStatus(403);
+    const deadline=Date.now()+sessionLifetime;
+    sessions.set(tokenOf(req),deadline);
+    return res.set('X-2takt-Lock-Until',String(deadline)).json({});
   });
   app.post('/__lock/logout',(req,res)=>{
     const origin=req.get('origin');

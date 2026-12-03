@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from 'react';
+import {useCallback,useEffect,useRef,useState} from 'react';
 import type {FormEvent,ReactNode} from 'react';
 import {isBrowserRuntime} from './lib';
 import {useLocale} from './locale';
@@ -52,24 +52,31 @@ function LockForm({unlock}:{unlock:()=>void}){
   </section></main>;
 }
 
-export type StaticAccess={lock:()=>void;renew:()=>void};
+export type StaticAccess={lock:()=>void;setViewing:(active:boolean)=>void};
 
 export function StaticLock({children}:{children:(access?:StaticAccess)=>ReactNode}){
   const [browser,setBrowser]=useState<boolean>();
   const [deadline,setDeadline]=useState(savedDeadline);
   const current=useRef(deadline);
+  const viewing=useRef(false);
   useEffect(()=>{void isBrowserRuntime().then(setBrowser);},[]);
-  const update=(value:number)=>{
+  const update=useCallback((value:number)=>{
     current.current=value;
     try{
       if(value)sessionStorage.setItem(sessionKey,String(value));
       else sessionStorage.removeItem(sessionKey);
     }catch{/* This tab can still unlock without persistent browser storage. */}
     setDeadline(value);
-  };
+  },[]);
+  const setViewing=useCallback((active:boolean)=>{
+    if(active===viewing.current||!current.current)return;
+    if(active&&current.current<=Date.now()){update(0);return;}
+    viewing.current=active;
+    update(Date.now()+timeoutMs);
+  },[update]);
   useEffect(()=>{
     if(!browser||!deadline)return;
-    const expire=()=>{if(current.current<=Date.now())update(0);};
+    const expire=()=>{if(!viewing.current&&current.current<=Date.now())update(0);};
     const timer=window.setTimeout(expire,Math.max(0,deadline-Date.now()));
     window.addEventListener('pageshow',expire);
     document.addEventListener('visibilitychange',expire);
@@ -78,12 +85,12 @@ export function StaticLock({children}:{children:(access?:StaticAccess)=>ReactNod
       window.removeEventListener('pageshow',expire);
       document.removeEventListener('visibilitychange',expire);
     };
-  },[browser,deadline]);
+  },[browser,deadline,update]);
   if(browser===undefined)return <div className="static-lock" aria-busy="true"/>;
   if(!browser)return children();
-  if(deadline<=Date.now())return <LockForm unlock={()=>update(Date.now()+timeoutMs)}/>;
+  if(!viewing.current&&deadline<=Date.now())return <LockForm unlock={()=>update(Date.now()+timeoutMs)}/>;
   return children({
-    lock:()=>update(0),
-    renew:()=>{if(current.current>Date.now())update(Date.now()+timeoutMs);},
+    lock:()=>{viewing.current=false;update(0);},
+    setViewing,
   });
 }

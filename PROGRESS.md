@@ -55,6 +55,7 @@ Remaining limits include browser-dependent access to native audio tracks, provid
 - Local production playback was verified with a live VidNest movie. Runtime detection now checks for Express on the current origin, so the built app uses the local server when available and keeps the static playback safeguards.
 
 - The local Node app can require a password before serving the catalog, library, or application assets. The lock screen uses an original two-stroke dirt bike image. The static build also shows the password screen. Its browser-side lock uses a salted verifier and five-minute playback-based expiration. The underlying GitHub Pages files remain public.
+- Version 1.2.2 pauses auto-lock while a movie or episode player is open and restarts the five-minute timer when playback is closed.
 - Version 1.2.1 squares video iframe corners and removes their borders in fullscreen.
 - Version 1.2.0 adds viewing, episode, and season progress bars and a December theme with candy-cane stripes, Santa hats, and motion-aware snowfall that stops when the player opens.
 - Version 1.1.0 adds My List sorting, a random pick from filtered Watch Later results, and Undo after removing a title from Continue Watching.

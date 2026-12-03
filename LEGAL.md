@@ -18,7 +18,7 @@ The requested statement “This site does not store any files on its server” w
 
 ### Information and storage
 
-- The optional local password lock uses a first-party session cookie. It contains a random session identifier. The session expires after five minutes without tracked playback or when the user locks the app. The static build stores an unlock deadline in the current browser tab. Its lock is a browser privacy screen and the build files remain publicly accessible.
+- The optional local password lock uses a first-party session cookie. It contains a random session identifier. The session expires after five minutes outside the player or when the user locks the app. The static build stores an unlock deadline in the current browser tab. Its lock is a browser privacy screen and the build files remain publicly accessible.
 - The TMDB v3 API key is stored in browser local storage. It is sent in a request header only for catalog requests that need TMDB.
 - Linked personal video and subtitle files are stored in the browser's IndexedDB. They are not uploaded to the app server.
 - Profile and library information, including playback history and language preferences, is stored in SQLite in local mode or browser storage on GitHub Pages. Imported IMDb data is kept in the local catalog. Profile exports include personal viewing data and exclude API credentials, linked video and subtitle files.

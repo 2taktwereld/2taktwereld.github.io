@@ -5,6 +5,7 @@ import { clock, getLocal, imageUrl, keyOf, percent, putLocal, removeLocal, subti
 import type { LocalMedia } from './lib';
 import { Art, IconButton, Loading, Overlay, ViewingProgress } from './ui';
 import {VidNest} from './vidnest';
+import {usePlaybackAccess} from './playback-access';
 import type {VidNestControls} from './vidnest';
 import {languageOptions,useLocale} from './locale';
 import {forgetTrackInventory} from './track-inventory';
@@ -183,7 +184,7 @@ function Emboser({id,title,episode}:{id:number;title:string;episode?:EpisodeKey}
     referrerPolicy="no-referrer" allowFullScreen/>;
 }
 
-export function WatchModal({media,entry,profile,playbackProviders,onProgress,close}:{media:Media;entry?:Entry;profile:Profile;playbackProviders:{vidnest:boolean;emboser:boolean};onProgress:(value:Patch)=>void;close:()=>void}) {
+export function WatchModal({media,entry,profile,playbackProviders,setViewing,serverLock,onProgress,close}:{media:Media;entry?:Entry;profile:Profile;playbackProviders:{vidnest:boolean;emboser:boolean};setViewing?:((active:boolean)=>void);serverLock:boolean;onProgress:(value:Patch)=>void;close:()=>void}) {
   const t=useLocale();
   const [local,setLocal]=useState<LocalMedia|null>(null);
   const [subtitleLanguage,setSubtitleLanguage]=useState(profile.subtitleLanguage==='auto'?'und':profile.subtitleLanguage);
@@ -244,6 +245,7 @@ export function WatchModal({media,entry,profile,playbackProviders,onProgress,clo
   const startAt=currentProgress&&!currentProgress.finished?currentProgress.position:0;
   const embedTitle=embedEpisode?media.title+' · S'+embedEpisode.season+' E'+embedEpisode.episode:media.title;
   const playerKey=[provider,tmdbId,episodeKey,embedRevision].join(':');
+  usePlaybackAccess(!loading&&Boolean(useLocalPlayer||provider&&canEmbed),setViewing,serverLock);
   const commitProgress=(patch:Patch)=>{
     const value=patch.embedProgress;
     if(value)recentProgress.current[value.episode?value.episode.season+':'+value.episode.episode:'movie']=value;
